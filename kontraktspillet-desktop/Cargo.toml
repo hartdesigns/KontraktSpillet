@@ -1,0 +1,8 @@
+[package]
+name = "kontraktspillet-desktop"
+version = "0.1.0"
+edition = "2021"
+description = "Kontraktkontoret — et desktop-spil i Rust"
+
+[dependencies]
+macroquad = "0.4"

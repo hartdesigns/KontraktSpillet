@@ -10,3 +10,6 @@ xcuserdata/
 DerivedData/
 build/
 *.xcuserstate
+
+# Rust
+kontraktspillet-desktop/target/
