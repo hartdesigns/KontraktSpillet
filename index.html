@@ -892,7 +892,6 @@ const GIFT_NO = ['Nåh… så spiser jeg den selv. Alle sammen.', 'Okay! Gunnar 
 const AGENDA = [
   /* [overskrift, Chef Bos replik] — eller med et 3. felt: afstemning [[valg, Bos reaktion], …] */
   ['Vores værdigrundlag P.A.P.I.R.', 'Vi skal lige gennemgå P. Igen. P står for Passion. Eller Papir. Måske begge dele!'],
-  ['Kaffemaskinens navn', 'Skal kaffemaskinen hedde Karsten eller Kirsten? Det er en MEGET vigtig beslutning.'],
   ['Synergi', 'Synergi er, når 1 + 1 bliver 3. Eller 11. Jeg er ikke helt sikker.'],
   ['Kvartalets vigtigste tal', 'Vi har spist 147 kanelsnegle i dette kvartal. Det er ny rekord!'],
   ['Ny stempelpolitik', 'Fra i dag skal alle stempler stemples MED STIL. Sådan her: BAM!'],
@@ -902,7 +901,6 @@ const AGENDA = [
   ['Den forsvundne hæftemaskine', 'Hvem har taget den gule hæftemaskine? Ingen? …Nå, den sidder på mit slips.'],
   ['Innovation', 'Kan papir være rundt? Jeg har bestilt et forsøg. Det ankommer i en firkantet kasse.'],
   ['Møde om møder', 'Vi skal planlægge næste møde. Det handler om det her møde.'],
-  ['Fredags-slips', 'Afstemning: Stribet eller prikket slips på fredag? Jeg stemmer på begge dele.'],
   ['Kundetilfredshed', 'En kunde sagde “fint nok”. Det skal trykkes på en plakat!'],
   ['Brainstorm', 'Hvad rimer på kontrakt? Jeg har kun fundet “kontrakt-or”. Det er en maskine.'],
   ['Mission og vision', 'Vores vision er at have en mission. Vores mission er at have en vision. Enkelt!'],
@@ -928,6 +926,38 @@ const AGENDA = [
   ['Sikkerhed på kontoret', 'Husk: Man må ikke stemple sig selv i panden. Heller ikke om fredagen.'],
   ['Kunde-ros', 'En kunde sagde, at vores kontor dufter af kanelsnegle. Det tager vi som et kompliment.'],
   ['Frikadelles opførsel', 'Frikadelle har gemt tre kuglepenne i sin kurv. Og et stempel. Og Kajs madpakke.'],
+  ['Elevatoren', 'Vi har fået en elevator! Den kører kun til siden. Jeg har ringet til en, der ved noget om op.'],
+  ['Støvsugeren', 'Støvsugeren har spist mit referat fra sidste møde. Så nu ved kun støvsugeren, hvad vi besluttede.'],
+  ['Mandage', 'Jeg har skrevet til kalenderen og bedt om færre mandage. Den har ikke svaret endnu.'],
+  ['Skrivebordsskuffen', 'Jeg ryddede op i min skuffe. Jeg fandt en gulerod, et postkort og en mindre skuffe.'],
+  ['Kontorets spøgelse', 'Døren knirker hver dag klokken 14. Enten er det et spøgelse, eller også er det posten.'],
+  ['Kuglepennene', 'Vi købte 100 kuglepenne i mandags. Nu er der to. Den ene er en gulerod.'],
+  ['Kajs tryllenummer', 'Kaj kan få en mønt til at forsvinde. Vi mangler nu 14 mønter. Og Kajs hat.'],
+  ['Vinduet', 'Der sidder en due i vinduet og kigger på os. Jeg tror, den vil ansættes.'],
+  ['Den lange kø', 'Køen gik helt ud på gaden i går. Den bagerste ville bare købe en pølse.'],
+  ['Papirfly', 'Der er fundet et papirfly på loftet. Det var en kontrakt. Den er hermed luftpost.'],
+  ['Mødelokalets navn', 'Mødelokalet hedder nu “Store Sal”. Det gamle kosteskab hedder “Lille Sal”.'],
+  ['Uret på væggen', 'Uret går to minutter forkert. Men to gange om dagen er vi alle sammen enige.'],
+  ['Chefens ferie', 'Jeg holder ferie i uge 29. Jeg skal ligge under mit skrivebord med solbriller på.'],
+  ['Gunnars cv', 'Gunnar har sendt en ansøgning. Under “erfaring” skriver han: vand.'],
+  ['Lommeregneren', 'Lommeregneren sagde 7. Jeg havde ikke spurgt om noget. Nu holder jeg øje med den.'],
+  ['Køleskabet', 'Nogen har skrevet “MIN!” på hele køleskabet. Det var mig. Undskyld. Men ostemaden er min.'],
+  ['Ny ringetone', 'Telefonen siger nu MUH, når den ringer. Tre kunder har spurgt, om vi sælger mælk.'],
+  ['Håndtryk', 'Vi øver håndtryk i dag. Ikke for hårdt. Ikke for blødt. Og ikke med fødderne, Kaj.'],
+  ['Post fra Norge', 'Vi har fået et brev fra Norge. Der stod “Hei”. Jeg har svaret “Hej”. Det går rigtig godt.'],
+  ['Regnskabet', 'Regnskabet passer næsten. Vi mangler 3 kr og har en badeand for meget.'],
+  ['Trappen', 'Trappen har 12 trin op, men 13 trin ned. Jeg har talt efter fem gange. Nu skal jeg sidde lidt.'],
+  ['Kajs nye briller', 'Kaj har fået nye briller. Han hilste på reolen i morges. Den virkede glad for det.'],
+  ['Verdensrekord', 'Vi forsøger at slå rekorden i at sidde stille. Vi nåede fire sekunder. Så nøs jeg.'],
+  ['Den røde knap', 'Der er en rød knap på gangen. Ingen ved, hvad den gør. Jeg har trykket. Der skete ikke n… hov.'],
+  ['Kopimaskinen', 'Jeg kom til at kopiere min madpakke. Nu har vi 40 leverpostejmadder. På papir.'],
+  ['Vejrudsigten', 'I dag: sol ved vinduet, skygge ved reolen og let blæst fra Kajs bordventilator.'],
+  ['Tabt og fundet', 'I kassen ligger: en vante, en tand af chokolade og en, der hedder Flemming. Hent ham venligst.'],
+  ['Kontorets hastighed', 'Vi er blevet 4 procent hurtigere. Det er, fordi gulvet er blevet vasket.'],
+  ['Hemmeligt kodeord', 'Det nye kodeord er “agurk”. Det er hemmeligt. Så glem, at jeg sagde agurk.'],
+  ['Stolen, der knirker', 'Stolen knirker en melodi. Jeg tror, det er “Mester Jakob”. Den mangler kun slutningen.'],
+  ['Gæt en vægt', 'Hvor meget vejer alt vores papir? Jeg prøvede at løfte det. Svaret er: av.'],
+  ['Ny medarbejder', 'Vi har ansat en robot. Den er en papkasse med øjne. Men den møder til tiden.'],
   ['Teamdag', 'Vi skal på teamdag! Hvad skal vi lave?', [
     ['Bowling', 'Bowling! Jeg bowler altid med to hænder. Og nogle gange med fødderne.'],
     ['Kagebagning', 'KAGE! Jeg bager en kage formet som mig selv. Så kan I spise chefen.'],
@@ -975,7 +1005,95 @@ const AGENDA = [
   ['Pausegymnastik', 'Vi skal lave pausegymnastik. Hvilken øvelse?', [
     ['Stempel-hop', 'Stempel-hop! Man hopper og råber BAM. Jeg er allerede forpustet.'],
     ['Kontorstol-karrusel', 'Tre omgange. Ikke flere. Tænk på Kaj.'],
-    ['Kanelsnegle-løft', 'Man løfter en kanelsnegl op til munden. Gentag 14 gange.']]]
+    ['Kanelsnegle-løft', 'Man løfter en kanelsnegl op til munden. Gentag 14 gange.']]],
+  ['Fredags-slips', 'Hvilket slips skal jeg have på på fredag?', [
+    ['Stribet', 'Stribet! Så ligner jeg en meget lang zebra.'],
+    ['Prikket', 'Prikket! Jeg tæller prikkerne, når møderne bliver lange.'],
+    ['Et slips af spaghetti', 'Spaghetti! Så er der også til frokost.']]],
+  ['Kontorets superkraft', 'Hvis kontoret havde en superkraft, hvad skulle det så være?', [
+    ['Flyve', 'Så flyver vi ud til kunderne! Husk at lukke vinduet efter jer.'],
+    ['Blive usynlig', 'Usynlig! …Hvor blev I af? Nå, der er I.'],
+    ['Tale med dyr', 'Endelig! Så kan Gunnar fortælle, hvad “blub” betyder.']]],
+  ['Et nyt kæledyr', 'Gunnar vil gerne have en ven. Hvem skal flytte ind?', [
+    ['En snegl', 'En snegl! Den kommer på mandag. Eller mandagen efter.'],
+    ['En elefant', 'En elefant! Den kan sidde på min stol. Så står jeg bare.'],
+    ['En usynlig kat', 'Den er her allerede. Pas på, du sidder på den!']]],
+  ['Kontorets bil', 'Vi skal have en firmabil. Hvilken?', [
+    ['En isbil', 'En isbil! Vi kommer altid lidt for sent, men alle bliver glade.'],
+    ['En traktor', 'En traktor! Så kan vi også pløje parkeringspladsen.'],
+    ['En sofa med hjul', 'En sofa med hjul! Jeg sidder i midten. Jeg er chef.']]],
+  ['Is i kantinen', 'Kantinen skal have en ny slags is. Hvilken?', [
+    ['Lakrids og jordbær', 'Lakrids OG jordbær! Halvt sur, halvt sød. Ligesom en mandag.'],
+    ['Is med rugbrød', 'Rugbrødsis! Så er det en rigtig frokost. Smart tænkt.'],
+    ['Is, der smager af papir', 'Papir-is! Endelig en is, man også kan skrive på.']]],
+  ['Verdens bedste farve', 'Vi skal finde verdens bedste farve. Én gang for alle.', [
+    ['Blå', 'Blå! Himlen har også valgt den. Den har god smag.'],
+    ['Gul', 'Gul! Som solen, sennep og min bedste regnjakke.'],
+    ['Tern', 'Tern er ikke en farve. Men jeg var ved at sige det samme.']]],
+  ['Klokken 15-snack', 'Hvad skal vi spise klokken 15?', [
+    ['Popcorn', 'Popcorn! Vi tæller dem først. Af hensyn til regnskabet.'],
+    ['Agurk', 'Agurk! Den knaser så højt, at ingen kan holde møde. Perfekt.'],
+    ['Klokken 14-snacken igen', 'Så skal vi jo også have en klokken 14-snack. Du er genial.']]],
+  ['Et nyt flag', 'Kontoret skal have sit eget flag. Hvad skal der være på?', [
+    ['En kontrakt', 'En kontrakt! Så kan flaget også skrives under.'],
+    ['Mit overskæg', 'Mit overskæg! Det vajer allerede helt af sig selv.'],
+    ['Et billede af flaget', 'Et flag med et flag med et flag … Jeg er nødt til at sætte mig.']]],
+  ['Fodboldholdet', 'Vores fodboldhold mangler et navn. Hvad skal det hedde?', [
+    ['FC Stempel', 'FC Stempel! Vi vinder ikke, men vi godkender de andres mål.'],
+    ['De Hurtige Hæfteklammer', 'Hæfteklammerne! Vi holder altid sammen. Klik!'],
+    ['Holdet uden bold', 'Så skal vi ikke løbe så meget. Jeg er anfører!']]],
+  ['Udklædningsdag', 'Vi skal klæde os ud på kontoret. Som hvad?', [
+    ['Grøntsager', 'Jeg er en porre! Jeg har allerede frisuren.'],
+    ['Riddere', 'Riddere! Jeg har en gryde til hovedet. Den er kun lidt suppet.'],
+    ['Hinanden', 'Så er du mig! Tag et overskæg i skuffen, og grin højt.']]],
+  ['Kontorets eventyr', 'Vi skriver en bog. Hvad skal den handle om?', [
+    ['En modig blyant', 'Den modige blyant! Den er skarp, men lidt kort for hovedet.'],
+    ['En drage, der er bange for ild', 'Stakkels drage. Den må få et job her. Vi har kun lamper.'],
+    ['En bog, der læser sig selv', 'Så kan vi jo bare gå hjem! Det bliver en bestseller.']]],
+  ['Den nye dør', 'Vi skal have en ny dør. Hvilken slags?', [
+    ['En svingdør', 'En svingdør! Jeg kommer ud igen, når jeg har fundet udgangen.'],
+    ['En hemmelig dør', 'En hemmelig dør! Så hemmelig, at kunderne står på gaden endnu.'],
+    ['En dør til hunde', 'Den bliver lille. Men jeg kan godt kravle. Se selv! …Av.']]],
+  ['Kontorets rutsjebane', 'Hvor skal rutsjebanen ende?', [
+    ['I et boldbad', 'Et boldbad! Jeg holder alle møder dernede fra nu af.'],
+    ['Ved skranken', 'Så lander du lige foran kunden. Husk at sige goddag i farten!'],
+    ['Øverst', 'En rutsjebane, der ender øverst? …Det er en trappe. Køb den!']]],
+  ['Lektier for voksne', 'Hvad skal voksne have for som lektie?', [
+    ['Lege i en time', 'En time?! Jeg skal bruge mindst tre. Jeg er bagud.'],
+    ['Hoppe i en vandpyt', 'Jeg tager gummistøvler på nu. Mødet er næsten slut, ikke?'],
+    ['Rydde deres værelse op', 'Hov hov. Lad os ikke gå for vidt.']]],
+  ['En ny helligdag', 'Vi opfinder en fridag. Hvad skal den hedde?', [
+    ['Pandekagedag', 'Pandekagedag! Vi tager hatte på. Hattene er pandekager.'],
+    ['Baglæns-dag', '!dag-snælgaB …Undskyld. Jeg øver mig bare.'],
+    ['Sovedyrsdag', 'Sovedyrsdag! Min bamse hedder Direktøren. Han er min chef.']]],
+  ['Tidsmaskinen', 'Kaj har bygget en tidsmaskine af en papkasse. Hvor skal vi hen?', [
+    ['Til dinosaurerne', 'Dinosaurerne! Jeg tager stemplet med. De mangler sikkert kontrakter.'],
+    ['Til fremtiden', 'Fremtiden! …Så er vi der. Den ligner i dag, bare lidt senere.'],
+    ['Til frokost', 'Til frokost! Den bedste idé, nogen har haft i en papkasse.']]],
+  ['Snemanden på taget', 'Vi vil bygge en snemand. Men det er juni. Hvad gør vi?', [
+    ['Bygger den af flødeskum', 'Flødeskum! Vi skal bare spise ham, før solen gør det.'],
+    ['Bygger den af papir', 'En papirmand! Han må bare ikke stå i nærheden af regn.'],
+    ['Venter til december', 'Vente … Det var fornuftigt. Jeg står klar med guleroden.']]],
+  ['Chefens frisure', 'Jeg skal til frisør. Hvordan skal jeg klippes?', [
+    ['Som en ananas', 'En ananas! Jeg er halvvejs i forvejen.'],
+    ['Helt glat', 'Helt glat! Så kan kunderne spejle sig i mig.'],
+    ['Kun den ene side', 'Så er jeg klippet, når jeg går den vej, og ny, når jeg går hjem.']]],
+  ['Kontorets lugt', 'Hvad skal der dufte af, når man kommer ind?', [
+    ['Nybagt brød', 'Nybagt brød! Kunderne kommer med smør.'],
+    ['Skov', 'Skov! Jeg har bestilt tolv grantræer og en egern-tegning.'],
+    ['Ny kontrakt', 'Aaah, ny kontrakt! Jeg vil have den som sæbe.']]],
+  ['Månens nabo', 'Vi har opdaget en ny planet! Hvad skal den hedde?', [
+    ['Planeten Bo', 'Planeten Bo! Den er rund, varm og har lidt skæg.'],
+    ['Papirus 7', 'Papirus 7! Der er intet liv. Kun formularer.'],
+    ['Bold', 'Bold. Kort og klart. Universet siger tak.']]],
+  ['Et nyt ord', 'Vi skal opfinde et ord for at være glad og træt på samme tid.', [
+    ['Gladtræt', 'Gladtræt! Præcis sådan har jeg det hver fredag klokken 15.'],
+    ['Snorkefryd', 'Snorkefryd! Jeg skriver det i ordbogen. Med kuglepen.'],
+    ['Bo', 'Bo? “Jeg er så bo i dag.” …Det er rigtigt. Det er jeg.']]],
+  ['Kontorets vagt', 'Hvem skal passe på kontoret om natten?', [
+    ['En ugle', 'En ugle! Den siger “uhu” til alle, der ikke har en aftale.'],
+    ['En kaktus med hat', 'Kaktussen! Ingen tør give den et skub.'],
+    ['En meget streng lampe', 'Den tænder, hvis nogen kommer. Det er faktisk ret smart.']]]
 ];
 const MEETING_OPEN = [
   'Alle ind i mødelokalet! Det tager kun fem minutter. Cirka. Plus-minus en time.',
@@ -983,24 +1101,56 @@ const MEETING_OPEN = [
   'Ding-dong, mødetid! Jeg har lavet slides. Tre af dem handler om kanelsnegle.',
   'Vigtigt møde! Så vigtigt, at jeg har taget mit fine slips på. Det med prikker.',
   'Sæt jer ned. Gunnar er med på video. Han siger blub.',
-  'Møde! Og I skal stemme om noget. Demokrati er næsten lige så sjovt som stempler.'
+  'Møde! Og I skal stemme om noget. Demokrati er næsten lige så sjovt som stempler.',
+  'Hastemøde! Det haster ikke, men jeg kan godt lide ordet.',
+  'Kom ind, kom ind! Jeg har varmet stolene. Med et tæppe.',
+  'Møde! Jeg har skrevet dagsordenen på en serviet. Pas på sennep.',
+  'Så er der møde! Den, der kommer sidst, skal tørre tavlen af. …Det blev mig.',
+  'Velkommen til mødet! Jeg har øvet mig foran spejlet. Spejlet klappede.',
+  'Møde om lidt! …Nu! Jeg ville bare gøre det spændende.',
+  'Alle mand til bordet! Ikke for at spise. Eller jo, lidt.',
+  'Jeg har ringet med klokken. Den store. Undskyld til naboerne.',
+  'Mødet begynder! Sluk telefonen, tænd ørerne.',
+  'Find en plads! Den runde stol er min. Den firkantede er også min.'
 ];
 const MEETING_END = [
   'Godt møde! Vi mødes igen i morgen og taler om, hvordan det gik i dag.',
   'Tak for i dag! Referatet kommer på en gul seddel. Den er meget lille.',
   'Fantastisk møde. Jeg har lært en masse. Mest om mig selv.',
   'Mødet er slut! Husk at vinke til Gunnar på vej ud.',
-  'Det var et produktivt møde. Vi har produceret tre kanelsnegle-krummer.'
+  'Det var et produktivt møde. Vi har produceret tre kanelsnegle-krummer.',
+  'Færdig! Jeg erklærer mødet for lukket. Og vinduet for åbent.',
+  'Sikke et møde! Jeg er nødt til at ligge ned i fire minutter.',
+  'Så blev vi enige! Jeg kan ikke huske om hvad, men vi var enige.',
+  'Slut! Tag jeres stol med. Nej, lad den stå. Tag jeres gode humør med.',
+  'Det gik jo strålende! Ingen faldt i søvn. Kun mit venstre ben.',
+  'Tak, alle sammen! I er de bedste til at sidde ned, jeg kender.',
+  'Mødet er forbi! Tilbage til papiret. Det har savnet os.',
+  'Godt gået! Næste møde bliver kortere. Det siger jeg hver gang.'
 ];
-const MEETING_END_BOARD = ['Beslutninger: 0 · Kanelsnegle: 3', 'Beslutninger: 1 (ja til kage)', 'Idéer: 17 · Gode idéer: 2 · Kaj-idéer: 15', 'Varighed: 5 min (plus 50 min)', 'Referat: “Det var hyggeligt.”'];
+const MEETING_END_BOARD = ['Beslutninger: 0 · Kanelsnegle: 3', 'Beslutninger: 1 (ja til kage)', 'Idéer: 17 · Gode idéer: 2 · Kaj-idéer: 15', 'Varighed: 5 min (plus 50 min)', 'Referat: “Det var hyggeligt.”', 'Beslutninger: 2 · Glemte beslutninger: 2', 'Gab: 4 · Grin: 9', 'Spørgsmål: 12 · Svar: “måske”', 'Enige: alle · Om hvad: ukendt', 'Referat: Se bagsiden. (Den er tom.)', 'Kuglepenne brugt: 1 · Kuglepenne væk: 3', 'Stemning: 10 ud af 10 stempler'];
 const CHART_WORDS = ['synergi!', 'kage-kurve', 'BAM-faktor', 'smil pr. time', 'P.A.P.I.R.', 'Gunnar-indeks'];
+/* Husker på tværs af dage og spil, hvad der har været på møderne, så der er nyt hver gang.
+   Ligger for sig selv, så "Slet alt" ikke får de gamle emner tilbage. */
+const SEEN_KEY = 'kontraktkontoret-moeder';
+function loadSeen() {
+  try { const v = JSON.parse(window.localStorage.getItem(SEEN_KEY)); return Array.isArray(v) ? v.filter(x => typeof x === 'string') : []; } catch (e) { return []; }
+}
+/* De n, der er mindst brugt: først dem, der aldrig har været vist (tilfældigt), så dem, der er længst siden */
+function freshest(list, seen, n) {
+  const key = x => Array.isArray(x) ? x[0] : x;
+  return list.map(x => ({ x, at: seen.lastIndexOf(key(x)), r: Math.random() })).sort((a, b) => a.at - b.at || a.r - b.r).slice(0, n).map(o => o.x);
+}
 /* kajOff: Kaj har fri den dag — så må hverken dagsorden, replikker eller referat nævne ham */
 function makeMeeting(kajOff) {
   const ok = x => !kajOff || !/Kaj/.test(JSON.stringify(x));
-  const mix = a => a.slice().sort(() => Math.random() - 0.5);
-  const votes = AGENDA.filter(a => a[2] && ok(a)), talk = AGENDA.filter(a => !a[2] && ok(a));
-  const points = mix([pick(votes)].concat(mix(talk).slice(0, 2)));
-  return { kind: 'meeting', phase: 'start', points, i: 0, reply: pick(REPLIES), open: pick(MEETING_OPEN.filter(ok)), close: pick(MEETING_END.filter(ok)), closeSub: pick(MEETING_END_BOARD.filter(ok)), answer: null, chosen: null };
+  const seen = loadSeen();
+  const take = (list, n) => freshest(list.filter(ok), seen, n);
+  const points = take(AGENDA.filter(a => a[2]), 1).concat(take(AGENDA.filter(a => !a[2]), 2)).sort(() => Math.random() - 0.5);
+  const open = take(MEETING_OPEN, 1)[0], close = take(MEETING_END, 1)[0], closeSub = take(MEETING_END_BOARD, 1)[0];
+  const used = points.map(p => p[0]).concat(open, close, closeSub);
+  try { window.localStorage.setItem(SEEN_KEY, JSON.stringify(seen.filter(x => !used.includes(x)).concat(used))); } catch (e) { }
+  return { kind: 'meeting', phase: 'start', points, i: 0, reply: pick(REPLIES), open, close, closeSub, answer: null, chosen: null };
 }
 const REPLIES = ['Nik klogt', 'Sig: “Spændende!”', 'Skriv noter', 'Kig diskret på uret', 'Sig: “Helt enig!”', 'Rynk panden tænksomt', 'Klap høfligt'];
 const MEETING_START = 10, MEETING_POINT = 15;

@@ -43,10 +43,10 @@ Du er den nye medarbejder på et lille kontor, hvor alt drejer sig om papir. Kun
 
 SÅDAN GÅR DET FOR SIG:
 • Læs kunden og taleboblerne GODT efter. Især når kunden pludselig skifter mening!
-• Udfyld kontrakten med det rigtige navn, ydelse, varighed, dato og pris.
-• Chef Bo undersøger det hele med sit forstørrelsesglas.
+• Udfyld kontrakten med det rigtige navn, opgave, varighed, dato og pris.
+• Chef Bo undersøger det hele med sine læsebriller på.
 • GODKENDT giver penge og stjerner — og penge giver pynt.
-• I kontorbutikken kan du købe kaffemaskiner, kaktusser, plakater og meget mere til dit kontor.
+• I kontorbutikken kan du købe kaktusser, plakater, lavalamper og meget mere til dit kontor.
 
 Hver dag kommer der nye kunder — og de bliver mere og mere kræsne. Hvor langt kan du nå?
 
