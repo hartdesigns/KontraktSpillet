@@ -96,6 +96,12 @@ LOCALE = "da"
 
 # Skærmbilleder: (filnavn i Screenshots/, display-type i App Store)
 SCREENSHOTS = [
+    ("iphone-69-1-titel.png", "APP_IPHONE_67", "APP_IPHONE_67"),
+    ("iphone-69-2-kunde.png", "APP_IPHONE_67", "APP_IPHONE_67"),
+    ("iphone-69-3-kontrakt.png", "APP_IPHONE_67", "APP_IPHONE_67"),
+    ("iphone-69-4-stempel.png", "APP_IPHONE_67", "APP_IPHONE_67"),
+    ("iphone-69-5-butik.png", "APP_IPHONE_67", "APP_IPHONE_67"),
+    ("iphone-69-6-indret.png", "APP_IPHONE_67", "APP_IPHONE_67"),
     ("ipad-11-titel.png", "APP_IPAD_PRO_3GEN_11", "APP_IPAD_PRO_11"),
     ("ipad-11-intro.png", "APP_IPAD_PRO_3GEN_11", "APP_IPAD_PRO_11"),
     ("ipad-11-kontor.png", "APP_IPAD_PRO_3GEN_11", "APP_IPAD_PRO_11"),

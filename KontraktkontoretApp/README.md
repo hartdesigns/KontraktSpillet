@@ -75,6 +75,8 @@ Kør appen i simulatoren og tag skærmbilleder i de krævede størrelser:
 xcrun simctl io <enheds-id> screenshot billede.png
 ```
 
+**iPhone (6,9", 1320 × 2868 px):** `Tools/make-screenshots-iphone.sh` bygger appen og laver alle seks billeder i sin egen simulator. App Store bruger dem også til de mindre iPhones.
+
 (`xcrun simctl list devices` viser ids. Simulatoren renderer i netop den pixelstørrelse, App Store kræver.)
 
 ### 6. App-ikon til butikken
