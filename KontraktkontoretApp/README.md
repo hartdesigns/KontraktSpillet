@@ -63,7 +63,7 @@ I Xcode: **Target → Signing & Capabilities** → vælg din konto. Bundle-ID'en
 - **Pris og tilgængelighed**: **Gratis** + Danmark (eller hele verden)
 - **Aldersvurdering**: **4+** — spillet indeholder intet voldeligt, sordid eller andet, der giver højere rating. Ingen købeknaper, ingen chat, ingen socialt.
 - **App-privatliv**: **"Ingen data indsamles"** — appen er fuldt offline: ingen netværk, ingen analytics, ingen reklamer. (Derfor skal du heller ikke uploade en privatlivspolitik.)
-- **Kategorier**: **Uddannelse** (og/eller underholdning).
+- **Kategorier**: **Spil** (Familie + Afslappet) som primær, **Uddannelse** som sekundær. Aldersgruppe for børn: **6–8 år**.
   - **Tippet: Vælg "Børn"-kategorien** — appen leverer fuldt op til kravene: ingen reklamer, ingen in-app-køb, ingen sociale funktioner, ingen links ud af appen, og al indhold er fastlåst i appen.
 - **Indhold rettigheder**: Intet tredjepartsindhold at godkende.
 

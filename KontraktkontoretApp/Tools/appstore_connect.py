@@ -33,11 +33,18 @@ ROOT = os.path.dirname(HERE)  # KontraktkontoretApp/
 # ---------------------------------------------------------------------------
 # Indhold (alt på dansk — klar til kopi-indsætning)
 # ---------------------------------------------------------------------------
-NAME = "Kontraktkontoret"
-SUBTITLE = "Læs. Udfyld. Stempel."
-KEYWORDS = "kontor, kontrakt, læsning, stempel, chef, papir, job, skole, børn, leg"
+# Apple søger i navn (maks. 30 tegn), undertitel (30) og søgeord (100) — ikke i beskrivelsen.
+# Søgeord: ingen mellemrum efter komma, og gentag ikke ord fra navn/undertitel.
+NAME = "Kontraktkontoret: Læsespil"
+SUBTITLE = "Sjovt kontorspil for børn"
+KEYWORDS = "spil,læse,læsning,lær,dansk,kontor,kontrakt,stempel,chef,skole,job,leg,rolleleg,regne,stave,papir"
+PRIMARY_CATEGORY = "GAMES"
+PRIMARY_SUBCATEGORIES = ("GAMES_FAMILY", "GAMES_CASUAL")
+SECONDARY_CATEGORY = "EDUCATION"
 PROMO = "Dit allerførste job! Hør efter på kunderne, udfyld kontrakter og få dem stemplet af den lidt tossede Chef Bo."
-DESCRIPTION = """Har du nogensinde drømt om at arbejde på et kontor? Med Kontraktkontoret får du dit allerførste rigtige job!
+DESCRIPTION = """Et sjovt læsespil på dansk — uden reklamer og uden køb!
+
+Har du nogensinde drømt om at arbejde på et kontor? Med Kontraktkontoret får du dit allerførste rigtige job!
 
 Du er den nye medarbejder på et lille kontor, hvor alt drejer sig om papir. Kunderne kommer forbi med hver sin sag, og dit job er at læse deres besked, udfylde kontrakten helt rigtigt — og så vente spændt på, at Chef Bo slår sit store stempel.
 
@@ -70,7 +77,7 @@ AGE_RATING_ALL_NONE = {
     "gamblingSimulated": "NONE",
     "gunsOrOtherWeapons": "NONE",
     "healthOrWellnessTopics": False,
-    "kidsAgeBand": "FIVE_AND_UNDER",
+    "kidsAgeBand": "SIX_TO_EIGHT",
     "lootBox": False,
     "medicalOrTreatmentInformation": "NONE",
     "messagingAndChat": False,
@@ -298,7 +305,10 @@ def setup(api):
     # --- App-info (navn + undertitel) ---
     infos = get_one(api, f"/apps/{app_id}/appInfos") or []
     if infos:
-        aid = infos[0]["id"]
+        # Når en ny version er under udarbejdelse, findes der to: den i butikken og den, der kan rettes
+        live = ("READY_FOR_SALE", "READY_FOR_DISTRIBUTION", "REPLACED_WITH_NEW_INFO")
+        info = next((i for i in infos if (i["attributes"].get("state") or i["attributes"].get("appStoreState")) not in live), infos[0])
+        aid = info["id"]
         ilocs = get_one(api, f"/appInfos/{aid}/appInfoLocalizations") or []
         iloc = next((l for l in ilocs if l.get("attributes", {}).get("locale") in (LOCALE, "da-DK")), None)
         if iloc:
@@ -329,15 +339,14 @@ def setup(api):
                      {"data": {"type": "ageRatingDeclarations", "attributes": AGE_RATING_ALL_NONE}},
                      "Udfyld aldersvurdering i webbet: svar 'Ingen' på alt → 4+.")
 
-        # --- Kategorier (kun hvis der er IDs i config) ---
-        for key, rel in (("primaryCategoryId", "primaryCategory"),
-                         ("secondaryCategoryId", "secondaryCategory")):
-            cid = api.cfg.get(key)
-            if cid is not None:
-                api.step(f"kategori ({rel} = {cid})",
-                         "POST", f"/appInfos/{aid}/relationships/{rel}",
-                         {"data": {"type": "appCategories", "id": str(cid)}},
-                         f"Vælg kategorien i webbet (App-info) — den korrekte ID for {rel} er ikke kendt.")
+        # --- Kategorier ---
+        cats = {"primaryCategory": PRIMARY_CATEGORY, "secondaryCategory": SECONDARY_CATEGORY,
+                "primarySubcategoryOne": PRIMARY_SUBCATEGORIES[0], "primarySubcategoryTwo": PRIMARY_SUBCATEGORIES[1]}
+        api.step("kategorier (Spil + Uddannelse)",
+                 "PATCH", f"/appInfos/{aid}",
+                 {"data": {"type": "appInfos", "id": aid,
+                           "relationships": {k: {"data": {"type": "appCategories", "id": c}} for k, c in cats.items()}}},
+                 "Vælg Spil (Familie + Afslappet) som primær og Uddannelse som sekundær kategori i App-info.")
 
     # --- Privatliv (Ingen data indsamles) ---
     # Ressourcen findes ikke i den offentlige API (verificeret: 404 på alle veje) —
@@ -400,7 +409,6 @@ def setup(api):
                 api.manual.append("Udfyld 'Info til review' i webbet (e-mail + bemærkninger).")
 
     # --- Faste manuelle trin (kan ikke laves via API) ---
-    api.manual.append("Kategorier: vælg Uddannelse (primær) + Underholdning (sekundær) i App-info, hvis det ikke er sat.")
     api.manual.append("App-ikon (1024 px): upload Assets.xcassets/AppIcon.appiconset/AppIcon.png i webbet.")
     api.manual.append("Pris: vælg 'Gratis' (Pris og tilgængelighed) — det er ofte forudvalgt.")
 
