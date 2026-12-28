@@ -97,6 +97,22 @@ PERFEKT FOR BARN:
 Godt jobbet, medarbeider!""",
 }
 
+URL = "https://hartdesigns.github.io/KontraktSpillet/"
+PRIVACY_URL = URL + "privatliv.html"
+# "Nyt i denne version" (1.1.0)
+WHATS_NEW = """Nu også på iPhone!
+
+• Spil Kontraktkontoret på både iPhone og iPad.
+• Møderne med Chef Bo har fået mange nye emner og afstemninger.
+• Spillet findes nu også på norsk. Skift sprog på forsiden.
+• En masse små rettelser."""
+WHATS_NEW_NO = """Nå på norsk — og på iPhone!
+
+• Hele spillet er på norsk. Du kan bytte språk på forsiden.
+• Spill Kontraktkontoret på både iPhone og iPad.
+• Møtene med Sjef Bo har fått mange nye temaer og avstemninger.
+• Masse små forbedringer."""
+
 REVIEW_NOTES = """Single-player, fully offline office game for kids. The player reads a customer's order, fills in a contract with the correct details, and the office boss stamps it. The app is 100% offline: no network access, no ads, no in-app purchases, no social features, no sign-in. Progress is saved on the device. Nothing to configure — just start playing.
 
 Enkeltspiller-kontorspil for børn, 100 % offline. Spilleren læser en kundes bestilling, udfylder en kontrakt med de rette oplysninger, og kontorchefen stempler den. Ingen netværksgennemstrømning, ingen reklamer, ingen køb, ingen sociale funktioner. Fremskridt gemmes på enheden."""
@@ -114,6 +130,10 @@ AGE_RATING_ALL_NONE = {
     "lootBox": False,
     "medicalOrTreatmentInformation": "NONE",
     "messagingAndChat": False,
+    "socialMedia": False,
+    "socialMediaAgeRestricted": False,
+    "datingAndRelationships": False,
+    "sharedLocation": False,
     "parentalControls": False,
     "profanityOrCrudeHumor": "NONE",
     "ageAssurance": False,
@@ -135,28 +155,11 @@ AGE_RATING_ALL_NONE = {
 LOCALE = "da"
 
 # Skærmbilleder: (filnavn i Screenshots/, display-type i App Store)
-SCREENSHOTS = [
-    ("iphone-69-1-titel.png", "APP_IPHONE_67", "APP_IPHONE_67"),
-    ("iphone-69-2-kunde.png", "APP_IPHONE_67", "APP_IPHONE_67"),
-    ("iphone-69-3-kontrakt.png", "APP_IPHONE_67", "APP_IPHONE_67"),
-    ("iphone-69-4-stempel.png", "APP_IPHONE_67", "APP_IPHONE_67"),
-    ("iphone-69-5-butik.png", "APP_IPHONE_67", "APP_IPHONE_67"),
-    ("iphone-69-6-indret.png", "APP_IPHONE_67", "APP_IPHONE_67"),
-    ("ipad-11-titel.png", "APP_IPAD_PRO_3GEN_11", "APP_IPAD_PRO_11"),
-    ("ipad-11-intro.png", "APP_IPAD_PRO_3GEN_11", "APP_IPAD_PRO_11"),
-    ("ipad-11-kontor.png", "APP_IPAD_PRO_3GEN_11", "APP_IPAD_PRO_11"),
-    ("ipad-11-butik.png", "APP_IPAD_PRO_3GEN_11", "APP_IPAD_PRO_11"),
-    ("ipad-13-titel.png", "APP_IPAD_PRO_129", "APP_IPAD_PRO_13"),
-    ("ipad-13-intro.png", "APP_IPAD_PRO_129", "APP_IPAD_PRO_13"),
-    ("ipad-13-kontor.png", "APP_IPAD_PRO_129", "APP_IPAD_PRO_13"),
-    ("ipad-13-butik.png", "APP_IPAD_PRO_129", "APP_IPAD_PRO_13"),
-]
-
 SCENES = ("1-titel", "2-kunde", "3-kontrakt", "4-stempel", "5-butik", "6-indret")
-SCREENSHOTS_NO = [(f"{dev}-{n}.png", main, alt) for dev, main, alt in (
+SCREENSHOTS = [(f"{dev}-{n}.png", main, alt) for dev, main, alt in (
     ("iphone-69", "APP_IPHONE_67", "APP_IPHONE_67"),
     ("ipad-11", "APP_IPAD_PRO_3GEN_11", "APP_IPAD_PRO_11"),
-    ("ipad-13", "APP_IPAD_PRO_129", "APP_IPAD_PRO_13")) for n in SCENES]
+    ("ipad-13", "APP_IPAD_PRO_3GEN_129", "APP_IPAD_PRO_3GEN_129")) for n in SCENES]
 
 # ---------------------------------------------------------------------------
 # Konfiguration + API-klient
@@ -335,7 +338,8 @@ def setup(api):
             {"data": {"type": "appStoreVersionLocalizations", "id": lid,
                        "attributes": {"description": DESCRIPTION,
                                       "keywords": KEYWORDS,
-                                      "promotionalText": PROMO}}},
+                                      "promotionalText": PROMO,
+                                      "supportUrl": URL, "whatsNew": WHATS_NEW}}},
             "Fyld beskrivelse/nøgleord ud i webbet (App-info).")
     else:
         api.manual.append("Fyld beskrivelse/nøgleord ud i webbet (App-info) — API'et fandt ikke lokalisationen.")
@@ -663,9 +667,10 @@ def norsk(api):
         return api.summary()
     for what, kind, parent, attrs in (
         ("navn + undertitel", "appInfoLocalizations", ("appInfo", "appInfos", info["id"]),
-         {"name": NORSK["name"], "subtitle": NORSK["subtitle"]}),
+         {"name": NORSK["name"], "subtitle": NORSK["subtitle"], "privacyPolicyUrl": PRIVACY_URL}),
         ("beskrivelse, søgeord og markedsføring", "appStoreVersionLocalizations", ("appStoreVersion", "appStoreVersions", version["id"]),
-         {"description": NORSK["description"], "keywords": NORSK["keywords"], "promotionalText": NORSK["promo"]}),
+         {"description": NORSK["description"], "keywords": NORSK["keywords"], "promotionalText": NORSK["promo"],
+          "supportUrl": URL, "whatsNew": WHATS_NEW_NO}),
     ):
         rel, ptype, pid = parent
         found = next((l for l in get_one(api, f"/{ptype}/{pid}/{kind}") or [] if l["attributes"].get("locale") == NORSK["locale"]), None)
@@ -677,7 +682,7 @@ def norsk(api):
                      {"data": {"type": kind, "attributes": dict(attrs, locale=NORSK["locale"]),
                                "relationships": {rel: {"data": {"type": ptype, "id": pid}}}}})
     vlocs = get_one(api, f"/appStoreVersions/{version['id']}/appStoreVersionLocalizations") or []
-    do_screenshots(api, next((l["id"] for l in vlocs if l["attributes"].get("locale") == NORSK["locale"]), None), SCREENSHOTS_NO, "no")
+    do_screenshots(api, next((l["id"] for l in vlocs if l["attributes"].get("locale") == NORSK["locale"]), None), SCREENSHOTS, "no")
     api.summary()
 
 
