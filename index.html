@@ -3690,7 +3690,7 @@ ${v.showStamp ? `<div class="slam stamp-pos" data-key="stamp"><div class="${v.st
 </div>
 ${v.showVerdict ? `<div class="${v.verdictCls}" data-key="verdict">
 <div class="verdict-head"><h2 class="disp h-mid" style="margin:0">${esc(v.verdictTitle)}</h2><div style="display:flex;gap:4px" aria-label="${esc(v.starsAria)}">${v.earned.map(st => `<span class="${st.cls}">${ICON.starSolid}</span>`).join('')}</div></div>
-<div class="disp remark">“${esc(v.remark)}”</div>
+<div class="disp remark">${LANG === 'no' ? '«' : '“'}${esc(v.remark)}${LANG === 'no' ? '»' : '”'}</div>
 <div class="muted-text">${esc(v.verdictSub)}</div>
 <div class="btn-row" style="margin-top:auto">
 ${v.canRetry ? `<button class="btn btn-berry" type="button" data-on="${on(v.retry)}">${T('Ret kontrakten')}</button>` : ''}

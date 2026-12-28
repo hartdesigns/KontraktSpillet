@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-/* Test af sprogene (ekstraherer koden direkte fra index.html). Køres med: node test-sprog.mjs */
+/* Test af sprogene (ekstraherer koden direkte fra index.html). Køres med: node test-sprog.mjs [evt. appens game.html] */
 import { readFileSync } from 'fs';
-const h = readFileSync(new URL('./index.html', import.meta.url), 'utf8').match(/<script>([\s\S]*)<\/script>/)[1];
+const h = readFileSync(process.argv[2] || new URL('./index.html', import.meta.url), 'utf8').match(/<script>([\s\S]*)<\/script>/)[1];
 let fejl = 0;
 const check = (navn, liste) => { console.log((liste.length ? 'FEJL ' : 'ok   ') + navn); liste.slice(0, 15).forEach(x => console.log('       ' + x)); if (liste.length) fejl++; };
 const unesc = s => s.replace(/\\(.)/g, '$1');

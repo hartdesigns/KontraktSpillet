@@ -69,8 +69,7 @@ def main(src_path, out_path):
     # App-ordvalg: "i browseren" giver ingen mening i en app
     html = html.replace(
         "Spillet gemmes automatisk i browseren.",
-        "Spillet gemmes automatisk.",
-        1,
+        "Spillet gemmes automatisk.",  # alle steder: både på skærmen og som nøgle i ordbogen
     )
 
     # Viewport: spild ikke tid med zoom (det ødelægger spillets layout)

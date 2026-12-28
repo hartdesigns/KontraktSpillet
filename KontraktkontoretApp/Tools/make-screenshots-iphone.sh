@@ -53,7 +53,7 @@ fill = "var c=game.state.customers[0].correct;"
 steps = {
     "1-titel": [],
     "2-kunde": [(800, start)],
-    "3-kontrakt": [(800, start), (3200, fill + "game.setState({form:Object.assign(game.emptyForm(),{name:c.name})});game.phoneGo(1);")],
+    "3-kontrakt": [(800, start), (3200, fill + "game.setState({form:Object.assign(game.emptyForm(),innerWidth>500?Object.assign({},c,{price:null}):{name:c.name})});game.phoneGo(1);")],
     "4-stempel": [(800, start), (3200, fill + "game.setState({form:Object.assign({},c)});game.phoneGo(5);"),
                   (3600, "game.sign();"), (5400, "game.send();")],
     "5-butik": [(800, "game.openShop();")],

@@ -152,6 +152,11 @@ SCREENSHOTS = [
     ("ipad-13-butik.png", "APP_IPAD_PRO_129", "APP_IPAD_PRO_13"),
 ]
 
+SCENES = ("1-titel", "2-kunde", "3-kontrakt", "4-stempel", "5-butik", "6-indret")
+SCREENSHOTS_NO = [(f"{dev}-{n}.png", main, alt) for dev, main, alt in (
+    ("iphone-69", "APP_IPHONE_67", "APP_IPHONE_67"),
+    ("ipad-11", "APP_IPAD_PRO_3GEN_11", "APP_IPAD_PRO_11"),
+    ("ipad-13", "APP_IPAD_PRO_129", "APP_IPAD_PRO_13")) for n in SCENES]
 
 # ---------------------------------------------------------------------------
 # Konfiguration + API-klient
@@ -448,19 +453,19 @@ def setup(api):
     api.summary()
 
 
-def do_screenshots(api, loc_id):
+def do_screenshots(api, loc_id, shots=SCREENSHOTS, sub=""):
     if not loc_id:
         api.manual.append("Skærmbilleder mangler — upload dem i webbet (App-info), eller kør setup igen.")
         return
-    shot_dir = os.path.join(ROOT, "Screenshots")
-    files = [f for f, *_ in SCREENSHOTS if os.path.exists(os.path.join(shot_dir, f))]
+    shot_dir = os.path.join(ROOT, "Screenshots", sub)
+    files = [f for f, *_ in shots if os.path.exists(os.path.join(shot_dir, f))]
     if not files:
         api.manual.append(f"Skærmbilleder mangler i {shot_dir} — kør Tools/make-screenshots.sh først.")
         return
 
     # Gruppér per display-type
     groups = {}
-    for f, dt_main, dt_alt in SCREENSHOTS:
+    for f, dt_main, dt_alt in shots:
         if os.path.exists(os.path.join(shot_dir, f)):
             groups.setdefault(dt_main, (dt_alt, []))[1].append(f)
 
@@ -671,8 +676,8 @@ def norsk(api):
             api.step("norsk " + what, "POST", f"/{kind}",
                      {"data": {"type": kind, "attributes": dict(attrs, locale=NORSK["locale"]),
                                "relationships": {rel: {"data": {"type": ptype, "id": pid}}}}})
-    api.manual.append("Norge skal slås til under Pris og tilgængelighed — appen findes i dag kun i Danmark.")
-    api.manual.append("Norske skærmbilleder skal laves og uploades (ellers vises de danske).")
+    vlocs = get_one(api, f"/appStoreVersions/{version['id']}/appStoreVersionLocalizations") or []
+    do_screenshots(api, next((l["id"] for l in vlocs if l["attributes"].get("locale") == NORSK["locale"]), None), SCREENSHOTS_NO, "no")
     api.summary()
 
 

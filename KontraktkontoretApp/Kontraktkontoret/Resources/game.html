@@ -3674,7 +3674,7 @@ ${v.canContinue ? `<button class="btn btn-go btn-big ready" type="button" data-k
 : `<button class="btn btn-go btn-big ready" type="button" data-key="start" data-on="${on(v.completed ? v.newGame : v.startGame)}">${v.completed ? T('Nyt spil') : T('Start arbejdsdagen')} ${ICON.arrow}</button>`}
 ${!v.completed ? `<button class="btn btn-teal" type="button" data-on="${on(v.openShop)}">${T('Kontorbutikken')}</button>` : ''}
 </div>
-<div class="muted-text">${esc(v.bestText)} · ${T('Spillet gemmes automatisk i browseren.')}${v.wipeAsk ? `<br><b>${T('Er du sikker på du vil starte spillet forfra? Alle dine penge og indkøbte ting forsvinder.')}</b> <button class="linkbtn" type="button" data-key="wipe-yes" data-on="${on(v.newGame)}">${T('Ja, det vil jeg gerne')}</button> · <button class="linkbtn" type="button" data-key="wipe-no" data-on="${on(v.cancelWipe)}">${T('Nej, behold det')}</button>` : ''}</div>
+<div class="muted-text">${esc(v.bestText)} · ${T('Spillet gemmes automatisk.')}${v.wipeAsk ? `<br><b>${T('Er du sikker på du vil starte spillet forfra? Alle dine penge og indkøbte ting forsvinder.')}</b> <button class="linkbtn" type="button" data-key="wipe-yes" data-on="${on(v.newGame)}">${T('Ja, det vil jeg gerne')}</button> · <button class="linkbtn" type="button" data-key="wipe-no" data-on="${on(v.cancelWipe)}">${T('Nej, behold det')}</button>` : ''}</div>
 <div class="langs" role="group" aria-label="Sprog / Språk">${Object.keys(SPROG_NAVN).map(l => `<button class="linkbtn${l === LANG ? ' on' : ''}" type="button" aria-pressed="${l === LANG}" data-key="lang-${l}" data-on="${on(() => setLang(l))}">${SPROG_NAVN[l]}</button>`).join('')}</div>
 <div class="howto">
 <div class="howto-card"><div class="num done static">1</div><div class="disp h3">${T('Læs kunden')}</div><div class="small">${T('Læs sedlen og kundens talebobler. Pas på: nogle skifter mening!')}</div></div>
@@ -3912,7 +3912,7 @@ ${v.showStamp ? `<div class="slam stamp-pos" data-key="stamp"><div class="${v.st
 </div>
 ${v.showVerdict ? `<div class="${v.verdictCls}" data-key="verdict">
 <div class="verdict-head"><h2 class="disp h-mid" style="margin:0">${esc(v.verdictTitle)}</h2><div style="display:flex;gap:4px" aria-label="${esc(v.starsAria)}">${v.earned.map(st => `<span class="${st.cls}">${ICON.starSolid}</span>`).join('')}</div></div>
-<div class="disp remark">“${esc(v.remark)}”</div>
+<div class="disp remark">${LANG === 'no' ? '«' : '“'}${esc(v.remark)}${LANG === 'no' ? '»' : '”'}</div>
 <div class="muted-text">${esc(v.verdictSub)}</div>
 <div class="btn-row" style="margin-top:auto">
 ${v.canRetry ? `<button class="btn btn-berry" type="button" data-on="${on(v.retry)}">${T('Ret kontrakten')}</button>` : ''}
