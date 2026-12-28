@@ -454,6 +454,170 @@ button.vote-opt{display:block;width:100%;text-align:left;font-family:inherit;cur
 @media (min-width:640px){ .meeting-bottom{grid-template-columns:170px 1fr} }
 .small-bo{max-width:170px}
 
+/* ============================================================
+   IPHONE (≤ 500 px): ét felt ad gangen, alt på én skærm.
+   --vvh sættes i JS til den synlige højde, også når tastaturet er fremme.
+   ============================================================ */
+.ph-only{display:none}
+@media (max-width:500px){
+  .ph-only{display:block}
+  .top{flex-wrap:nowrap;gap:6px;padding:6px 12px 8px}
+  .brand-name,.daybox{display:none}
+  .in-game .brand,.in-game [data-key="bag"]{display:none}
+  .controls{flex-wrap:nowrap;gap:6px;width:auto;margin-left:auto;flex:1;min-width:0;justify-content:flex-end}
+  .in-game .count{flex:1 1 auto;justify-content:center}
+  .count{height:44px;font-size:15px;padding:0 7px 0 4px;gap:4px;min-width:0;box-shadow:2px 2px 0 #1d2b3a}
+  .count svg{width:20px;height:20px;flex-shrink:0}
+  .icon-btn{width:44px;height:44px;flex-shrink:0;box-shadow:2px 2px 0 #1d2b3a}
+  .screen{padding:12px 14px 24px}
+  .card{box-shadow:5px 5px 0 #1d2b3a;border-radius:24px}
+  .btn-big{font-size:21px;min-height:60px;padding:0 22px}
+  .ph{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100vh);display:flex;flex-direction:column;overflow:hidden}
+  .ph .top{flex-shrink:0}
+  .ph-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:9px;padding:9px 14px 12px;position:relative;overflow-x:hidden;overflow-y:auto}
+  .ph-main > *{flex-shrink:0}
+  .ph-main .stage,.ph-main .btn{flex-shrink:0}
+
+  /* Kunden kommer ind: hele kontoret med pynt, replikkerne under */
+  .ph-room{flex:1 1 200px;min-height:200px;display:flex;justify-content:center;overflow:hidden;padding:0 6px 6px 0}
+  .ph-room .stage{box-shadow:5px 5px 0 #1d2b3a}
+  .ph-talk{display:flex;flex-direction:column;gap:7px;padding-left:12px}
+  .ph-talk .bubble,.ph-scene .bubble{font-size:16px;line-height:20px;padding:8px 12px;box-shadow:3px 3px 0 #1d2b3a}
+  .ph-talk .bubble:not(.alert){background:#fff}
+  .ph-go{width:calc(100% - 4px)}
+
+  /* Mens man skriver: udsnit af samme kontor med kunden ved siden af boblen */
+  .ph-scene{position:relative;overflow:hidden;border:3px solid #1d2b3a;border-radius:20px;min-height:174px;padding:8px 8px 8px 138px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;background:linear-gradient(0deg,#c2185b 0 14px,#1d2b3a 14px 16px,#ffd84d 16px 30px,#1d2b3a 30px 32px,#d3f4f1 32px)}
+  .ph-scene .stage{position:absolute;left:-72px;bottom:-201px;width:420px;border:0;border-radius:0;box-shadow:none}
+  .ph-scene .wall-cal,.ph-scene .wall-clock{display:none}
+  .ph-scene .bubble{width:100%;z-index:4}
+  .ph-scene .ph-again{margin-top:auto}
+  .at-name .ph-scene{flex:1 1 174px;max-height:330px}
+  .at-name .ph-card{flex:0 0 auto}
+  .ph-again{position:relative;z-index:4;min-height:44px;padding:0 14px;border-radius:999px;font-size:15px;box-shadow:2px 2px 0 #1d2b3a}
+  .ph-main .note{margin:2px 6px;max-width:none;padding:5px 14px 7px;transform:rotate(-.7deg);box-shadow:3px 3px 0 #1d2b3a}
+  .ph-main .note.crumple{transform:rotate(.7deg)}
+  .ph-main .note .nf-hand,.ph-main .note [class^="nf-"]{line-height:25px}
+  .ph-main .note .lbl{margin:0 !important;line-height:14px}
+  .note-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:10px;font-size:.9em}
+  .ph-card{flex:1 0 auto;margin-right:4px;padding:10px 12px 12px;border-radius:20px;box-shadow:4px 4px 0 #1d2b3a;display:flex;flex-direction:column;gap:9px}
+  .ph-tabs{display:grid;grid-template-columns:1fr 1.35fr 1fr 1fr 1fr;gap:5px}
+  .ph-tab{height:44px;padding:0;border:3px solid #b9d9ca;border-radius:12px;background:#fff;color:#1d2b3a;font-weight:800;font-size:13px;line-height:15px}
+  .ph-tab.done{border-color:#1d2b3a;background:#d3f4f1}
+  .ph-tab.on{border-color:#1d2b3a;background:#c2185b;color:#fff}
+  .ph-q{font-size:20px;line-height:24px;font-weight:600}
+  .ph-opts{flex:1 1 164px;min-height:164px;max-height:290px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(44px,1fr);gap:10px;padding:0 3px 3px 0}
+  .ph-opts .chip{min-height:44px;font-size:16px;padding:4px 6px;gap:5px}
+  .ph-opts .chip svg{width:18px;height:18px}
+  .ph-opts.with-icon .chip{font-size:15px;padding:4px 2px}
+  .ph-name{display:flex;gap:8px}
+  .ph-name .name-input{flex:1;min-width:0;font-size:25px;padding:0 10px}
+  .ph-name .name-input.long{font-size:20px}
+  .ph-name .btn{min-height:54px;width:58px;padding:0;border-radius:14px;box-shadow:3px 3px 0 #1d2b3a}
+  .ph-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .ph-row{min-height:48px;padding:3px 10px;border:2px solid #b9d9ca;border-radius:12px;background:#fff;color:#1d2b3a;text-align:left;min-width:0}
+  .ph-row:first-child{grid-column:1/-1}
+  .ph-row .lbl{display:block;font-size:11px;line-height:14px}
+  .ph-row .disp{display:block;font-size:17px;line-height:21px;font-weight:600;overflow-wrap:anywhere}
+  .ph-sig{height:52px;overflow:hidden;border-bottom:2px solid #1d2b3a}
+  .ph-sig svg{height:52px;max-width:100%}
+  .ph-card .retry-note{max-width:100%}
+  .ph-card .ph-send{margin-top:auto;width:calc(100% - 4px);min-height:56px;font-size:19px;padding:0 12px}
+  /* Tastaturet er fremme */
+  .is-typing .top{display:none}
+  .is-typing .ph-card{flex:0 0 auto}
+  .is-low .is-typing .ph-tabs,.is-low .is-typing .ph-again{display:none}
+  /* Små iPhones (SE, mini) */
+  .is-short .ph-main{gap:7px;padding-top:7px;padding-bottom:8px}
+  .is-short .ph-scene{min-height:150px}
+  .is-short .is-typing .ph-scene{min-height:112px}
+  .is-short .ph-scene .ph-again{position:absolute;left:5px;bottom:5px;margin:0;padding:0 7px;font-size:12px}
+  .is-short .ph-sig,.is-short .ph-sig svg{height:44px}
+  .is-short .ph-row{min-height:43px;padding-block:1px}
+  .is-short .ph-card{padding:8px 10px 10px;gap:7px}
+  .is-short .ph-opts{gap:8px;flex-basis:154px;min-height:154px}
+  .is-typing .ph-scene{flex:1 1 112px;min-height:112px}
+
+  .kaj-toast{position:absolute;top:58px;bottom:auto;left:8px;right:16px;align-items:flex-start}
+  .is-typing .kaj-toast{top:4px}
+  .kaj-bubble{margin:8px 0 0;flex:1;min-width:0}
+  .kajIn{animation-name:kajInTop}
+
+  /* Chef Bos gennemgang */
+  .ph-bo{position:relative;border:3px solid #1d2b3a;border-radius:20px;background:#ffe0ec;padding:10px 10px 10px 146px;min-height:166px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;overflow:hidden}
+  .ph-bo-fig{position:absolute;left:6px;bottom:-14px;width:134px;transform-origin:50% 100%}
+  .ph-bo-fig svg{width:134px;height:auto;display:block}
+  .ph-bo .bubble{background:#fff;font-size:16px;line-height:20px;padding:8px 12px}
+  .ph-bo .bubble.tail-b::after{display:none}
+  .ph-bo .ph-status{font-size:14px;line-height:17px;font-weight:600}
+  .ph-review .paper{padding:12px 14px}
+  .ph-review .paper-head{padding-bottom:6px;margin-bottom:2px}
+  .ph-review .paper-row{min-height:40px;padding:0 6px}
+  .ph-review .paper-lbl{width:84px}
+  .ph-review .paper-sig{padding-top:2px}
+  .ph-review .paper-sig svg{height:44px;max-width:180px}
+  .ph-review.shake .paper-sig{display:none}
+  .ph-review.shake .paper-row{min-height:36px}
+  .ph-review .verdict{min-height:0;padding:12px 14px;border-radius:20px;box-shadow:5px 5px 0 #1d2b3a;gap:8px;margin-right:5px}
+  .ph-review .verdict .h-mid{font-size:24px}
+  .ph-review .verdict .btn{width:100%}
+  .ph-review .coin-pop{bottom:auto;top:-14px;right:10px;font-size:20px}
+
+  /* Indretning */
+  .ph-deco .deco-sticky{display:none}
+  .ph-deco .bubble{font-size:15px;line-height:19px;padding:7px 12px;box-shadow:3px 3px 0 #1d2b3a}
+  .ph-inv{display:flex;gap:9px;overflow-x:auto;padding:3px 6px 7px 3px;margin:0 -14px;padding-inline:14px}
+  .ph-inv .inv{flex:0 0 92px;padding:6px 4px;box-shadow:3px 3px 0 #1d2b3a}
+  .ph-inv .inv svg{width:46px;height:46px}
+  .ph-inv.inv-grid button{touch-action:pan-x}
+  .ph-inv .inv-where{display:none}
+  .ph-deco .btn-row{flex-wrap:nowrap;gap:8px;padding-right:4px}
+  .ph-deco .btn-row .btn{flex:1 1 0;min-width:0;min-height:48px;padding:0 6px;font-size:16px;line-height:18px}
+
+  /* De øvrige skærme */
+  .shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 5px 8px 0}
+  .shop-card{padding:9px;border-radius:18px;box-shadow:3px 3px 0 #1d2b3a}
+  .shop-card .btn{padding:4px 6px;font-size:14px;line-height:16px}
+  .shop-head{gap:12px;margin-bottom:14px}
+  .shop-title,.shop-quote{flex:1 1 100%;max-width:none}
+  .intro-card{padding:16px;gap:10px}
+  .intro-card .bo-box{max-width:112px}
+  .intro-card .stack{gap:11px}
+  .intro-card .btn-big,.done-card .btn-big,.name-card .btn-big{width:calc(100% - 4px)}
+  .h-big{font-size:30px}
+  .event-art .bo-box{max-width:150px}
+  .food{margin-top:-30px}
+  .meeting-card{padding:14px;gap:14px}
+  .whiteboard{padding:14px 16px;min-height:0}
+  .meeting-bottom{grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:start}
+  .meeting-bottom .btn-big{width:100%;padding:8px 10px;font-size:18px;line-height:21px}
+  .done-card{padding:16px;gap:14px}
+  .done-bo .bo-box{max-width:120px}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .stat{padding:8px;border-radius:14px}
+  .stat .lbl{font-size:10px;letter-spacing:.02em}
+  .stat-num{font-size:20px;white-space:nowrap}
+  .name-card{padding:16px;gap:10px}
+  .name-card .bo-box{max-width:110px}
+  .title-h1{font-size:54px}
+  .title-text{gap:15px}
+  .howto{grid-template-columns:1fr}
+
+  /* Finalen: samme scene, stablet i højden (560 × 1120) */
+  .fin-side{width:22px !important}
+  .fin-head{left:30px !important;right:30px !important;top:62px !important}
+  .fin-head .fin-title{font-size:52px !important;line-height:54px !important}
+  .fin-bo{left:34px !important;top:236px !important}
+  .fin-say{left:262px !important;top:232px !important;width:258px !important}
+  .fin-dip{left:46px !important;top:500px !important}
+  .fin-cannon{left:252px !important;top:884px !important}
+  .fin-boom{left:196px !important;top:872px !important}
+  .fin-burst{left:290px !important;top:956px !important}
+  .mission{flex:1 1 100%;padding:14px 16px}
+  .fin-buttons{flex:1 1 100%}
+}
+@keyframes kajInTop{0%{transform:translateY(-140%) rotate(-8deg)}70%{transform:translateY(6%) rotate(3deg)}100%{transform:none}}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
 }
@@ -1175,7 +1339,7 @@ class Component extends DCLogic {
       tries: 0, talking: false, changed: false, kaj: false, kajGone: false,
       revStep: 0, verdict: null, retryNote: '',
       money: save.money, earned: save.earned, owned: save.owned, place: save.place, saveDay: save.day, cleared: save.cleared, playerName: save.name, contracts: save.contracts, dayContracts: 0, nameDraft: '',
-      clock: 0, timeUp: false, warned: false, signed: false, signing: false, signN: 0, poke: null, disco: false,
+      clock: 0, timeUp: false, warned: false, signed: false, signing: false, signN: 0, poke: null, disco: false, pf: -1, pt: null,
       event: null, giftDone: false, meetingDone: false, bonus: 0, newItems: [], decoSel: null, decoMsg: '', recent: [], steps: ['', '', '', '', ''], boLine: '', doneQuote: '', final: false, justWiped: false, wipeAsk: false, introTip: '', introTitle: '', shopFrom: 'title', justBought: null, globe: 0, snowing: false,
       dayMoney: 0, dayStars: 0, results: [], muted: false, best: loadBest()
     };
@@ -1298,7 +1462,7 @@ class Component extends DCLogic {
     if (s.screen !== 'decorate') { this.poke(k); return; }
     if (s.decoSel) { this.placeItem(s.decoSel, k); return; }
     if (s.place[k]) { this.sfx('blip'); this.setState({ decoSel: s.place[k], decoMsg: 'Træk den til en ny plads — eller tryk på pladsen.' }); }
-    else this.setState({ decoMsg: 'Vælg først en ting til højre.' });
+    else this.setState({ decoMsg: isPhone() ? 'Vælg først en ting nedenunder.' : 'Vælg først en ting til højre.' });
   }
   storeItem(id) {
     const s = this.state; if (!id) return;
@@ -1344,14 +1508,30 @@ class Component extends DCLogic {
     const c = this.state.customers[idx];
     const placed = Object.keys(this.state.place).map(k => this.state.place[k]).filter(id => NOTICE[id]);
     const notice = placed.length && Math.random() < 0.45 && !(c.t.typo && c.t.change) ? pick(NOTICE[pick(placed)]) : '';
-    this.setState({ screen: 'office', idx, notice, form: this.emptyForm(), tries: 0, talking: true, changed: false, kaj: false, kajGone: false, verdict: null, retryNote: '', revStep: 0, signed: false, signing: false });
+    this.setState({ screen: 'office', idx, notice, form: this.emptyForm(), tries: 0, talking: true, changed: false, kaj: false, kajGone: false, verdict: null, retryNote: '', revStep: 0, signed: false, signing: false, pf: -1, pt: null });
     this.sfx('walk');
     let done = 1600;
     if (c.t.kaj) { this.later(2600, () => { this.setState({ kaj: true }); this.sfx('ding'); }); done = Math.max(done, 3000); }
-    if (c.t.change) { this.later(4300, () => { this.setState({ changed: true }); this.sfx('ding'); }); done = Math.max(done, 4700); }
+    if (c.t.change) { this.later(4300, () => { this.setState({ changed: true, pt: c.changeLine }); this.sfx('ding'); }); done = Math.max(done, 4700); }
     this.later(done, () => this.setState({ talking: false }));
   }
-  setField(f, v) { this.sfx('blip'); this.setState({ form: Object.assign({}, this.state.form, { [f]: v }), signed: this.state.signing ? true : false }); }
+  setField(f, v) {
+    this.sfx('blip'); this.setState({ form: Object.assign({}, this.state.form, { [f]: v }), signed: this.state.signing ? true : false });
+    /* iPhone: vis valget et øjeblik, og gå så videre til næste tomme felt */
+    const at = FIELDS.indexOf(f);
+    if (isPhone()) this.later(260, () => { if (this.state.screen === 'office' && this.state.pf === at) this.phoneNext(); });
+  }
+  /* iPhone: pf = -1 kunden kommer ind · 0–4 ét felt ad gangen · 5 hele kontrakten. pt = valgt replik */
+  phoneGo(i) {
+    const a = document.activeElement;
+    if (a && a.id === 'kunde-navn') a.blur();
+    this.setState({ pf: i, pt: null });
+  }
+  phoneNext() {
+    const f = this.state.form;
+    const i = FIELDS.findIndex(k => k === 'name' ? norm(f.name) === '' : f[k] === null);
+    this.phoneGo(i < 0 ? 5 : i);
+  }
   sign() {
     const s = this.state;
     if (s.talking || this.missing() > 0 || s.signed) return;
@@ -1399,13 +1579,14 @@ class Component extends DCLogic {
     }
     this.persist(upd);
     this.sfx('stamp');
+    if (isPhone()) this.later(1300, () => { const el = document.querySelector('.ph-review .verdict'); if (el) el.scrollIntoView({ block: 'end', behavior: 'smooth' }); });
     if (v.ok) { this.sfx('fanfare'); this.later(900, () => this.sfx('coin')); } else this.sfx('boing');
   }
   retry() {
     this.clearTimers();
     this.sfx('blip');
     if (this.state.clock >= DAY_MIN) return this.timeUp();
-    this.setState({ screen: 'office', talking: false, changed: true, kaj: false, kajGone: true, retryNote: 'Chef Bo: ' + this.state.verdict.remark, revStep: 0, signed: false, signing: false });
+    this.setState({ screen: 'office', talking: false, changed: true, kaj: false, kajGone: true, retryNote: 'Chef Bo: ' + this.state.verdict.remark, revStep: 0, signed: false, signing: false, pf: 5, pt: null });
   }
   next() {
     this.sfx('blip');
@@ -1654,6 +1835,8 @@ class Component extends DCLogic {
       introMood: s.day >= 5 ? 'tosset' : 'glad',
       openDesk: () => this.openDesk(),
 
+      pf: s.pf, pt: s.pt, hasName: norm(f.name) !== '',
+      phoneGo: (i) => { this.sfx('blip'); this.phoneGo(i); }, phoneNext: () => { this.sfx('blip'); this.phoneNext(); }, phoneSay: (t) => { this.sfx('blip'); this.setState({ pt: t }); },
       cust: c,
       custMood: s.talking ? 'snak' : 'glad',
       walkCls: s.retryNote ? '' : (s.idx % 2 ? 'walkB' : 'walkA'),
@@ -1665,7 +1848,7 @@ class Component extends DCLogic {
       form: f,
       onName: (e) => this.setState({ form: Object.assign({}, this.state.form, { name: e.target.value }), signed: false }),
       onSend: () => (this.state.signed ? this.send() : this.sign()),
-      onNameKey: (e) => { if (e && e.key === 'Enter') { e.preventDefault(); if (this.state.signed) this.send(); else this.sign(); } },
+      onNameKey: (e) => { if (e && e.key === 'Enter') { e.preventDefault(); if (isPhone()) { if (norm(this.state.form.name)) { this.sfx('blip'); this.phoneNext(); } return; } if (this.state.signed) this.send(); else this.sign(); } },
       numCls,
       services: SERVICES.map(sv => ({ label: sv.id, d: sv.d, cls: f.service === sv.id ? 'chip on' : 'chip', on: f.service === sv.id ? 'true' : 'false', pick: () => this.setField('service', sv.id) })),
       durations: mkChips('duration', DURATIONS),
@@ -2061,6 +2244,95 @@ ${pokePop}
 </div></div>`;
 }
 
+/* ---------- iPhone: kontoret, gennemgangen og indretningen på én skærm ---------- */
+const PHONE_MQ = window.matchMedia('(max-width:500px)');
+function isPhone() { return PHONE_MQ.matches; }
+function isTyping() { const a = document.activeElement; return !!a && a.id === 'kunde-navn'; }
+
+function kajHTML(v) {
+  return v.showKaj ? `<div class="kaj-toast kajIn" data-key="kaj">
+<div class="kaj-fig">${kundeSVG({ shape: 'sekskant', body: '#a9e8e3', acc: 'briller', mood: 'snak' }, 110)}</div>
+<div class="bubble tail-l pop d1 kaj-bubble"><div class="lbl" style="margin-bottom:2px">Kollega Kaj</div>${esc(v.kajLine)}
+<div style="margin-top:8px"><button class="btn btn-small" type="button" data-on="${on(v.dismissKaj)}">Tak, Kaj …</button></div></div>
+</div>` : '';
+}
+
+function phoneOfficeHTML(v) {
+  if (v.pf < 0) return `<main class="ph-main" data-key="room">
+<div class="ph-room" data-key="scene">${roomHTML(v)}</div>
+<div class="ph-talk" data-key="talk">
+<div class="lbl">${esc(v.custLabel)}</div>
+${v.bubbles.map((b, i) => `<div class="${b.cls}" data-key="b${i}">${esc(b.text)}</div>`).join('')}
+</div>
+<button class="btn btn-go ready ph-go" type="button" data-key="go" data-on="${on(() => v.phoneGo(0))}">Udfyld kontrakten ${ICON.arrow}</button>
+${kajHTML(v)}
+</main>`;
+
+  const c = v.cust, t = c.t || {}, typing = v.pf === 0 && isTyping();
+  /* Replikkerne, der betyder noget — den nyeste vises, og man kan bladre tilbage */
+  const alert = v.bubbles.find(b => b.cls.indexOf('alert') > -1);
+  const lines = [c.hello].concat(t.typo ? [c.typoLine] : [], t.math ? [c.mathLine] : [], alert ? [c.changeLine] : []);
+  const cur = lines.includes(v.pt) ? v.pt : (v.pf === 0 && t.typo) ? c.typoLine : alert ? c.changeLine : (v.pf === 4 && t.math) ? c.mathLine : t.typo ? c.typoLine : t.math ? c.mathLine : c.hello;
+  const prev = lines[(lines.indexOf(cur) + lines.length - 1) % lines.length];
+
+  const TAB = ['Navn', 'Opgave', 'Tid', 'Start', 'Pris'];
+  const full = FIELDS.map(k => k === 'name' ? v.hasName : v.form[k] !== null);
+  const steps = [null,
+    ['Hvad skal kunden have hjælp til?', v.services, true], ['Hvor længe?', v.durations], ['Hvornår starter vi?', v.dates],
+    [t.math ? 'Hvad koster det i alt?' : 'Hvad betaler kunden?', v.prices]];
+  let card;
+  if (v.pf === 5) {
+    card = `${v.showRetry ? `<div class="bubble boss retry-note" data-key="retry">${esc(v.retryNote)}</div>` : ''}
+${v.signed ? `<div class="ph-sig" data-key="${v.sigKey}">${sigSVG(c.sig, v.signing)}</div>` : v.showRetry ? '' : `<div class="disp ph-q" data-key="q">Passer det hele? Tryk for at rette.</div>`}
+<div class="ph-rows" data-key="rows">${FIELDS.map((k, i) => `<button class="ph-row" type="button" data-on="${on(() => v.phoneGo(i))}"><span class="lbl">${esc(LABELS[k])}</span><span class="disp">${esc(k === 'name' ? (v.form.name.trim() || '—') : cap(valText(k, v.form[k])))}</span></button>`).join('')}</div>
+<button class="${v.sendCls} ph-send" type="button" data-key="send" data-on="${on(v.onSend)}" ${v.sendDisabled ? 'disabled' : ''}>${esc(v.sendLabel)} ${v.sendIcon === 'send' ? ICON.send : ICON.pen}</button>`;
+  } else {
+    const st = steps[v.pf];
+    card = `<div class="ph-tabs" data-key="tabs">${TAB.map((l, i) => `<button class="ph-tab${i === v.pf ? ' on' : full[i] ? ' done' : ''}" type="button" aria-label="${esc(LABELS[FIELDS[i]])}${full[i] ? ', udfyldt' : ''}" data-on="${on(() => v.phoneGo(i))}">${full[i] && i !== v.pf ? '✓ ' : ''}${l}</button>`).join('')}</div>` +
+      (v.pf === 0
+        ? `<label for="kunde-navn" class="disp ph-q" data-key="q0">Hvordan staves kundens navn?</label>
+<div class="ph-name" data-key="name"><input id="kunde-navn" class="name-input${v.form.name.length > 16 ? ' long' : ''}" type="text" enterkeyhint="next" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" placeholder="For- og efternavn" value="${esc(v.form.name)}" data-oninput="${on(v.onName)}" data-onkey="${on(v.onNameKey)}">
+<button class="btn btn-go" type="button" aria-label="Næste felt" data-on="${on(v.phoneNext)}" ${v.hasName ? '' : 'disabled'}>${ICON.arrow}</button></div>`
+        : `<div class="disp ph-q" data-key="q${v.pf}">${st[0]}</div><div class="ph-opts${st[2] ? ' with-icon' : ''}" role="group" aria-label="${esc(LABELS[FIELDS[v.pf]])}" data-key="opts${v.pf}">${chipsHTML(st[1], st[2])}</div>`);
+  }
+  return `<main class="ph-main${v.pf === 0 ? ' at-name' : ''}" data-key="room">
+<div class="ph-scene" data-key="scene">${roomHTML(v)}
+<div class="bubble sm${cur === c.changeLine && alert ? ' alert' : ''}" data-key="say" aria-live="polite">${esc(cur)}</div>
+${lines.length > 1 ? `<button class="btn ph-again" type="button" data-key="again" data-on="${on(() => v.phoneSay(prev))}">Hvad sagde du før?</button>` : ''}
+</div>
+<div class="${v.noteCls} note" data-key="note">
+${v.noteDoodle === 'kakao' ? '<div class="note-stain" aria-hidden="true"></div>' : ''}${v.noteDoodle === 'hjerte' ? '<div class="note-heart" aria-hidden="true">♥</div>' : ''}
+<div class="lbl" style="font-size:11px">Kundens bestillingsseddel</div>
+<div class="${v.noteFontCls}"><div>Navn: ${esc(v.note.name)}</div>${typing ? '' : `<div class="note-grid"><div>${esc(cap(v.note.service))}</div><div>${esc(v.note.duration)}</div><div>Start: ${esc(v.note.date)}</div><div>${esc(v.note.price)}</div></div>`}</div>
+</div>
+<div class="card ph-card" role="form" aria-label="Kontrakt" data-key="contract">${card}</div>
+${kajHTML(v)}
+</main>`;
+}
+
+function phoneReviewHTML(v) {
+  return `<main class="ph-main ph-review ${v.reviewCls}" data-key="review">
+<div class="ph-bo"><div class="ph-bo-fig ${v.boCls}">${boSVG(v.boMood, 134)}</div>
+<div class="${v.bubbleCls}" data-key="bo-bubble-${v.bubbleCls.indexOf('popB') > -1 ? 'b' : 'a'}">${esc(v.bubbleText)}</div>
+<div><div class="disp ph-status"><span class="${v.statusCls}">${esc(v.statusText)}</span></div><div style="display:flex;gap:5px;margin-top:5px">${v.segs.map(s => `<div class="${s.cls}"></div>`).join('')}</div></div></div>
+${paperHTML(v)}
+${v.showConfetti ? confettiHTML() : ''}
+</main>`;
+}
+
+function phoneDecoHTML(v) {
+  return `<main class="ph-main ph-deco" data-key="room">
+<div class="ph-room" data-key="scene">${roomHTML(v)}</div>
+<div class="${v.decoMsgCls}" data-key="decomsg">${esc(v.decoMsg)}</div>
+${v.hasOwned ? `<div class="inv-grid ph-inv" data-key="invgrid">${v.inventory.map(it => `<button class="${it.cls}" type="button" data-on="${on(it.pick)}" aria-pressed="${it.on}" aria-label="${esc(it.name + ', ' + it.where)}" data-key="inv-${it.kind}">${pyntSVG(it.kind, 60)}<div class="disp inv-name">${esc(it.name)}</div></button>`).join('')}</div>` : ''}
+<div class="btn-row">
+${v.canStore ? `<button class="btn btn-berry" type="button" data-key="store" data-on="${on(v.storeSel)}">Læg på lager</button>` : ''}
+<button class="btn btn-teal" type="button" data-key="toshop" data-on="${on(v.openShop)}">Til butikken</button>
+<button class="btn btn-go" type="button" data-key="finish" data-on="${on(v.closeDecorate)}">Færdig</button>
+</div>
+</main>`;
+}
+
 function officeHTML(v) {
   const isOffice = v.isOffice;
   return `<main class="screen" data-key="room">
@@ -2081,12 +2353,29 @@ ${v.noteDoodle === 'kakao' ? '<div class="note-stain" aria-hidden="true"></div>'
 </div>
 <div class="sidecol">${isOffice ? contractHTML(v) : decoPanelHTML(v)}</div>
 </div>
-${v.showKaj ? `<div class="kaj-toast kajIn" data-key="kaj">
-<div class="kaj-fig">${kundeSVG({ shape: 'sekskant', body: '#a9e8e3', acc: 'briller', mood: 'snak' }, 110)}</div>
-<div class="bubble tail-l pop d1 kaj-bubble"><div class="lbl" style="margin-bottom:2px">Kollega Kaj</div>${esc(v.kajLine)}
-<div style="margin-top:8px"><button class="btn btn-small" type="button" data-on="${on(v.dismissKaj)}">Tak, Kaj …</button></div></div>
-</div>` : ''}
+${kajHTML(v)}
 </main>`;
+}
+
+function paperHTML(v) {
+  return `<div class="paper slideIn">
+<div class="paper-head"><div class="disp" style="font-size:24px;font-weight:700;letter-spacing:.04em">KONTRAKT</div><div class="small strong">${esc(v.contractNo)}</div></div>
+${v.rows.map(r => `<div class="paper-row ${r.cls}"><div class="lbl paper-lbl">${esc(r.label)}</div><div class="disp paper-val">${esc(r.value)}</div>${r.ok ? ICON.ok : ''}${r.bad ? ICON.bad : ''}</div>`).join('')}
+<div class="paper-sig"><div class="lbl">Kundens underskrift</div>${sigSVG(v.cust.sig, false)}</div>
+${v.showMag ? `<svg class="mag2" data-key="mag" width="100" height="100" viewBox="0 0 120 120" aria-hidden="true"><path d="M78 78l30 30" stroke="#1d2b3a" stroke-width="14" stroke-linecap="round"/><path d="M78 78l30 30" stroke="#c2185b" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="50" r="36" fill="#fff" fill-opacity="0.35" stroke="#1d2b3a" stroke-width="9"/><path d="M32 40q6 -12 20 -14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>` : ''}
+${v.showHover ? `<svg class="hover-stamp hover-pos" data-key="hover" width="130" height="120" viewBox="0 0 130 120" aria-hidden="true"><circle cx="65" cy="22" r="18" fill="#c2185b" stroke="#1d2b3a" stroke-width="4"/><rect x="56" y="38" width="18" height="30" fill="#1d2b3a"/><rect x="22" y="66" width="86" height="24" rx="8" fill="#ffd84d" stroke="#1d2b3a" stroke-width="4"/><rect x="16" y="88" width="98" height="14" rx="4" fill="#1d2b3a"/></svg>` : ''}
+${v.showStamp ? `<div class="slam stamp-pos" data-key="stamp"><div class="${v.stampCls}">${esc(v.stampText)}</div></div>` : ''}
+</div>
+${v.showVerdict ? `<div class="${v.verdictCls}" data-key="verdict">
+<div class="verdict-head"><h2 class="disp h-mid" style="margin:0">${esc(v.verdictTitle)}</h2><div style="display:flex;gap:4px" aria-label="${esc(v.starsAria)}">${v.earned.map(st => `<span class="${st.cls}">${ICON.starSolid}</span>`).join('')}</div></div>
+<div class="disp remark">“${esc(v.remark)}”</div>
+<div class="muted-text">${esc(v.verdictSub)}</div>
+<div class="btn-row" style="margin-top:auto">
+${v.canRetry ? `<button class="btn btn-berry" type="button" data-on="${on(v.retry)}">Ret kontrakten</button>` : ''}
+${v.canNext ? `<button class="btn btn-go ready" type="button" data-on="${on(v.next)}">${esc(v.nextLabel)} ${ICON.arrow}</button>` : ''}
+</div>
+${v.showCoin ? `<div class="disp floatup coin-pop">${esc(v.coinText)}</div>` : ''}
+</div>` : ''}`;
 }
 
 function reviewHTML(v) {
@@ -2108,24 +2397,7 @@ function reviewHTML(v) {
 </div>
 </div></div>
 <div class="review-right">
-<div class="paper slideIn">
-<div class="paper-head"><div class="disp" style="font-size:24px;font-weight:700;letter-spacing:.04em">KONTRAKT</div><div class="small strong">${esc(v.contractNo)}</div></div>
-${v.rows.map(r => `<div class="paper-row ${r.cls}"><div class="lbl paper-lbl">${esc(r.label)}</div><div class="disp paper-val">${esc(r.value)}</div>${r.ok ? ICON.ok : ''}${r.bad ? ICON.bad : ''}</div>`).join('')}
-<div class="paper-sig"><div class="lbl">Kundens underskrift</div>${sigSVG(v.cust.sig, false)}</div>
-${v.showMag ? `<svg class="mag2" data-key="mag" width="100" height="100" viewBox="0 0 120 120" aria-hidden="true"><path d="M78 78l30 30" stroke="#1d2b3a" stroke-width="14" stroke-linecap="round"/><path d="M78 78l30 30" stroke="#c2185b" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="50" r="36" fill="#fff" fill-opacity="0.35" stroke="#1d2b3a" stroke-width="9"/><path d="M32 40q6 -12 20 -14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>` : ''}
-${v.showHover ? `<svg class="hover-stamp hover-pos" data-key="hover" width="130" height="120" viewBox="0 0 130 120" aria-hidden="true"><circle cx="65" cy="22" r="18" fill="#c2185b" stroke="#1d2b3a" stroke-width="4"/><rect x="56" y="38" width="18" height="30" fill="#1d2b3a"/><rect x="22" y="66" width="86" height="24" rx="8" fill="#ffd84d" stroke="#1d2b3a" stroke-width="4"/><rect x="16" y="88" width="98" height="14" rx="4" fill="#1d2b3a"/></svg>` : ''}
-${v.showStamp ? `<div class="slam stamp-pos" data-key="stamp"><div class="${v.stampCls}">${esc(v.stampText)}</div></div>` : ''}
-</div>
-${v.showVerdict ? `<div class="${v.verdictCls}" data-key="verdict">
-<div class="verdict-head"><h2 class="disp h-mid" style="margin:0">${esc(v.verdictTitle)}</h2><div style="display:flex;gap:4px" aria-label="${esc(v.starsAria)}">${v.earned.map(st => `<span class="${st.cls}">${ICON.starSolid}</span>`).join('')}</div></div>
-<div class="disp remark">“${esc(v.remark)}”</div>
-<div class="muted-text">${esc(v.verdictSub)}</div>
-<div class="btn-row" style="margin-top:auto">
-${v.canRetry ? `<button class="btn btn-berry" type="button" data-on="${on(v.retry)}">Ret kontrakten</button>` : ''}
-${v.canNext ? `<button class="btn btn-go ready" type="button" data-on="${on(v.next)}">${esc(v.nextLabel)} ${ICON.arrow}</button>` : ''}
-</div>
-${v.showCoin ? `<div class="disp floatup coin-pop">${esc(v.coinText)}</div>` : ''}
-</div>` : ''}
+${paperHTML(v)}
 </div>
 </div>
 ${v.showDim ? '<div class="dim spotlight" data-key="dim"></div>' : ''}
@@ -2233,9 +2505,9 @@ function finalNameHTML(v) {
 function finaleHTML(v) {
   return `<main class="screen" data-key="finale">
 <div class="finale-wrap">
-<div class="stage fin-stage" data-w="1280" data-h="660"><div class="stage-in" style="width:1280px;height:660px">
-<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 96px; background: #c2185b repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 18px, rgba(29,43,58,0.18) 18px 24px); border-right: 4px solid #1d2b3a"></div>
-<div style="position: absolute; right: 0; top: 0; bottom: 0; width: 96px; background: #c2185b repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 18px, rgba(29,43,58,0.18) 18px 24px); border-left: 4px solid #1d2b3a"></div>
+<div class="stage fin-stage" data-w="${isPhone() ? 560 : 1280}" data-h="${isPhone() ? 1120 : 660}"><div class="stage-in" style="width:${isPhone() ? 560 : 1280}px;height:${isPhone() ? 1120 : 660}px">
+<div class="fin-side" style="position: absolute; left: 0; top: 0; bottom: 0; width: 96px; background: #c2185b repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 18px, rgba(29,43,58,0.18) 18px 24px); border-right: 4px solid #1d2b3a"></div>
+<div class="fin-side" style="position: absolute; right: 0; top: 0; bottom: 0; width: 96px; background: #c2185b repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 18px, rgba(29,43,58,0.18) 18px 24px); border-left: 4px solid #1d2b3a"></div>
 <svg width="1280" height="70" viewBox="0 0 1280 70" style="position: absolute; left: 0; top: 0" aria-hidden="true"><path d="M0 18Q640 44 1280 18" fill="none" stroke="#1d2b3a" stroke-width="3"></path><path d="M20 18l22 40l22 -38z" fill="#ef5b93" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M82 18l22 40l22 -38z" fill="#ffd84d" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M144 18l22 40l22 -38z" fill="#34b8b5" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M206 18l22 40l22 -38z" fill="#ffffff" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M268 18l22 40l22 -38z" fill="#ef5b93" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M330 18l22 40l22 -38z" fill="#ffd84d" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M392 18l22 40l22 -38z" fill="#34b8b5" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M454 18l22 40l22 -38z" fill="#ffffff" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M516 18l22 40l22 -38z" fill="#ef5b93" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M578 18l22 40l22 -38z" fill="#ffd84d" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M640 18l22 40l22 -38z" fill="#34b8b5" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M702 18l22 40l22 -38z" fill="#ffffff" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M764 18l22 40l22 -38z" fill="#ef5b93" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M826 18l22 40l22 -38z" fill="#ffd84d" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M888 18l22 40l22 -38z" fill="#34b8b5" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M950 18l22 40l22 -38z" fill="#ffffff" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M1012 18l22 40l22 -38z" fill="#ef5b93" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M1074 18l22 40l22 -38z" fill="#ffd84d" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M1136 18l22 40l22 -38z" fill="#34b8b5" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M1198 18l22 40l22 -38z" fill="#ffffff" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path></svg>
 
 <i class="fin-rain" style="left: 551px; background: #ffd84d; animation-duration: 3.26s; animation-delay: 1.5s"></i>
@@ -2266,15 +2538,15 @@ function finaleHTML(v) {
 <i class="fin-rain" style="left: 263px; background: #ef5b93; animation-duration: 4.29s; animation-delay: 0.26s"></i>
 
 
-<div style="position: absolute; left: 120px; right: 120px; top: 66px; text-align: center">
+<div class="fin-head" style="position: absolute; left: 120px; right: 120px; top: 66px; text-align: center">
 <div style="font-size: 16px; font-weight: 800; letter-spacing: .12em; color: #c2185b">ALLE 20 ARBEJDSDAGE KLARET</div>
 <h1 class="fin-title" style="margin: 4px 0 0; font-family: Fredoka, system-ui, sans-serif; font-size: 68px; line-height: 70px; font-weight: 700; color: #1d2b3a">Du er KONTRAKTCHEF!</h1>
 </div>
 
 <div class="fin-bo" style="position: absolute; left: 118px; top: 330px; width: 238px; height: 272px">${boSVG('jubel', 238)}</div>
-<div style="position: absolute; left: 116px; top: 196px; width: 250px; box-sizing: border-box; padding: 14px 18px; border: 3px solid #1d2b3a; border-radius: 18px; background: #ffffff; box-shadow: 4px 4px 0 #1d2b3a; font-family: Fredoka, system-ui, sans-serif; font-size: 22px; line-height: 27px; font-weight: 600">Prøvetiden er SLUT! Du er ansat. For altid!</div>
+<div class="fin-say" style="position: absolute; left: 116px; top: 196px; width: 250px; box-sizing: border-box; padding: 14px 18px; border: 3px solid #1d2b3a; border-radius: 18px; background: #ffffff; box-shadow: 4px 4px 0 #1d2b3a; font-family: Fredoka, system-ui, sans-serif; font-size: 22px; line-height: 27px; font-weight: 600">Prøvetiden er SLUT! Du er ansat. For altid!</div>
 
-<div style="position: absolute; left: 392px; top: 170px; width: 470px; height: 440px; box-sizing: border-box; padding: 16px; background: #fffaf0; border: 4px solid #1d2b3a; border-radius: 10px; box-shadow: 8px 8px 0 #1d2b3a; transform: rotate(-2deg)">
+<div class="fin-dip" style="position: absolute; left: 392px; top: 170px; width: 470px; height: 440px; box-sizing: border-box; padding: 16px; background: #fffaf0; border: 4px solid #1d2b3a; border-radius: 10px; box-shadow: 8px 8px 0 #1d2b3a; transform: rotate(-2deg)">
 <div style="height: 100%; box-sizing: border-box; border: 3px double #c2185b; outline: 2px solid #ffd84d; outline-offset: -9px; border-radius: 6px; padding: 22px 26px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px">
 <div style="position: absolute; right: -18px; top: -22px; transform: rotate(12deg)"><svg width="84" height="84" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4l9 10l13-4l3 13l13 3l-4 13l10 9l-10 9l4 13l-13 3l-3 13l-13-4l-9 10l-9-10l-13 4l-3-13l-13-3l4-13l-10-9l10-9l-4-13l13-3l3-13l13 4z" fill="#ffd84d" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><circle cx="50" cy="50" r="24" fill="#f2c230" stroke="#1d2b3a" stroke-width="3"></circle><path d="M50 36l4 9l10 1l-7 7l2 10l-9 -5l-9 5l2 -10l-7 -7l10 -1z" fill="#ffffff" stroke="#1d2b3a" stroke-width="2" stroke-linejoin="round"></path></svg></div>
 <div style="font-family: Fredoka, system-ui, sans-serif; font-size: 42px; line-height: 44px; font-weight: 700; letter-spacing: .14em">DIPLOM</div>
@@ -2465,6 +2737,12 @@ function morphChildren(from, to) {
 
 /* ---------- skalering af de tegnede scener ---------- */
 function fitStages() {
+  /* iPhone: rummet fylder den højde, der er tilovers, når replikker og knapper har fået deres */
+  document.querySelectorAll('.stage').forEach(st => {
+    const box = st.parentElement;
+    if (box.classList.contains('ph-room')) st.style.width = Math.floor(Math.min(box.clientWidth - 6, (box.clientHeight - 12) * 616 / 784)) + 'px';
+    else if (st.style.width) st.style.width = '';
+  });
   document.querySelectorAll('.stage').forEach(st => {
     const w = +st.dataset.w, h = +st.dataset.h;
     const s = st.clientWidth / w;
@@ -2485,11 +2763,12 @@ function scheduleRender() {
 function render() {
   const v = game.renderVals();
   HANDLERS = [];
+  const ph = isPhone(), fixed = ph && (v.showRoom || v.isReview);
   let body;
   if (v.isTitle) body = titleHTML(v);
   else if (v.isIntro) body = introHTML(v);
-  else if (v.showRoom) body = officeHTML(v);
-  else if (v.isReview) body = reviewHTML(v);
+  else if (v.showRoom) body = !ph ? officeHTML(v) : v.isOffice ? phoneOfficeHTML(v) : phoneDecoHTML(v);
+  else if (v.isReview) body = ph ? phoneReviewHTML(v) : reviewHTML(v);
   else if (v.isDone) body = doneHTML(v);
   else if (v.isFinalName) body = finalNameHTML(v);
   else if (v.isFinale) body = finaleHTML(v);
@@ -2497,7 +2776,8 @@ function render() {
   else if (v.isShop) body = shopHTML(v);
   else body = titleHTML(v);
   const tpl = document.createElement('template');
-  tpl.innerHTML = `<div id="app" class="app">${headerHTML(v)}${body}</div>`;
+  const typing = fixed && v.isOffice && v.pf === 0 && isTyping();
+  tpl.innerHTML = `<div id="app" class="app${v.inGame ? ' in-game' : ''}${fixed ? ' ph' : ''}${typing ? ' is-typing' : ''}">${headerHTML(v)}${body}</div>`;
   const app = document.getElementById('app');
   const prevScreen = app.getAttribute('data-screen');
   morphEl(app, tpl.content.firstElementChild);
@@ -2578,7 +2858,7 @@ function dragDrop(e) {
     game.storeItem(d.id);
   } else {
     game.sfx('blip');
-    game.setState({ decoMsg: 'Drag den til en plads i rummet — eller til lageret til højre.' });
+    game.setState({ decoMsg: isPhone() ? 'Træk den til en plads i rummet — eller til dine ting nedenunder.' : 'Træk den til en plads i rummet — eller til lageret til højre.' });
   }
 }
 document.addEventListener('pointerup', dragDrop);
@@ -2611,7 +2891,25 @@ document.addEventListener('keydown', e => {
 });
 window.addEventListener('resize', fitStages);
 
+/* ---------- iPhone: følg den synlige skærm, når tastaturet kommer frem ---------- */
+function fitViewport() {
+  const vv = window.visualViewport, root = document.documentElement;
+  const h = Math.round(vv ? vv.height : window.innerHeight);
+  root.style.setProperty('--vvh', h + 'px');
+  root.style.setProperty('--vvt', Math.round(vv ? vv.offsetTop : 0) + 'px');
+  root.classList.toggle('is-low', h < 430);
+  root.classList.toggle('is-short', h < 700);
+  fitStages();
+}
+if (window.visualViewport) { visualViewport.addEventListener('resize', fitViewport); visualViewport.addEventListener('scroll', fitViewport); }
+window.addEventListener('resize', fitViewport);
+['focusin', 'focusout'].forEach(n => document.addEventListener(n, e => { if (e.target.id === 'kunde-navn' && isPhone()) scheduleRender(); }));
+/* Et tryk på en knap må ikke lukke tastaturet, før trykket er talt med — ellers flytter knappen sig */
+document.addEventListener('mousedown', e => { if (isTyping() && isPhone() && e.target.closest('.ph button')) e.preventDefault(); });
+if (PHONE_MQ.addEventListener) PHONE_MQ.addEventListener('change', scheduleRender);
+
 const game = new Component({});
+fitViewport();
 render();
 
 </script>

@@ -1,4 +1,4 @@
-# Kontraktkontoret — iPad-app
+# Kontraktkontoret — app til iPhone og iPad
 
 En færdig til App Store klar version af spillet i `../index.html`. Appen er en tynd Swift-wrapper (WKWebView) omkring spillet — selve spillet er uændret undtagen tre ting:
 
@@ -17,7 +17,7 @@ Den oprindelige web-version (`index.html`) er **ikke** rørt ved.
 | `Kontraktkontoret/GameView.swift` | WKWebView-wrapperen + "papir"-baggrunden |
 | `Kontraktkontoret/Resources/game.html` | Spillet med indlejrede fonts (genereret fil, ~1 MB) |
 | `Kontraktkontoret/Assets.xcassets/` | App-ikon + launch-farve |
-| `Kontraktkontoret/Info.plist` | Metadata: dansk, alle iPad-orienteringer, iPad-kun |
+| `Kontraktkontoret/Info.plist` | Metadata: dansk, alle iPad-orienteringer, iPhone kun på højkant |
 | `project.yml` | XcodeGen-spec — **projektet genereres fra denne fil** |
 | `Tools/embed-fonts.py` | Regenererer `game.html` ud fra `index.html` |
 | `Tools/AppIcon.svg` + `Tools/make-icon.sh` | App-ikonet: Chef Bo med GODKENDT-stempel (1024×1024) |
@@ -92,6 +92,6 @@ Og så: **Submit**.
 
 ## Bemærkninger
 
-- **"Designed for iPad"**: Appen er målrettet iPad (`TARGETED_DEVICE_FAMILY = 2`). Den dukker alligevel automatisk op på iPhone i App Store som "Designed for iPad". Vil du støtte iPhone nativt, så sæt `TARGETED_DEVICE_FAMILY` til `1,2` i Xcode (Target → General).
+- **iPhone og iPad**: Appen understøtter begge (`TARGETED_DEVICE_FAMILY = 1,2`). På skærme op til 500 px bruger spillet iPhone-layoutet: ét felt ad gangen, alt på én skærm. App Store kræver også iPhone-skærmbilleder.
 - **Spar for livet**: Spillets save ligger i WebKit's lager på enheden. Hvis barnet sletter appen, forsvinder fremskridtet — det er den eksisterende adfærd i spillet (localStorage).
 - **Minimum iOS 15** — dækker de fleste skolers/børnenes iPads (2017+).

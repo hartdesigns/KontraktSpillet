@@ -105,8 +105,10 @@ struct GameView: View {
                 // På mindre iPads zoomes hele spillet ned, så det har mindst lige så meget
                 // plads som på 12,9" — ellers ryger knapperne ud under skærmkanten.
                 // Den bredde, der er tilovers, bruger spillet selv (indholdet centreres).
-                let scale = max(0.5, min(1, size.width / reference.width, size.height / reference.height))
-                GameWebView(layoutWidth: (size.width / scale).rounded(.down), scale: scale)
+                // iPhone har sit eget layout i spillet og skal ikke zoomes.
+                let isPhone = UIDevice.current.userInterfaceIdiom == .phone
+                let scale = isPhone ? 1 : max(0.5, min(1, size.width / reference.width, size.height / reference.height))
+                GameWebView(layoutWidth: isPhone ? nil : (size.width / scale).rounded(.down), scale: scale)
             }
             // Tastaturet må ikke gøre rammen lavere: så ville `scale` falde, og hele
             // spillet blive bittesmåt, mens man skriver navnet. Webviewen ruller selv

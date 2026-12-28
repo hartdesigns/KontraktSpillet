@@ -28,8 +28,8 @@ targets:
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: Kontraktkontoret/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        # Kun iPad. (Appen dukker alligevel op på iPhone som "Designed for iPad".)
-        TARGETED_DEVICE_FAMILY: "2"
+        # iPhone (1) og iPad (2). Spillet vælger selv iPhone-layoutet på smalle skærme.
+        TARGETED_DEVICE_FAMILY: "1,2"
         CODE_SIGN_STYLE: automatic
         DEVELOPMENT_TEAM: 4DS8Y8T6JC
         # Fast minimum-version — Xcode 27 har en tendens til at skrive
