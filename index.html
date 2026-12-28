@@ -492,7 +492,7 @@ const TICK_MS = 500; /* ét spil-minut varer et halvt sekund */
 const DATES = ['2. juni', '5. juni', '9. juni', '12. juni', '16. juni', '20. juni'];
 const PRICES = [50, 100, 150, 200, 250, 300];
 const FIELDS = ['name', 'service', 'duration', 'date', 'price'];
-const LABELS = { name: 'Navn', service: 'Ydelse', duration: 'Varighed', date: 'Startdato', price: 'Pris' };
+const LABELS = { name: 'Navn', service: 'Opgave', duration: 'Varighed', date: 'Startdato', price: 'Pris' };
 
 const FIRST = ['Maja', 'Oskar', 'Sofie', 'Ahmed', 'Freja', 'Viggo', 'Ella', 'Noah', 'Liva', 'Bent', 'Alma', 'Emil', 'Ida', 'Karl', 'Laura', 'Malthe', 'Nora', 'Otto', 'Clara', 'Aksel', 'Asta', 'Magnus', 'Olivia', 'William', 'Lærke', 'Frida', 'Johan', 'Esther', 'Anton', 'Selma', 'Yasmin', 'Mikkel', 'Sara', 'Tobias', 'Agnes', 'Rasmus', 'Karla', 'Victor', 'Mathilde', 'Ali', 'Ronja', 'Gudrun', 'Poul', 'Birthe', 'Aya', 'Luna', 'Felix', 'Signe', 'Theo', 'Mille', 'Kasper', 'Josefine', 'Hassan', 'Cecilie', 'Arne', 'Vilma', 'Bjørn', 'Molly', 'Carl', 'Philip'];
 const LAST = ['Møller', 'Holm', 'Lund', 'Bakri', 'Dahl', 'Krag', 'Berg', 'Friis', 'Skov', 'Bøg', 'Jensen', 'Nielsen', 'Hansen', 'Pedersen', 'Andersen', 'Larsen', 'Sørensen', 'Rasmussen', 'Kjær', 'Madsen', 'Kristensen', 'Olsen', 'Thomsen', 'Poulsen', 'Frost', 'Vinther', 'Mikkelsen', 'Østergaard', 'Bjerre', 'Lykke', 'Koch', 'Nørgaard', 'Hald', 'Yilmaz', 'Nguyen', 'Kowalski', 'Ibsen', 'Storm', 'Svendsen', 'Mortensen', 'Brix', 'Juhl', 'Skytte', 'Kirk', 'Ravn'];
@@ -609,7 +609,7 @@ const DAYS = [
   { title: 'Møde-dag', tip: 'Jeg har indkaldt til et vigtigt møde i dag. MEGET vigtigt. Det tager lidt tid, så skynd dig med kunderne!', mod: { meeting: true } },
   { title: 'Kø-kaos', tip: 'Kunderne står i kø helt ned ad gaden — der kommer en ekstra! Til gengæld aflyser jeg alle møder. Og kagen.', mod: { extra: 1, noEvents: true } },
   { title: 'Gunnars fødselsdag', tip: 'Gunnar fylder 3! Der bliver helt sikkert serveret noget lækkert i løbet af dagen. Og fiskefoder.', mod: { gift: true } },
-  { title: 'Kaj har fri', tip: 'Kaj har fri! Hurra … eller? Til gengæld har ALLE kunder både stavefejl OG skifter mening.', mod: { pair: ['typo', 'change'] } },
+  { title: 'Kaj har fri', tip: 'Kaj har fri! Hurra … eller? Til gengæld har ALLE kunder både stavefejl OG skifter mening.', mod: { pair: ['typo', 'change'], kajOff: true } },
   { title: 'Dobbelt-bonus-dag', tip: 'Jeg har fundet sparegrisen! Bliver du færdig før fyraften, får du DOBBELT bonus.', mod: { bonusX: 2 } },
   { title: 'Sovet-over-dag', tip: 'Undskyld! Jeg sov over mig, så vi åbner først kl. 9. Fyraften er stadig kl. 16 — men jeg aflyser alle møder.', mod: { lateStart: 60, noEvents: true } },
   { title: 'Superkaos', tip: 'Alle tricks er i spil — flere på én gang! Jeg har taget BEGGE mine lykkesokker på. På samme fod.', mod: { hard: true } },
@@ -830,11 +830,13 @@ const MEETING_END = [
 ];
 const MEETING_END_BOARD = ['Beslutninger: 0 · Kanelsnegle: 3', 'Beslutninger: 1 (ja til kage)', 'Idéer: 17 · Gode idéer: 2 · Kaj-idéer: 15', 'Varighed: 5 min (plus 50 min)', 'Referat: “Det var hyggeligt.”'];
 const CHART_WORDS = ['synergi!', 'kage-kurve', 'BAM-faktor', 'smil pr. time', 'P.A.P.I.R.', 'Gunnar-indeks'];
-function makeMeeting() {
+/* kajOff: Kaj har fri den dag — så må hverken dagsorden, replikker eller referat nævne ham */
+function makeMeeting(kajOff) {
+  const ok = x => !kajOff || !/Kaj/.test(JSON.stringify(x));
   const mix = a => a.slice().sort(() => Math.random() - 0.5);
-  const votes = AGENDA.filter(a => a[2]), talk = AGENDA.filter(a => !a[2]);
+  const votes = AGENDA.filter(a => a[2] && ok(a)), talk = AGENDA.filter(a => !a[2] && ok(a));
   const points = mix([pick(votes)].concat(mix(talk).slice(0, 2)));
-  return { kind: 'meeting', phase: 'start', points, i: 0, reply: pick(REPLIES), open: pick(MEETING_OPEN), close: pick(MEETING_END), closeSub: pick(MEETING_END_BOARD), answer: null, chosen: null };
+  return { kind: 'meeting', phase: 'start', points, i: 0, reply: pick(REPLIES), open: pick(MEETING_OPEN.filter(ok)), close: pick(MEETING_END.filter(ok)), closeSub: pick(MEETING_END_BOARD.filter(ok)), answer: null, chosen: null };
 }
 const REPLIES = ['Nik klogt', 'Sig: “Spændende!”', 'Skriv noter', 'Kig diskret på uret', 'Sig: “Helt enig!”', 'Rynk panden tænksomt', 'Klap høfligt'];
 const MEETING_START = 10, MEETING_POINT = 15;
@@ -896,7 +898,7 @@ const YES = [
 ];
 const NO = {
   name: ['Øhh… hvem er “{v}”? Tjek lige stavningen af navnet!', 'Navnet er stavet som et nys! Tjek bogstaverne.', '“{v}”? Det lyder som en kage, ikke som kunden!', 'Hov, navnet driller! Læs, hvad kunden selv sagde.'],
-  service: ['Ville kunden virkelig have {v}? Selv min kaffekop ved bedre.', '{V}?! Så kunne jeg lige så godt stemple en dinosaur.', 'Ydelsen er forkert! Kunden ville ikke have {v}.', 'Mit overskæg rynker. Det var vist ikke {v}, kunden ville have.'],
+  service: ['Ville kunden virkelig have {v}? Selv min kaffekop ved bedre.', '{V}?! Så kunne jeg lige så godt stemple en dinosaur.', 'Opgaven er forkert! Kunden ville ikke have {v}.', 'Mit overskæg rynker. Det var vist ikke {v}, kunden ville have.'],
   duration: ['Varigheden er skæv som mit slips! Hvor længe var det nu?', '{V}? Mit ur løb baglæns af skræk!', 'Hov, varigheden passer ikke. Læs sedlen igen!', 'Det er enten for kort eller for langt. Mest forkert.'],
   date: ['Den dato passer ikke! Min kalender begyndte at græde.', '{V}? Den dag holder jeg fri med Gunnar!', 'Datoen er forkert! Tjek sedlen — og hvad kunden sagde.', 'Min kalender siger nej. Den siger sjældent nej.'],
   price: ['Prisen er forkert! Min lommeregner begyndte at synge opera.', '{V}? Så bliver min sparegris sur!', 'Hov, prisen driller! Hvad skulle kunden betale?', 'Pengene passer ikke! Min tegnebog fik hikke.']
@@ -1082,7 +1084,7 @@ const SHOP = [
 const UNLOCK = { medarbejder: 1, kaktus: 1, kop: 1, plakat: 1, plante: 1, kugle: 1, vaerdier: 2, globus: 2, lys: 2, fladfisk: 3, kukur: 3, lava: 3, tyggegummi: 4, neon: 4, radio: 4, disko: 5, guldabe: 5, bamse: 1, yoyo: 1, akvarie: 6, kat: 6, vimpel: 6, stork: 7, trofae: 7, palme: 8, dino: 8 };
 const POKE = {
   kaktus: ['Hov! Det stikker, undskyld!', 'pop'], plante: ['Rasle-rasle', 'pop'], kop: ['Slurp!', 'pop'], globus: ['Snurre-snurr!', 'ding'],
-  lava: ['Blub-blub!', 'pop'], kat: ['Jeg elsker kiks', 'bark'], tyggegummi: ['Klonk! Et tyggegummi!', 'coin'], guldabe: ['Uh-uh-ah-ah!', 'kuk'],
+  lava: ['Svuuup … svuuup …', 'lava'], kat: ['Jeg elsker kiks', 'bark'], tyggegummi: ['Klonk! Et tyggegummi!', 'coin'], guldabe: ['Uh-uh-ah-ah!', 'kuk'],
   akvarie: ['Blub!', 'pop'], stork: ['Klap-klap-klap!', 'klap'], plakat: ['Hæng i!', 'blip'], lys: ['Blink-blink!', 'ding'],
   disko: ['DISKO!', 'jingle'], vaerdier: ['P.A.P.I.R.!', 'blip'], fladfisk: ['Flap!', 'boing'], kukur: ['Kukkuk! Kukkuk!', 'kuk'],
   neon: ['Bzzzzt!', 'buzz'], medarbejder: ['Det er dig!', 'coin'], radio: ['♪ Dum-di-dum ♪', 'jingle'], bamse: ['Ninus vil have et kram!', 'pop'], yoyo: ['Yo-yo-yo!', 'yoyo'],
@@ -1232,6 +1234,7 @@ class Component extends DCLogic {
       if (name === 'boing') tone(460, 0.6, 'sine', 0.25, 0.16, 110);
       if (name === 'yoyo') { tone(320, 0.28, 'sine', 0, 0.13, 760); tone(760, 0.3, 'sine', 0.3, 0.13, 300); }
       if (name === 'pop') tone(420, 0.12, 'sine', 0, 0.14, 900);
+      if (name === 'lava') { tone(130, 0.5, 'sine', 0, 0.16, 260); tone(260, 0.55, 'sine', 0.45, 0.14, 120); }
       if (name === 'meow') { tone(620, 0.18, 'sine', 0, 0.12, 900); tone(900, 0.25, 'sine', 0.18, 0.1, 520); }
       if (name === 'bark') { tone(240, 0.1, 'square', 0, 0.1, 190); tone(200, 0.12, 'square', 0.14, 0.1, 150); }
       if (name === 'kuk') { tone(780, 0.16, 'sine', 0, 0.14); tone(620, 0.22, 'sine', 0.2, 0.14); tone(780, 0.16, 'sine', 0.55, 0.12); tone(620, 0.22, 'sine', 0.75, 0.12); }
@@ -1417,9 +1420,9 @@ class Component extends DCLogic {
     const s = this.state, d = s.day, mod = dayMod(d);
     if (mod.noEvents) return null;
     if (mod.gift && !s.giftDone) return { kind: 'gift', phase: 'offer', gift: GIFTS[dayDate(d).weekday] };
-    if (mod.meeting && !s.meetingDone) return makeMeeting();
+    if (mod.meeting && !s.meetingDone) return makeMeeting(mod.kajOff);
     if (d >= 2 && !s.giftDone && Math.random() < 0.4) return { kind: 'gift', phase: 'offer', gift: GIFTS[dayDate(d).weekday] };
-    if (d >= 3 && !s.meetingDone && Math.random() < 0.4) return makeMeeting();
+    if (d >= 3 && !s.meetingDone && Math.random() < 0.4) return makeMeeting(mod.kajOff);
     return null;
   }
   giftAnswer(yes) {
@@ -1948,7 +1951,7 @@ ${!v.completed ? `<button class="btn btn-teal" type="button" data-on="${on(v.ope
 <div class="muted-text">${esc(v.bestText)} · Spillet gemmes automatisk i browseren.${v.wipeAsk ? `<br><b>Er du sikker på du vil starte spillet forfra? Alle dine penge og indkøbte ting forsvinder.</b> <button class="linkbtn" type="button" data-key="wipe-yes" data-on="${on(v.newGame)}">Ja, det vil jeg gerne</button> · <button class="linkbtn" type="button" data-key="wipe-no" data-on="${on(v.cancelWipe)}">Nej, behold det</button>` : ''}</div>
 <div class="howto">
 <div class="howto-card"><div class="num done static">1</div><div class="disp h3">Læs kunden</div><div class="small">Læs sedlen og kundens talebobler. Pas på: nogle skifter mening!</div></div>
-<div class="howto-card"><div class="num done static">2</div><div class="disp h3">Udfyld kontrakten</div><div class="small">Navn, ydelse, varighed, dato og pris.</div></div>
+<div class="howto-card"><div class="num done static">2</div><div class="disp h3">Udfyld kontrakten</div><div class="small">Navn, opgave, varighed, dato og pris.</div></div>
 <div class="howto-card"><div class="num done static">3</div><div class="disp h3">Chef Bo stempler</div><div class="small">Godkendt giver penge og stjerner — penge giver pynt, og flest stjerner på en dag giver rekord!</div></div>
 </div>
 </div>
@@ -1997,7 +2000,7 @@ ${v.showRetry ? `<div class="bubble boss wiggle retry-note" data-key="retry">${e
 <label for="kunde-navn" class="field-head"><span class="${v.numCls.name}">1</span><span class="lbl">Kundens navn</span><span class="hint">Tjek stavningen — læs, hvad kunden siger!</span></label>
 <input id="kunde-navn" class="name-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" placeholder="Skriv for- og efternavn" value="${esc(v.form.name)}" data-oninput="${on(v.onName)}" data-onkey="${on(v.onNameKey)}">
 </div>
-<div class="field"><div class="field-head"><span class="${v.numCls.service}">2</span><span class="lbl">Ydelse</span></div><div class="chips g-svc" role="group" aria-label="Ydelse">${chipsHTML(v.services, true)}</div></div>
+<div class="field"><div class="field-head"><span class="${v.numCls.service}">2</span><span class="lbl">Opgave</span></div><div class="chips g-svc" role="group" aria-label="Opgave">${chipsHTML(v.services, true)}</div></div>
 <div class="field"><div class="field-head"><span class="${v.numCls.duration}">3</span><span class="lbl">Varighed</span></div><div class="chips g-dur" role="group" aria-label="Varighed">${chipsHTML(v.durations)}</div></div>
 <div class="field"><div class="field-head"><span class="${v.numCls.date}">4</span><span class="lbl">Startdato</span></div><div class="chips g-small" role="group" aria-label="Startdato">${chipsHTML(v.dates)}</div></div>
 <div class="field"><div class="field-head"><span class="${v.numCls.price}">5</span><span class="lbl">Pris</span></div><div class="chips g-small" role="group" aria-label="Pris">${chipsHTML(v.prices)}</div></div>

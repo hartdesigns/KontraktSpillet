@@ -108,6 +108,10 @@ struct GameView: View {
                 let scale = max(0.5, min(1, size.width / reference.width, size.height / reference.height))
                 GameWebView(layoutWidth: (size.width / scale).rounded(.down), scale: scale)
             }
+            // Tastaturet må ikke gøre rammen lavere: så ville `scale` falde, og hele
+            // spillet blive bittesmåt, mens man skriver navnet. Webviewen ruller selv
+            // feltet fri af tastaturet.
+            .ignoresSafeArea(.keyboard, edges: .bottom)
         }
         // Spillet har fastt light-tema — statuslinjens tekst skal også være mørk.
         .preferredColorScheme(.light)
