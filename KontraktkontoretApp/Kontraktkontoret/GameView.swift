@@ -94,6 +94,8 @@ struct GameView: View {
     private static let landscapeReference = CGSize(width: 1366, height: 980)
     private static let portraitReference = CGSize(width: 1024, height: 1322)
 
+    private static let isPhone = UIDevice.current.userInterfaceIdiom == .phone
+
     var body: some View {
         ZStack {
             // "Papiret" bag webviewen (synligt i safe area langs kanterne).
@@ -106,14 +108,15 @@ struct GameView: View {
                 // plads som på 12,9" — ellers ryger knapperne ud under skærmkanten.
                 // Den bredde, der er tilovers, bruger spillet selv (indholdet centreres).
                 // iPhone har sit eget layout i spillet og skal ikke zoomes.
-                let isPhone = UIDevice.current.userInterfaceIdiom == .phone
-                let scale = isPhone ? 1 : max(0.5, min(1, size.width / reference.width, size.height / reference.height))
-                GameWebView(layoutWidth: isPhone ? nil : (size.width / scale).rounded(.down), scale: scale)
+                let scale = Self.isPhone ? 1 : max(0.5, min(1, size.width / reference.width, size.height / reference.height))
+                GameWebView(layoutWidth: Self.isPhone ? nil : (size.width / scale).rounded(.down), scale: scale)
             }
-            // Tastaturet må ikke gøre rammen lavere: så ville `scale` falde, og hele
+            // iPad: Tastaturet må ikke gøre rammen lavere: så ville `scale` falde, og hele
             // spillet blive bittesmåt, mens man skriver navnet. Webviewen ruller selv
             // feltet fri af tastaturet.
-            .ignoresSafeArea(.keyboard, edges: .bottom)
+            // iPhone: Rammen SKAL blive lavere, så spillet lægger kunde, seddel og felt
+            // over tastaturet. Skalaen er fast 1, så intet bliver mindre.
+            .ignoresSafeArea(Self.isPhone ? [] : .keyboard, edges: .bottom)
         }
         // Spillet har fastt light-tema — statuslinjens tekst skal også være mørk.
         .preferredColorScheme(.light)
