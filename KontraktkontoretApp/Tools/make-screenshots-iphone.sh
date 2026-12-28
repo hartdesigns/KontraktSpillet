@@ -1,5 +1,9 @@
 #!/bin/bash
-# Tager App Store-skærmbilleder til iPhone (6,9") fra den rigtige app i simulatoren.
+# Tager App Store-skærmbilleder fra den rigtige app i simulatoren.
+#
+#   Tools/make-screenshots-iphone.sh                        iPhone 6,9", dansk  → Screenshots/iphone-69-*.png
+#   SPROG=no Tools/make-screenshots-iphone.sh               iPhone 6,9", norsk  → Screenshots/no/iphone-69-*.png
+#   SPROG=no ENHED=ipad-13 Tools/make-screenshots-iphone.sh iPad 13" (eller ipad-11)
 #
 # Bygger appen, laver en demo-kopi pr. scene (samme app, men game.html får et
 # autopilot-script, der bruger spillets egne funktioner) og lægger billederne i
@@ -10,7 +14,14 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 export DEVELOPER_DIR="${DEVELOPER_DIR:-$(ls -d /Applications/Xcode*.app | head -1)/Contents/Developer}"
 
-OUT="$PWD/Screenshots"; mkdir -p "$OUT"
+SPROG="${SPROG:-da}"; ENHED="${ENHED:-iphone-69}"
+OUT="$PWD/Screenshots"; [ "$SPROG" = da ] || OUT="$OUT/$SPROG"; mkdir -p "$OUT"
+case $ENHED in
+  iphone-69) TYPE=iPhone-17-Pro-Max; SIZE="2868 1320";;
+  ipad-11) TYPE=iPad-Pro-11-inch-M5-12GB; SIZE="2388 1668";;
+  ipad-13) TYPE=iPad-Pro-13-inch-M5-12GB; SIZE="2732 2048";;
+esac
+case $SPROG in no) LANGS="nb da"; LOC=nb_NO;; *) LANGS=da; LOC=da_DK;; esac
 BUNDLE=dk.hartdesigns.kontraktkontoret
 SCENES="${*:-1-titel 2-kunde 3-kontrakt 4-stempel 5-butik 6-indret}"   # eller kun de scener, der gives som argumenter
 WORK=$(mktemp -d); SIM=
@@ -23,9 +34,9 @@ xcodebuild build -project Kontraktkontoret.xcodeproj -target Kontraktkontoret -c
   || { tail -30 "$WORK/log.txt"; exit 1; }
 APP="$WORK/build/Release-iphonesimulator/Kontraktkontoret.app"
 
-python3 - "$APP" "$WORK" $SCENES <<'EOF'
+python3 - "$APP" "$WORK" "$SPROG" $SCENES <<'EOF'
 import json, shutil, subprocess, sys
-app, work, scenes = sys.argv[1], sys.argv[2], sys.argv[3:]
+app, work, sprog, scenes = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]
 html = open(app + "/game.html", encoding="utf-8").read()
 
 place = {"H1": "plakat", "H2": "lys", "S1": "kaktus", "S3": "bamse", "D1": "kop", "D3": "plante", "D5": "kugle"}
@@ -35,7 +46,7 @@ best = {"day": 4, "money": 640, "stars": 9, "earned": 2140}
 # Fast tilfældighed, så billederne bliver ens hver gang
 before = """<script>
 (function(){var s=%d;Math.random=function(){s=(s*16807)%%2147483647;return (s-1)/2147483646}})();
-localStorage.setItem('kontraktkontoret-save',%s);localStorage.setItem('kontraktkontoret-best',%s);
+localStorage.setItem('kontraktkontoret-sprog','%s');localStorage.setItem('kontraktkontoret-save',%s);localStorage.setItem('kontraktkontoret-best',%s);
 </script>"""
 start = "game.startDay(5,640);game.openDesk();"
 fill = "var c=game.state.customers[0].correct;"
@@ -54,7 +65,7 @@ for n in scenes:
         sv["owned"] = ["kop", "bamse"]; sv["place"] = {"D1": "kop", "S3": "bamse"}
     js = "<script>\n" + "".join("setTimeout(function(){%s},%d);\n" % (code, ms) for ms, code in steps[n]) + "</script>\n</body>"
     assert html.count("</body>") == 1 and html.count("<head>") == 1
-    page = html.replace("<head>", "<head>" + before % (4711, json.dumps(json.dumps(sv)), json.dumps(json.dumps(best))))
+    page = html.replace("<head>", "<head>" + before % (4711, sprog, json.dumps(json.dumps(sv)), json.dumps(json.dumps(best))))
     page = page.replace("</body>", js)
     d = f"{work}/{n}.app"
     shutil.copytree(app, d)
@@ -64,10 +75,10 @@ EOF
 
 echo "== Simulator =="
 RT=$(xcrun simctl list runtimes | grep -oE 'com.apple.CoreSimulator.SimRuntime.iOS[-0-9]+' | tail -1)
-SIM=$(xcrun simctl create KS-Skaermbilleder "${IPHONE_TYPE:-com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro-Max}" "$RT")
+SIM=$(xcrun simctl create "KS-$ENHED" "com.apple.CoreSimulator.SimDeviceType.$TYPE" "$RT")
 xcrun simctl bootstatus "$SIM" -b > /dev/null
-xcrun simctl spawn "$SIM" defaults write -g AppleLanguages -array da
-xcrun simctl spawn "$SIM" defaults write -g AppleLocale da_DK
+xcrun simctl spawn "$SIM" defaults write -g AppleLanguages -array $LANGS
+xcrun simctl spawn "$SIM" defaults write -g AppleLocale $LOC
 xcrun simctl status_bar "$SIM" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 --operatorName ""
 
 first=1
@@ -76,6 +87,8 @@ for n in $SCENES; do
   [ $first = 0 ] || { xcrun simctl launch "$SIM" $BUNDLE > /dev/null; sleep 15; first=0; }  # første start er langsom
   xcrun simctl launch --terminate-running-process "$SIM" $BUNDLE > /dev/null
   case $n in 4-*) sleep 16;; *) sleep 7;; esac
-  xcrun simctl io "$SIM" screenshot "$OUT/iphone-69-$n.png" > /dev/null 2>&1
+  xcrun simctl io "$SIM" screenshot "$OUT/$ENHED-$n.png" > /dev/null 2>&1
 done
-sips -g pixelWidth -g pixelHeight -g hasAlpha "$OUT"/iphone-69-*.png
+# App Store tager kun imod præcise størrelser (iPad-simulatorerne er et par pixel højere)
+for n in $SCENES; do sips -z $SIZE "$OUT/$ENHED-$n.png" > /dev/null; done
+sips -g pixelWidth -g pixelHeight -g hasAlpha "$OUT/$ENHED"-*.png

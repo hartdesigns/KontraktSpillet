@@ -12,6 +12,7 @@ Forudsætninger (one-time, manuelt):
 Brug:
   python3 Tools/appstore_connect.py check     # vis appens status (ændrer intet)
   python3 Tools/appstore_connect.py setup     # fyld alle metadata ud (idempotent)
+  python3 Tools/appstore_connect.py norsk     # fyld den norske side ud (først når spillet på norsk er klar)
   python3 Tools/appstore_connect.py submit    # tilknyt build + indsend til review
   python3 Tools/appstore_connect.py submit --send   # …og send den faktiske review-submission
 """
@@ -63,6 +64,38 @@ PERFEKT TIL BØRN:
 • Ingen rigtige tabere: Der er aldrig nogen, der taber — der er bare flere kunder, du kan hjælpe.
 
 Godt arbejde, medarbejder!"""
+
+# ---------------------------------------------------------------------------
+# Norsk (bokmål) — bruges kun af kommandoen "norsk", så den danske opdatering ikke påvirkes
+# ---------------------------------------------------------------------------
+NORSK = {
+    "locale": "no",
+    "name": "Kontraktkontoret: Lesespill",
+    "subtitle": "Morsomt kontorspill for barn",
+    "keywords": "spill,lese,lesing,lær,norsk,kontor,kontrakt,stempel,sjef,skole,jobb,lek,rollelek,regne,stave,papir",
+    "promo": "Din aller første jobb! Hør på kundene, fyll ut kontrakter og få dem stemplet av den litt sprø Sjef Bo.",
+    "description": """Et morsomt lesespill på norsk — uten reklame og uten kjøp!
+
+Har du noen gang drømt om å jobbe på et kontor? Med Kontraktkontoret får du din aller første ordentlige jobb!
+
+Du er den nye medarbeideren på et lite kontor der alt handler om papir. Kundene kommer innom med hver sin sak, og jobben din er å lese beskjeden deres, fylle ut kontrakten helt riktig — og så vente spent på at Sjef Bo smeller ned det store stempelet sitt.
+
+SLIK FUNGERER DET:
+• Les lappen og snakkeboblene NØYE. Særlig når kunden plutselig ombestemmer seg!
+• Fyll ut kontrakten med riktig navn, oppgave, varighet, dato og pris.
+• Sjef Bo undersøker alt sammen med lesebrillene på.
+• GODKJENT gir penger og stjerner — og penger gir pynt.
+• I kontorbutikken kan du kjøpe kaktuser, plakater, lavalamper og mye mer til kontoret ditt.
+
+Hver dag kommer det nye kunder — og de blir mer og mer kresne. Hvor langt kommer du?
+
+PERFEKT FOR BARN:
+• Trener lesing, konsentrasjon og tålmodighet — på en morsom og rolig måte.
+• 100 % offline: ingen internettforbindelse, ingen reklame, ingen kjøp, ingen chat. Alt innhold følger med appen.
+• Ingen ordentlige tapere: Det er aldri noen som taper — det er bare flere kunder du kan hjelpe.
+
+Godt jobbet, medarbeider!""",
+}
 
 REVIEW_NOTES = """Single-player, fully offline office game for kids. The player reads a customer's order, fills in a contract with the correct details, and the office boss stamps it. The app is 100% offline: no network access, no ads, no in-app purchases, no social features, no sign-in. Progress is saved on the device. Nothing to configure — just start playing.
 
@@ -610,6 +643,39 @@ def submit(api, send=False):
     api.summary()
 
 
+def norsk(api):
+    """Norsk side i App Store: navn, undertitel, søgeord og beskrivelse. Sender ikke noget til review."""
+    app = find_app(api)
+    version = get_version(api, app["id"]) if app else None
+    if not version:
+        api.failures.append(("version", "ingen App Store-version fundet"))
+        return api.summary()
+    live = ("READY_FOR_SALE", "READY_FOR_DISTRIBUTION", "REPLACED_WITH_NEW_INFO")
+    infos = get_one(api, f"/apps/{app['id']}/appInfos") or []
+    info = next((i for i in infos if (i["attributes"].get("state") or i["attributes"].get("appStoreState")) not in live), None)
+    if not info:
+        api.failures.append(("app-info", "opret først den nye version i webbet — den i butikken kan ikke rettes"))
+        return api.summary()
+    for what, kind, parent, attrs in (
+        ("navn + undertitel", "appInfoLocalizations", ("appInfo", "appInfos", info["id"]),
+         {"name": NORSK["name"], "subtitle": NORSK["subtitle"]}),
+        ("beskrivelse, søgeord og markedsføring", "appStoreVersionLocalizations", ("appStoreVersion", "appStoreVersions", version["id"]),
+         {"description": NORSK["description"], "keywords": NORSK["keywords"], "promotionalText": NORSK["promo"]}),
+    ):
+        rel, ptype, pid = parent
+        found = next((l for l in get_one(api, f"/{ptype}/{pid}/{kind}") or [] if l["attributes"].get("locale") == NORSK["locale"]), None)
+        if found:
+            api.step("norsk " + what, "PATCH", f"/{kind}/{found['id']}",
+                     {"data": {"type": kind, "id": found["id"], "attributes": attrs}})
+        else:
+            api.step("norsk " + what, "POST", f"/{kind}",
+                     {"data": {"type": kind, "attributes": dict(attrs, locale=NORSK["locale"]),
+                               "relationships": {rel: {"data": {"type": ptype, "id": pid}}}}})
+    api.manual.append("Norge skal slås til under Pris og tilgængelighed — appen findes i dag kun i Danmark.")
+    api.manual.append("Norske skærmbilleder skal laves og uploades (ellers vises de danske).")
+    api.summary()
+
+
 # ---------------------------------------------------------------------------
 def check(api):
     print("Søger efter app …")
@@ -646,6 +712,8 @@ def main():
         check(api)
     elif mode == "setup":
         setup(api)
+    elif mode == "norsk":
+        norsk(api)
     elif mode == "submit":
         submit(api, send="--send" in sys.argv)
     else:

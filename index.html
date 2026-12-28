@@ -386,6 +386,9 @@ body{background:#eefaf4 radial-gradient(#cdebdc 1.6px,transparent 1.8px) 0 0/22p
 @keyframes sigDraw{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% -5% -20% 0)}}
 .paper-sig{display:flex;align-items:center;gap:12px;padding:6px 10px 0;flex-wrap:wrap}
 .paper-sig svg{max-width:240px}
+.langs{display:flex;gap:16px;font-size:16px;font-weight:700}
+.langs .linkbtn{min-height:32px}
+.langs .linkbtn.on{color:#1d2b3a;text-decoration:none}
 .linkbtn{background:none;border:0;padding:0;font:inherit;color:#c2185b;text-decoration:underline;cursor:pointer}
 .slot.any.edit{border-color:rgba(194,24,91,.45)}
 .pokeA{animation:pokeA .6s cubic-bezier(.3,1.6,.5,1)}.pokeB{animation:pokeB .6s cubic-bezier(.3,1.6,.5,1)}
@@ -628,6 +631,1168 @@ button.vote-opt{display:block;width:100%;text-align:left;font-family:inherit;cur
 <div id="app" class="app"></div>
 <noscript><p style="padding:24px;font:700 18px Nunito,system-ui,sans-serif">Kontraktkontoret kræver JavaScript. Slå det til i din browser for at spille.</p></noscript>
 <script>
+/* ============================================================
+   SPROG — dansk er grundsproget og står direkte i koden.
+   T(…) med den danske tekst slår op i SPROG[LANG]; {0}, {1} … er tal og navne.
+   Nyt sprog: tilføj en liste i SPROG og navne i NAVNE. Kør: node test-sprog.mjs
+   ============================================================ */
+const LANG_KEY = 'kontraktkontoret-sprog';
+/*SPROG-START*/
+const SPROG = {
+  no: {
+    'Rigtigt': 'Riktig',
+    'Forkert': 'Feil',
+    '1 uge': '1 uke',
+    '2 uger': '2 uker',
+    '3 uger': '3 uker',
+    '1 måned': '1 måned',
+    '3 måneder': '3 måneder',
+    '2. juni': '2. juni',
+    '5. juni': '5. juni',
+    '9. juni': '9. juni',
+    '12. juni': '12. juni',
+    '16. juni': '16. juni',
+    '20. juni': '20. juni',
+    'Her er min seddel. Tak for hjælpen!': 'Her er lappen min. Takk for hjelpen!',
+    'Alt står på sedlen. Jeg har skrevet med min pæneste skrift!': 'Alt står på lappen. Jeg har skrevet med den fineste skriften min!',
+    'Sedlen har det hele. Jeg venter her og vipper med tæerne.': 'Alt du trenger, står på lappen. Jeg venter her og vipper med tærne.',
+    'Her er min bestilling. Jeg har kun spildt lidt kakao på den.': 'Her er bestillingen min. Jeg har bare sølt litt kakao på den.',
+    'Tak! Jeg har skrevet det hele ned. Tror jeg.': 'Takk! Jeg har skrevet ned alt sammen. Tror jeg.',
+    'Kig på sedlen — den er lidt krøllet, men den er rigtig.': 'Se på lappen — den er litt krøllete, men den er riktig.',
+    'Min mor hjalp mig med sedlen. Hun er meget grundig.': 'Mamma hjalp meg med lappen. Hun er veldig nøye.',
+    'Sedlen er klar! Jeg har tegnet et hjerte i hjørnet.': 'Lappen er klar! Jeg har tegnet et hjerte i hjørnet.',
+    'PS: Min lillebror skrev sedlen. Mit navn staves {navn} — {spell}!': 'PS: Lillebroren min skrev lappen. Navnet mitt staves {navn} — {spell}!',
+    'Ups, der er en stavefejl på sedlen! Jeg hedder {navn}. Det staves {spell}.': 'Oi, det er en skrivefeil på lappen! Jeg heter {navn}. Det staves {spell}.',
+    'Min hund har tygget i sedlen. Mit navn er {navn}: {spell}!': 'Hunden min har tygd på lappen. Navnet mitt er {navn}: {spell}!',
+    'Lillebror brugte den forkerte farve. Det rigtige navn er {navn} — {spell}.': 'Lillebror brukte feil farge. Det riktige navnet er {navn} — {spell}.',
+    'Kan du stave til {navn}? Det er {spell}. Sedlen tager fejl!': 'Kan du stave {navn}? Det er {spell}. Lappen tar feil!',
+    'Hov! Lillebror stavede mit navn forkert. Det er {navn}, altså {spell}!': 'Oi! Lillebror stavet navnet mitt feil. Det er {navn}, altså {spell}!',
+    'Min lillebror er SÅ stolt af sin nye skrift. Jeg hedder {navn}: {spell}!': 'Lillebroren min er SÅ stolt av den nye skriften sin. Jeg heter {navn}: {spell}!',
+    'Psst! Jeg er HELT sikker på, at kunden sagde {v}. Tror jeg. Måske.': 'Psst! Jeg er HELT sikker på at kunden sa {v}. Tror jeg. Kanskje.',
+    'Hej! Jeg hørte det godt nok: {v}. Jeg har meget store ører.': 'Hei! Jeg hørte det godt: {v}. Jeg har veldig store ører.',
+    'Skriv {v}! Det sagde kunden. Eller også var det radioen.': 'Skriv {v}! Det sa kunden. Eller så var det radioen.',
+    'Kaj her! Min mavefornemmelse siger {v}. Min mave tager næsten aldrig fejl.': 'Kai her! Magefølelsen min sier {v}. Magen min tar nesten aldri feil.',
+    'Jeg lurede lidt … det var vist {v}? Jeg har ikke mine briller på.': 'Jeg tjuvlyttet litt … det var visst {v}? Jeg har ikke på meg brillene.',
+    'Tip fra en pro: {v}. Stol på mig, jeg har været her i to uger.': 'Tips fra en proff: {v}. Stol på meg, jeg har vært her i to uker.',
+    'Jeg betaler {r} om ugen. Så må du selv regne ud, hvad det bliver i alt!': 'Jeg betaler {r} i uka. Så må du selv regne ut hva det blir til sammen!',
+    'Prisen er {r} pr. uge. Matematik er ikke min stærke side — er det din?': 'Prisen er {r} per uke. Matte er ikke min sterke side — er det din?',
+    'Jeg giver {r} for hver uge. Hvor meget bliver det så? Du er eksperten!': 'Jeg gir {r} for hver uke. Hvor mye blir det da? Du er eksperten!',
+    'Det koster {r} om ugen, ikke? Husk at gange med antal uger!': 'Det koster {r} i uka, ikke sant? Husk å gange med antall uker!',
+    'Min mor siger: {r} om ugen, og ikke en krone mere. Hvad bliver det i alt?': 'Mamma sier: {r} i uka, og ikke en krone mer. Hva blir det til sammen?',
+    'Prisen passer ikke! Husk: pris pr. uge gange antal uger.': 'Prisen stemmer ikke! Husk: pris per uke ganger antall uker.',
+    'Regnefejl! Min lommeregner siger noget andet. Gang ugeprisen med antal uger.': 'Regnefeil! Kalkulatoren min sier noe annet. Gang ukeprisen med antall uker.',
+    'Hov! {V} er ikke den samlede pris. Tæl ugerne!': 'Oi! {V} er ikke den samlede prisen. Tell ukene!',
+    'Mandag': 'Mandag',
+    'Tirsdag': 'Tirsdag',
+    'Onsdag': 'Onsdag',
+    'Torsdag': 'Torsdag',
+    'Fredag': 'Fredag',
+    'januar': 'januar',
+    'februar': 'februar',
+    'marts': 'mars',
+    'april': 'april',
+    'maj': 'mai',
+    'juni': 'juni',
+    'juli': 'juli',
+    'august': 'august',
+    'september': 'september',
+    'oktober': 'oktober',
+    'november': 'november',
+    'december': 'desember',
+    'Mums! Det var hyggeligt. Nu tilbage til skranken — kunderne venter!': 'Nam! Det var koselig. Nå tilbake til skranken — kundene venter!',
+    'Nam nam! Du får en bonusstjerne for godt humør.': 'Nam nam! Du får en bonusstjerne for godt humør.',
+    'Hyggeligt! Gunnar fik krummerne.': 'Koselig! Gunnar fikk smulene.',
+    'Nåh… så spiser jeg den selv. Alle sammen.': 'Nei vel… da spiser jeg den selv. Alt sammen.',
+    'Okay! Gunnar får din.': 'Ok! Gunnar får din.',
+    'Travlt? Det kalder jeg PROAKTIVITET! Det er P’et i P.A.P.I.R.!': 'Travelt? Det kaller jeg PROAKTIVITET! Det er P-en i P.A.P.I.R.!',
+    'Vores værdigrundlag P.A.P.I.R.': 'Verdigrunnlaget vårt P.A.P.I.R.',
+    'Vi skal lige gennemgå P. Igen. P står for Passion. Eller Papir. Måske begge dele!': 'Vi må bare gå gjennom P. Igjen. P står for Pasjon. Eller Papir. Kanskje begge deler!',
+    'Synergi': 'Synergi',
+    'Synergi er, når 1 + 1 bliver 3. Eller 11. Jeg er ikke helt sikker.': 'Synergi er når 1 + 1 blir 3. Eller 11. Jeg er ikke helt sikker.',
+    'Kvartalets vigtigste tal': 'Kvartalets viktigste tall',
+    'Vi har spist 147 kanelsnegle i dette kvartal. Det er ny rekord!': 'Vi har spist 147 kanelsnurrer dette kvartalet. Det er ny rekord!',
+    'Ny stempelpolitik': 'Nye stempelregler',
+    'Fra i dag skal alle stempler stemples MED STIL. Sådan her: BAM!': 'Fra i dag skal alle stempler stemples MED STIL. Sånn her: BAM!',
+    'Gunnars trivsel': 'Hvordan Gunnar har det',
+    'Gunnar har svømmet 400 runder i dag. Han virker glad. Tror jeg.': 'Gunnar har svømt 400 runder i dag. Han virker glad. Tror jeg.',
+    'Kajs feriebilleder': 'Kais feriebilder',
+    'Kaj viser sine 47 feriebilleder. Alle sammen af den samme sten.': 'Kai viser de 47 feriebildene sine. Alle sammen av den samme steinen.',
+    'Strategi 2030': 'Strategi 2030',
+    'Planen: Flere stempler. Færre tirsdage. Og en rutsjebane i kantinen.': 'Planen: Flere stempler. Færre tirsdager. Og en sklie i kantina.',
+    'Den forsvundne hæftemaskine': 'Den forsvunne stiftemaskinen',
+    'Hvem har taget den gule hæftemaskine? Ingen? …Nå, den sidder på mit slips.': 'Hvem har tatt den gule stiftemaskinen? Ingen? …Å, den sitter på slipset mitt.',
+    'Innovation': 'Innovasjon',
+    'Kan papir være rundt? Jeg har bestilt et forsøg. Det ankommer i en firkantet kasse.': 'Kan papir være rundt? Jeg har bestilt et forsøk. Det kommer i en firkantet eske.',
+    'Møde om møder': 'Møte om møter',
+    'Vi skal planlægge næste møde. Det handler om det her møde.': 'Vi må planlegge neste møte. Det handler om dette møtet.',
+    'Kundetilfredshed': 'Fornøyde kunder',
+    'En kunde sagde “fint nok”. Det skal trykkes på en plakat!': 'En kunde sa «helt greit». Det skal trykkes på en plakat!',
+    'Brainstorm': 'Idédugnad',
+    'Hvad rimer på kontrakt? Jeg har kun fundet “kontrakt-or”. Det er en maskine.': 'Hva rimer på kontrakt? Jeg har bare funnet «kontrakt». Men det rimer veldig godt.',
+    'Mission og vision': 'Misjon og visjon',
+    'Vores vision er at have en mission. Vores mission er at have en vision. Enkelt!': 'Visjonen vår er å ha en misjon. Misjonen vår er å ha en visjon. Enkelt!',
+    'Nyt kontorstol-reglement': 'Nye regler for kontorstoler',
+    'Man må kun snurre rundt på kontorstolen tre gange i træk. Ellers bliver Kaj søsyg.': 'Man får bare snurre rundt på kontorstolen tre ganger på rad. Ellers blir Kai sjøsyk.',
+    'Kaffemaskinen har følelser': 'Kaffemaskinen har følelser',
+    'Karsten har lavet varm kakao i stedet for kaffe tre gange i dag. Jeg tror, han er ked af det.': 'Karsten har laget varm kakao i stedet for kaffe tre ganger i dag. Jeg tror han er lei seg.',
+    'Den tørre stempelpude': 'Den tørre stempelputa',
+    'Stempelpuden er tør. Jeg har prøvet at puste på den. Den er stadig tør. Nu er min næse blå.': 'Stempelputa er tørr. Jeg har prøvd å blåse på den. Den er fortsatt tørr. Nå er nesa mi blå.',
+    'Månedens medarbejder': 'Månedens medarbeider',
+    'Kandidaterne er: dig, Kaj og Gunnar. Gunnar fører. Han har ikke lavet en eneste fejl. Han har heller ikke lavet noget.': 'Kandidatene er: deg, Kai og Gunnar. Gunnar leder. Han har ikke gjort en eneste feil. Han har ikke gjort noe annet heller.',
+    'Brandøvelse': 'Brannøvelse',
+    'Næste brandøvelse er på torsdag kl. 10. Den er hemmelig, så I skal lade som om, I bliver overraskede.': 'Neste brannøvelse er på torsdag kl. 10. Den er hemmelig, så dere må late som om dere blir overrasket.',
+    'Kantinens menu': 'Menyen i kantina',
+    'Mandag: kanelsnegle. Tirsdag: kanelsnegle. Onsdag: overraskelse. (Det er kanelsnegle.)': 'Mandag: kanelsnurrer. Tirsdag: kanelsnurrer. Onsdag: overraskelse. (Det er kanelsnurrer.)',
+    'Julefrokost i juni': 'Julebord i juni',
+    'Hvorfor vente til december? Jeg har allerede købt nisser. De står i kopimaskinen.': 'Hvorfor vente til desember? Jeg har allerede kjøpt nisser. De står i kopimaskinen.',
+    'Printeren': 'Skriveren',
+    'Printeren siger “PAPIRSTOP”. Jeg sagde “STOP SELV”. Nu taler vi ikke sammen.': 'Skriveren sier «PAPIRSTOPP». Jeg sa «STOPP SELV». Nå snakker vi ikke sammen.',
+    'Kajs nye hobby': 'Kais nye hobby',
+    'Kaj er begyndt at strikke. Han har strikket en sok. Til sin mus. Computermusen.': 'Kai har begynt å strikke. Han har strikket en sokk. Til musa si. Datamusa.',
+    'Bæredygtighed': 'Bærekraft',
+    'Fra i dag genbruger vi gule sedler. Man skriver bare MEGET småt på bagsiden.': 'Fra i dag bruker vi gule lapper om igjen. Man skriver bare VELDIG smått på baksiden.',
+    'Ny kontorplante': 'Ny kontorplante',
+    'Vi har fået en ny plante. Den hedder Bent. Bent skal have vand, sol og ros. Mest ros.': 'Vi har fått en ny plante. Den heter Bernt. Bernt trenger vann, sol og ros. Mest ros.',
+    'Gave til Gunnar': 'Gave til Gunnar',
+    'Vi har samlet ind til Gunnar. Vi har 14 kr og en knap. Forslag: en ny sten til akvariet.': 'Vi har samlet inn til Gunnar. Vi har 14 kr og en knapp. Forslag: en ny stein til akvariet.',
+    'Det hemmelige projekt': 'Det hemmelige prosjektet',
+    'Jeg kan ikke sige noget om det hemmelige projekt. …Okay, det er en kage. Formet som et stempel.': 'Jeg kan ikke si noe om det hemmelige prosjektet. …Ok, det er en kake. Formet som et stempel.',
+    'Kontorets lyde': 'Lydene på kontoret',
+    'Nogen har klaget over, at stemplet siger BAM for højt. Fra i dag siger det bam. Med små bogstaver.': 'Noen har klaget over at stempelet sier BAM for høyt. Fra i dag sier det bam. Med små bokstaver.',
+    'Kvartalets smil': 'Kvartalets smil',
+    'Vi har smilet 3.412 gange i dette kvartal. Kaj står for de 3.000. Han har ondt i kinderne.': 'Vi har smilt 3412 ganger dette kvartalet. Kai står for 3000 av dem. Han har vondt i kinnene.',
+    'Ny e-mail-regel': 'Ny e-postregel',
+    'Alle e-mails skal nu slutte med “Kh. og et stempel”. Også dem til mormor.': 'Alle e-poster skal nå slutte med «Mvh. og et stempel». Også de til mormor.',
+    'Glemte sokker': 'Glemte sokker',
+    'Nogen har glemt et par stribede sokker i mødelokalet. Det er ikke mine. …Jo, det er.': 'Noen har glemt et par stripete sokker på møterommet. De er ikke mine. …Jo, det er de.',
+    'Glemte paraplyer': 'Glemte paraplyer',
+    'Vi har nu 27 glemte paraplyer. Når det regner, er vi verdens mest tørre kontor.': 'Vi har nå 27 glemte paraplyer. Når det regner, er vi verdens tørreste kontor.',
+    'Chefens nye hobby': 'Sjefens nye hobby',
+    'Jeg spiller blokfløjte nu. Jeg kan en hel sang. Den varer fire sekunder. Vil I høre den? …Senere.': 'Jeg spiller blokkfløyte nå. Jeg kan en hel sang. Den varer i fire sekunder. Vil dere høre den? …Senere.',
+    'Sikkerhed på kontoret': 'Sikkerhet på kontoret',
+    'Husk: Man må ikke stemple sig selv i panden. Heller ikke om fredagen.': 'Husk: Det er ikke lov å stemple seg selv i panna. Ikke på fredager heller.',
+    'Kunde-ros': 'Ros fra en kunde',
+    'En kunde sagde, at vores kontor dufter af kanelsnegle. Det tager vi som et kompliment.': 'En kunde sa at kontoret vårt lukter kanelsnurrer. Det tar vi som et kompliment.',
+    'Frikadelles opførsel': 'Karbonades oppførsel',
+    'Frikadelle har gemt tre kuglepenne i sin kurv. Og et stempel. Og Kajs madpakke.': 'Karbonade har gjemt tre kulepenner i kurven sin. Og et stempel. Og matpakken til Kai.',
+    'Elevatoren': 'Heisen',
+    'Vi har fået en elevator! Den kører kun til siden. Jeg har ringet til en, der ved noget om op.': 'Vi har fått heis! Den kjører bare til siden. Jeg har ringt en som kan noe om opp.',
+    'Støvsugeren': 'Støvsugeren',
+    'Støvsugeren har spist mit referat fra sidste møde. Så nu ved kun støvsugeren, hvad vi besluttede.': 'Støvsugeren har spist referatet mitt fra forrige møte. Så nå er det bare støvsugeren som vet hva vi bestemte.',
+    'Mandage': 'Mandager',
+    'Jeg har skrevet til kalenderen og bedt om færre mandage. Den har ikke svaret endnu.': 'Jeg har skrevet til kalenderen og bedt om færre mandager. Den har ikke svart ennå.',
+    'Skrivebordsskuffen': 'Skrivebordsskuffen',
+    'Jeg ryddede op i min skuffe. Jeg fandt en gulerod, et postkort og en mindre skuffe.': 'Jeg ryddet i skuffen min. Jeg fant en gulrot, et postkort og en mindre skuff.',
+    'Kontorets spøgelse': 'Spøkelset på kontoret',
+    'Døren knirker hver dag klokken 14. Enten er det et spøgelse, eller også er det posten.': 'Døra knirker hver dag klokka 14. Enten er det et spøkelse, eller så er det posten.',
+    'Kuglepennene': 'Kulepennene',
+    'Vi købte 100 kuglepenne i mandags. Nu er der to. Den ene er en gulerod.': 'Vi kjøpte 100 kulepenner på mandag. Nå er det to igjen. Den ene er en gulrot.',
+    'Kajs tryllenummer': 'Kais tryllekunst',
+    'Kaj kan få en mønt til at forsvinde. Vi mangler nu 14 mønter. Og Kajs hat.': 'Kai kan få en mynt til å forsvinne. Nå mangler vi 14 mynter. Og hatten til Kai.',
+    'Vinduet': 'Vinduet',
+    'Der sidder en due i vinduet og kigger på os. Jeg tror, den vil ansættes.': 'Det sitter en due i vinduet og ser på oss. Jeg tror den vil ha jobb her.',
+    'Den lange kø': 'Den lange køen',
+    'Køen gik helt ud på gaden i går. Den bagerste ville bare købe en pølse.': 'Køen gikk helt ut på gata i går. Han bakerst ville bare kjøpe en pølse.',
+    'Papirfly': 'Papirfly',
+    'Der er fundet et papirfly på loftet. Det var en kontrakt. Den er hermed luftpost.': 'Vi har funnet et papirfly på loftet. Det var en kontrakt. Den er herved luftpost.',
+    'Mødelokalets navn': 'Navnet på møterommet',
+    'Mødelokalet hedder nu “Store Sal”. Det gamle kosteskab hedder “Lille Sal”.': 'Møterommet heter nå «Storsalen». Det gamle kosteskapet heter «Lillesalen».',
+    'Uret på væggen': 'Klokka på veggen',
+    'Uret går to minutter forkert. Men to gange om dagen er vi alle sammen enige.': 'Klokka går to minutter feil. Men to ganger om dagen er vi helt enige.',
+    'Chefens ferie': 'Sjefens ferie',
+    'Jeg holder ferie i uge 29. Jeg skal ligge under mit skrivebord med solbriller på.': 'Jeg har ferie i uke 29. Da skal jeg ligge under skrivebordet mitt med solbriller på.',
+    'Gunnars cv': 'Gunnars CV',
+    'Gunnar har sendt en ansøgning. Under “erfaring” skriver han: vand.': 'Gunnar har sendt en jobbsøknad. Under «erfaring» skriver han: vann.',
+    'Lommeregneren': 'Kalkulatoren',
+    'Lommeregneren sagde 7. Jeg havde ikke spurgt om noget. Nu holder jeg øje med den.': 'Kalkulatoren sa 7. Jeg hadde ikke spurt om noe. Nå holder jeg øye med den.',
+    'Køleskabet': 'Kjøleskapet',
+    'Nogen har skrevet “MIN!” på hele køleskabet. Det var mig. Undskyld. Men ostemaden er min.': 'Noen har skrevet «MIN!» på hele kjøleskapet. Det var meg. Unnskyld. Men brødskiva med ost er min.',
+    'Ny ringetone': 'Ny ringetone',
+    'Telefonen siger nu MUH, når den ringer. Tre kunder har spurgt, om vi sælger mælk.': 'Telefonen sier nå MØ når den ringer. Tre kunder har spurt om vi selger melk.',
+    'Håndtryk': 'Håndtrykk',
+    'Vi øver håndtryk i dag. Ikke for hårdt. Ikke for blødt. Og ikke med fødderne, Kaj.': 'Vi øver på håndtrykk i dag. Ikke for hardt. Ikke for slapt. Og ikke med føttene, Kai.',
+    'Post fra Norge': 'Post fra Danmark',
+    'Vi har fået et brev fra Norge. Der stod “Hei”. Jeg har svaret “Hej”. Det går rigtig godt.': 'Vi har fått et brev fra Danmark. Der sto det «Hej». Jeg har svart «Hei». Det går veldig bra.',
+    'Regnskabet': 'Regnskapet',
+    'Regnskabet passer næsten. Vi mangler 3 kr og har en badeand for meget.': 'Regnskapet stemmer nesten. Vi mangler 3 kr og har én badeand for mye.',
+    'Trappen': 'Trappa',
+    'Trappen har 12 trin op, men 13 trin ned. Jeg har talt efter fem gange. Nu skal jeg sidde lidt.': 'Trappa har 12 trinn opp, men 13 trinn ned. Jeg har telt fem ganger. Nå må jeg sitte litt.',
+    'Kajs nye briller': 'Kais nye briller',
+    'Kaj har fået nye briller. Han hilste på reolen i morges. Den virkede glad for det.': 'Kai har fått nye briller. Han hilste på bokhylla i dag tidlig. Den virket glad for det.',
+    'Verdensrekord': 'Verdensrekord',
+    'Vi forsøger at slå rekorden i at sidde stille. Vi nåede fire sekunder. Så nøs jeg.': 'Vi prøver å slå rekorden i å sitte stille. Vi klarte fire sekunder. Så nøs jeg.',
+    'Den røde knap': 'Den røde knappen',
+    'Der er en rød knap på gangen. Ingen ved, hvad den gør. Jeg har trykket. Der skete ikke n… hov.': 'Det er en rød knapp i gangen. Ingen vet hva den gjør. Jeg har trykket. Det skjedde ikke no… oi.',
+    'Kopimaskinen': 'Kopimaskinen',
+    'Jeg kom til at kopiere min madpakke. Nu har vi 40 leverpostejmadder. På papir.': 'Jeg kom til å kopiere matpakken min. Nå har vi 40 brødskiver med leverpostei. På papir.',
+    'Vejrudsigten': 'Værmeldingen',
+    'I dag: sol ved vinduet, skygge ved reolen og let blæst fra Kajs bordventilator.': 'I dag: sol ved vinduet, skygge ved bokhylla og lett bris fra vifta til Kai.',
+    'Tabt og fundet': 'Hittegods',
+    'I kassen ligger: en vante, en tand af chokolade og en, der hedder Flemming. Hent ham venligst.': 'I eska ligger: en vott, en tann av sjokolade og en som heter Flemming. Vennligst hent ham.',
+    'Kontorets hastighed': 'Farten på kontoret',
+    'Vi er blevet 4 procent hurtigere. Det er, fordi gulvet er blevet vasket.': 'Vi har blitt 4 prosent raskere. Det er fordi gulvet er nyvasket.',
+    'Hemmeligt kodeord': 'Hemmelig passord',
+    'Det nye kodeord er “agurk”. Det er hemmeligt. Så glem, at jeg sagde agurk.': 'Det nye passordet er «agurk». Det er hemmelig. Så glem at jeg sa agurk.',
+    'Stolen, der knirker': 'Stolen som knirker',
+    'Stolen knirker en melodi. Jeg tror, det er “Mester Jakob”. Den mangler kun slutningen.': 'Stolen knirker en melodi. Jeg tror det er «Fader Jakob». Den mangler bare slutten.',
+    'Gæt en vægt': 'Gjett vekta',
+    'Hvor meget vejer alt vores papir? Jeg prøvede at løfte det. Svaret er: av.': 'Hvor mye veier alt papiret vårt? Jeg prøvde å løfte det. Svaret er: au.',
+    'Ny medarbejder': 'Ny kollega',
+    'Vi har ansat en robot. Den er en papkasse med øjne. Men den møder til tiden.': 'Vi har ansatt en robot. Den er en pappeske med øyne. Men den kommer alltid presis.',
+    'Teamdag': 'Teamdag',
+    'Vi skal på teamdag! Hvad skal vi lave?': 'Vi skal på teamdag! Hva skal vi gjøre?',
+    'Bowling': 'Bowling',
+    'Bowling! Jeg bowler altid med to hænder. Og nogle gange med fødderne.': 'Bowling! Jeg bowler alltid med to hender. Og noen ganger med føttene.',
+    'Kagebagning': 'Kakebaking',
+    'KAGE! Jeg bager en kage formet som mig selv. Så kan I spise chefen.': 'KAKE! Jeg baker en kake som ligner på meg. Så kan dere spise sjefen.',
+    'Skattejagt i parken': 'Skattejakt i parken',
+    'Skattejagt! Jeg gemmer stemplet. …Hov, jeg har allerede glemt hvor.': 'Skattejakt! Jeg gjemmer stempelet. …Oi, jeg har allerede glemt hvor.',
+    'Kontorets motto': 'Kontorets motto',
+    'Vi skal have et motto. Et der rimer. Eller i hvert fald næsten.': 'Vi må ha et motto. Et som rimer. Eller i hvert fall nesten.',
+    '“Stemplet er vores ven”': '«Stempelet er vennen vår»',
+    'Smukt. Jeg får tårer i overskægget.': 'Vakkert. Jeg får tårer i barten.',
+    '“Kontrakt er klogt”': '«Kontrakt er perfakt»',
+    'Kontrakt er klogt! Det skal broderes på en pude.': 'Kontrakt er perfakt! Det skal broderes på en pute.',
+    '“Kanelsnegle til alle”': '«Kanelsnurrer til alle»',
+    'Det har intet med kontrakter at gøre. Det er PERFEKT.': 'Det har ingenting med kontrakter å gjøre. Det er PERFEKT.',
+    'Frikadelles frikadeller': 'Karbonades karbonader',
+    'Hvor mange frikadeller må kontorhunden Frikadelle spise om dagen?': 'Hvor mange karbonader får kontorhunden Karbonade spise om dagen?',
+    'Én frikadelle. Streng, men fair. Frikadelle kigger meget skuffet på dig.': 'Én karbonade. Strengt, men rettferdig. Karbonade ser veldig skuffet på deg.',
+    'Tolv': 'Tolv',
+    'TOLV?! Så hedder hun snart Frikadellen-der-ikke-kan-komme-gennem-døren.': 'TOLV?! Da heter hun snart Karbonaden-som-ikke-kommer-gjennom-døra.',
+    'Nul — hun får hundemad': 'Null — hun får hundemat',
+    'Hundemad … Det er så fornuftigt, at jeg slet ikke vidste, det var en mulighed.': 'Hundemat … Det er så fornuftig at jeg ikke engang visste at det var mulig.',
+    'Ny farve på væggene': 'Ny farge på veggene',
+    'Vi skal male kontoret. Hvilken farve?': 'Vi skal male kontoret. Hvilken farge?',
+    'Lyserød': 'Rosa',
+    'Lyserød! Så passer væggene til mit hår.': 'Rosa! Da passer veggene til håret mitt.',
+    'Tigerstriber': 'Tigerstriper',
+    'Tigerstriber! Kunderne vil tro, vi er en zoo. Det er fint.': 'Tigerstriper! Kundene vil tro at vi er en dyrehage. Det er greit.',
+    'Usynlig maling': 'Usynlig maling',
+    'Usynlig maling … Genialt. Så behøver vi slet ikke male.': 'Usynlig maling … Genialt. Da trenger vi ikke å male i det hele tatt.',
+    'Kontorets maskot': 'Kontorets maskot',
+    'Vi skal have en maskot. Hvem skal det være?': 'Vi må ha en maskot. Hvem skal det være?',
+    'Gunnar': 'Gunnar',
+    'Gunnar! Han har allerede øvet sig i at se vigtig ud.': 'Gunnar! Han har allerede øvd på å se viktig ut.',
+    'Et stempel med øjne': 'Et stempel med øyne',
+    'Et stempel med øjne … lidt uhyggeligt. Jeg elsker det.': 'Et stempel med øyne … litt skummelt. Jeg elsker det.',
+    'Kaj i kostume': 'Kai i kostyme',
+    'Kaj har allerede sagt ja. Han har altid drømt om at være en kanelsnegl.': 'Kai har allerede sagt ja. Han har alltid drømt om å være en kanelsnurr.',
+    'Fredagsmusik': 'Fredagsmusikk',
+    'Hvilken musik skal vi høre fredag eftermiddag?': 'Hvilken musikk skal vi høre på fredag ettermiddag?',
+    'Disko': 'Disko',
+    'DISKO! Jeg tager diskokuglen med hjemmefra. Jeg har tre.': 'DISKO! Jeg tar med diskokula hjemmefra. Jeg har tre.',
+    'Chef Bo på blokfløjte': 'Sjef Bo på blokkfløyte',
+    'Endelig nogen, der forstår kunst! Fire sekunder musik, her kommer den!': 'Endelig noen som forstår kunst! Fire sekunder musikk, her kommer den!',
+    'Hvalsang': 'Hvalsang',
+    'Hvalsang. Meget beroligende. Gunnar bliver lidt jaloux.': 'Hvalsang. Veldig beroligende. Gunnar blir litt sjalu.',
+    'Julefrokostens tema': 'Temaet for julebordet',
+    'Hvad skal temaet være til årets julefrokost?': 'Hva skal være temaet for årets julebord?',
+    'Pirater': 'Pirater',
+    'Arrr! Jeg har allerede en guldtand. Den er af chokolade.': 'Arrr! Jeg har allerede en gulltann. Den er av sjokolade.',
+    'Rumvæsner': 'Romvesener',
+    'Rumvæsner! Vi spiser kun mad, der svæver.': 'Romvesener! Vi spiser bare mat som svever.',
+    'Kontorartikler': 'Ting fra kontoret',
+    'Jeg kommer som hæftemaskine. Kaj kommer som papirclips.': 'Jeg kommer som stiftemaskin. Kai kommer som binders.',
+    'Nyt navn til kaffemaskinen': 'Nytt navn på kaffemaskinen',
+    'Karsten vil gerne skifte navn. Forslag?': 'Karsten vil gjerne bytte navn. Forslag?',
+    'Kaffe-Karl': 'Kaffe-Kåre',
+    'Kaffe-Karl! Han bippede. Jeg tror, han er glad.': 'Kaffe-Kåre! Han pep. Jeg tror han er glad.',
+    'Bønne-Bent': 'Bønne-Bernt',
+    'Bønne-Bent. Nu har vi to, der hedder Bent. Det bliver forvirrende.': 'Bønne-Bernt. Nå har vi to som heter Bernt. Det blir forvirrende.',
+    'Hr. Brøøøm': 'Herr Brøøøm',
+    'Hr. Brøøøm! Det er præcis den lyd, han laver.': 'Herr Brøøøm! Det er akkurat den lyden han lager.',
+    'Kontorets nye regel': 'Kontorets nye regel',
+    'Vi skal have en ny regel. Hvilken?': 'Vi må ha en ny regel. Hvilken?',
+    'Hattefredag': 'Hattefredag',
+    'Hattefredag! Jeg har en hat med en lille hat på.': 'Hattefredag! Jeg har en hatt med en liten hatt på.',
+    'Højst 10 kanelsnegle om dagen': 'Høyst 10 kanelsnurrer om dagen',
+    '10? Det er … strengt. Men sundt. Jeg sukker lidt.': '10? Det er … strengt. Men sunt. Jeg sukker litt.',
+    'Alle siger “Hej Gunnar”': 'Alle sier «Hei, Gunnar»',
+    'Gunnar vil elske det. Han siger “blub” tilbage.': 'Gunnar kommer til å elske det. Han sier «blubb» tilbake.',
+    'Kontorudflugt': 'Kontortur',
+    'Hvor skal vi hen på udflugt?': 'Hvor skal vi dra på tur?',
+    'Zoologisk have': 'Dyrehagen',
+    'Zoo! Jeg vil hilse på pingvinerne. De går også i jakkesæt.': 'Dyrehagen! Jeg vil hilse på pingvinene. De går også i dress.',
+    'Stempelmuseet': 'Stempelmuseet',
+    'Stempelmuseet! Det findes ikke. Så vi må bygge det selv.': 'Stempelmuseet! Det finnes ikke. Så vi må bygge det selv.',
+    'Månen': 'Månen',
+    'Månen! Jeg har pakket madpakke. Og en ekstra luftboble.': 'Månen! Jeg har pakket matpakke. Og en ekstra luftboble.',
+    'Kontorets sang': 'Kontorets sang',
+    'Kontoret skal have sin egen sang. Hvad skal den handle om?': 'Kontoret skal ha sin egen sang. Hva skal den handle om?',
+    'Stempler': 'Stempler',
+    'BAM-BAM, stempel-stempel, BAM! …Den er færdig.': 'BAM-BAM, stempel-stempel, BAM! …Den er ferdig.',
+    'Frikadelle': 'Karbonade',
+    '“Frikadelle, lille hund, du er så rund” … Nej, det må vi nok ikke synge.': '«Karbonade, lille hund, du er så rund» … Nei, det bør vi nok ikke synge.',
+    'Kontrakter': 'Kontrakter',
+    'Kon-trakt, kon-trakt, du er så smukt skrevet … Jeg græder lidt.': 'Kon-trakt, kon-trakt, du er så vakkert skrevet … Jeg gråter litt.',
+    'Pausegymnastik': 'Pausegym',
+    'Vi skal lave pausegymnastik. Hvilken øvelse?': 'Vi skal ha pausegym. Hvilken øvelse?',
+    'Stempel-hop': 'Stempelhopp',
+    'Stempel-hop! Man hopper og råber BAM. Jeg er allerede forpustet.': 'Stempelhopp! Man hopper og roper BAM. Jeg er allerede andpusten.',
+    'Kontorstol-karrusel': 'Kontorstolkarusell',
+    'Tre omgange. Ikke flere. Tænk på Kaj.': 'Tre runder. Ikke flere. Tenk på Kai.',
+    'Kanelsnegle-løft': 'Kanelsnurrløft',
+    'Man løfter en kanelsnegl op til munden. Gentag 14 gange.': 'Man løfter en kanelsnurr opp til munnen. Gjenta 14 ganger.',
+    'Fredags-slips': 'Fredagsslips',
+    'Hvilket slips skal jeg have på på fredag?': 'Hvilket slips skal jeg ha på meg på fredag?',
+    'Stribet': 'Stripete',
+    'Stribet! Så ligner jeg en meget lang zebra.': 'Stripete! Da ligner jeg en veldig lang sebra.',
+    'Prikket': 'Prikkete',
+    'Prikket! Jeg tæller prikkerne, når møderne bliver lange.': 'Prikkete! Jeg teller prikkene når møtene blir lange.',
+    'Et slips af spaghetti': 'Et slips av spagetti',
+    'Spaghetti! Så er der også til frokost.': 'Spagetti! Da har vi lunsj også.',
+    'Kontorets superkraft': 'Kontorets superkraft',
+    'Hvis kontoret havde en superkraft, hvad skulle det så være?': 'Hvis kontoret hadde en superkraft, hva skulle det være?',
+    'Flyve': 'Kunne fly',
+    'Så flyver vi ud til kunderne! Husk at lukke vinduet efter jer.': 'Da flyr vi ut til kundene! Husk å lukke vinduet etter dere.',
+    'Blive usynlig': 'Bli usynlig',
+    'Usynlig! …Hvor blev I af? Nå, der er I.': 'Usynlig! …Hvor ble det av dere? Å, der er dere.',
+    'Tale med dyr': 'Snakke med dyr',
+    'Endelig! Så kan Gunnar fortælle, hvad “blub” betyder.': 'Endelig! Så kan Gunnar fortelle hva «blubb» betyr.',
+    'Et nyt kæledyr': 'Et nytt kjæledyr',
+    'Gunnar vil gerne have en ven. Hvem skal flytte ind?': 'Gunnar vil gjerne ha en venn. Hvem skal flytte inn?',
+    'En snegl': 'En snegle',
+    'En snegl! Den kommer på mandag. Eller mandagen efter.': 'En snegle! Den kommer på mandag. Eller mandagen etter.',
+    'En elefant': 'En elefant',
+    'En elefant! Den kan sidde på min stol. Så står jeg bare.': 'En elefant! Den kan sitte på stolen min. Så står jeg bare.',
+    'En usynlig kat': 'En usynlig katt',
+    'Den er her allerede. Pas på, du sidder på den!': 'Den er her allerede. Pass på, du sitter på den!',
+    'Kontorets bil': 'Kontorets bil',
+    'Vi skal have en firmabil. Hvilken?': 'Vi må ha en firmabil. Hvilken?',
+    'En isbil': 'En isbil',
+    'En isbil! Vi kommer altid lidt for sent, men alle bliver glade.': 'En isbil! Vi kommer alltid litt for sent, men alle blir glade.',
+    'En traktor': 'En traktor',
+    'En traktor! Så kan vi også pløje parkeringspladsen.': 'En traktor! Da kan vi pløye parkeringsplassen også.',
+    'En sofa med hjul': 'En sofa med hjul',
+    'En sofa med hjul! Jeg sidder i midten. Jeg er chef.': 'En sofa med hjul! Jeg sitter i midten. Jeg er sjef.',
+    'Is i kantinen': 'Is i kantina',
+    'Kantinen skal have en ny slags is. Hvilken?': 'Kantina skal ha en ny type is. Hvilken?',
+    'Lakrids og jordbær': 'Lakris og jordbær',
+    'Lakrids OG jordbær! Halvt sur, halvt sød. Ligesom en mandag.': 'Lakris OG jordbær! Halvt surt, halvt søtt. Akkurat som en mandag.',
+    'Is med rugbrød': 'Is med brunost',
+    'Rugbrødsis! Så er det en rigtig frokost. Smart tænkt.': 'Brunostis! Da er det en ordentlig lunsj. Smart tenkt.',
+    'Is, der smager af papir': 'Is som smaker papir',
+    'Papir-is! Endelig en is, man også kan skrive på.': 'Papiris! Endelig en is man kan skrive på også.',
+    'Verdens bedste farve': 'Verdens beste farge',
+    'Vi skal finde verdens bedste farve. Én gang for alle.': 'Vi skal finne verdens beste farge. Én gang for alle.',
+    'Blå': 'Blå',
+    'Blå! Himlen har også valgt den. Den har god smag.': 'Blå! Himmelen har også valgt den. Den har god smak.',
+    'Gul': 'Gul',
+    'Gul! Som solen, sennep og min bedste regnjakke.': 'Gul! Som sola, sennep og den beste regnjakka mi.',
+    'Tern': 'Rutete',
+    'Tern er ikke en farve. Men jeg var ved at sige det samme.': 'Rutete er ikke en farge. Men jeg skulle til å si det samme.',
+    'Klokken 15-snack': 'Snack klokka 15',
+    'Hvad skal vi spise klokken 15?': 'Hva skal vi spise klokka 15?',
+    'Popcorn': 'Popkorn',
+    'Popcorn! Vi tæller dem først. Af hensyn til regnskabet.': 'Popkorn! Vi teller dem først. Av hensyn til regnskapet.',
+    'Agurk': 'Agurk',
+    'Agurk! Den knaser så højt, at ingen kan holde møde. Perfekt.': 'Agurk! Den knaser så høyt at ingen kan holde møte. Perfekt.',
+    'Klokken 14-snacken igen': 'Klokka 14-snacken en gang til',
+    'Så skal vi jo også have en klokken 14-snack. Du er genial.': 'Da må vi jo ha en klokka 14-snack også. Du er genial.',
+    'Et nyt flag': 'Et nytt flagg',
+    'Kontoret skal have sit eget flag. Hvad skal der være på?': 'Kontoret skal ha sitt eget flagg. Hva skal være på det?',
+    'En kontrakt': 'En kontrakt',
+    'En kontrakt! Så kan flaget også skrives under.': 'En kontrakt! Da kan vi skrive under på flagget også.',
+    'Mit overskæg': 'Barten min',
+    'Mit overskæg! Det vajer allerede helt af sig selv.': 'Barten min! Den vaier allerede helt av seg selv.',
+    'Et billede af flaget': 'Et bilde av flagget',
+    'Et flag med et flag med et flag … Jeg er nødt til at sætte mig.': 'Et flagg med et flagg med et flagg … Jeg må sette meg ned.',
+    'Fodboldholdet': 'Fotballaget',
+    'Vores fodboldhold mangler et navn. Hvad skal det hedde?': 'Fotballaget vårt mangler et navn. Hva skal det hete?',
+    'FC Stempel': 'FK Stempel',
+    'FC Stempel! Vi vinder ikke, men vi godkender de andres mål.': 'FK Stempel! Vi vinner ikke, men vi godkjenner målene til de andre.',
+    'De Hurtige Hæfteklammer': 'De Raske Stiftene',
+    'Hæfteklammerne! Vi holder altid sammen. Klik!': 'Stiftene! Vi holder alltid sammen. Klikk!',
+    'Holdet uden bold': 'Laget uten ball',
+    'Så skal vi ikke løbe så meget. Jeg er anfører!': 'Da trenger vi ikke å løpe så mye. Jeg er kaptein!',
+    'Udklædningsdag': 'Utkledningsdag',
+    'Vi skal klæde os ud på kontoret. Som hvad?': 'Vi skal kle oss ut på kontoret. Som hva?',
+    'Grøntsager': 'Grønnsaker',
+    'Jeg er en porre! Jeg har allerede frisuren.': 'Jeg er en purre! Jeg har allerede frisyren.',
+    'Riddere': 'Riddere',
+    'Riddere! Jeg har en gryde til hovedet. Den er kun lidt suppet.': 'Riddere! Jeg har en kjele til hodet. Det er bare litt suppe i den.',
+    'Hinanden': 'Hverandre',
+    'Så er du mig! Tag et overskæg i skuffen, og grin højt.': 'Da er du meg! Ta en bart fra skuffen, og le høyt.',
+    'Kontorets eventyr': 'Kontorets eventyr',
+    'Vi skriver en bog. Hvad skal den handle om?': 'Vi skriver en bok. Hva skal den handle om?',
+    'En modig blyant': 'En modig blyant',
+    'Den modige blyant! Den er skarp, men lidt kort for hovedet.': 'Den modige blyanten! Den er spiss, men blir litt kortere for hver dag.',
+    'En drage, der er bange for ild': 'En drage som er redd for ild',
+    'Stakkels drage. Den må få et job her. Vi har kun lamper.': 'Stakkars drage. Den må få jobb her. Vi har bare lamper.',
+    'En bog, der læser sig selv': 'En bok som leser seg selv',
+    'Så kan vi jo bare gå hjem! Det bliver en bestseller.': 'Da kan vi jo bare gå hjem! Det blir en bestselger.',
+    'Den nye dør': 'Den nye døra',
+    'Vi skal have en ny dør. Hvilken slags?': 'Vi må ha en ny dør. Hva slags?',
+    'En svingdør': 'En svingdør',
+    'En svingdør! Jeg kommer ud igen, når jeg har fundet udgangen.': 'En svingdør! Jeg kommer ut igjen når jeg har funnet utgangen.',
+    'En hemmelig dør': 'En hemmelig dør',
+    'En hemmelig dør! Så hemmelig, at kunderne står på gaden endnu.': 'En hemmelig dør! Så hemmelig at kundene fortsatt står ute på gata.',
+    'En dør til hunde': 'En dør til hunder',
+    'Den bliver lille. Men jeg kan godt kravle. Se selv! …Av.': 'Den blir liten. Men jeg kan godt krype. Se selv! …Au.',
+    'Kontorets rutsjebane': 'Kontorets sklie',
+    'Hvor skal rutsjebanen ende?': 'Hvor skal sklia ende?',
+    'I et boldbad': 'I et ballbasseng',
+    'Et boldbad! Jeg holder alle møder dernede fra nu af.': 'Et ballbasseng! Fra nå av har jeg alle møtene mine der nede.',
+    'Ved skranken': 'Ved skranken',
+    'Så lander du lige foran kunden. Husk at sige goddag i farten!': 'Da lander du rett foran kunden. Husk å si god dag i farten!',
+    'Øverst': 'Øverst',
+    'En rutsjebane, der ender øverst? …Det er en trappe. Køb den!': 'En sklie som ender øverst? …Det er en trapp. Kjøp den!',
+    'Lektier for voksne': 'Lekser for voksne',
+    'Hvad skal voksne have for som lektie?': 'Hva skal voksne ha i lekse?',
+    'Lege i en time': 'Leke i en time',
+    'En time?! Jeg skal bruge mindst tre. Jeg er bagud.': 'En time?! Jeg trenger minst tre. Jeg ligger etter.',
+    'Hoppe i en vandpyt': 'Hoppe i en vanndam',
+    'Jeg tager gummistøvler på nu. Mødet er næsten slut, ikke?': 'Jeg tar på meg gummistøvlene nå. Møtet er nesten slutt, ikke sant?',
+    'Rydde deres værelse op': 'Rydde rommet sitt',
+    'Hov hov. Lad os ikke gå for vidt.': 'Hei, hei. La oss ikke gå for langt.',
+    'En ny helligdag': 'En ny helligdag',
+    'Vi opfinder en fridag. Hvad skal den hedde?': 'Vi finner på en fridag. Hva skal den hete?',
+    'Pandekagedag': 'Pannekakedagen',
+    'Pandekagedag! Vi tager hatte på. Hattene er pandekager.': 'Pannekakedagen! Vi tar på oss hatter. Hattene er pannekaker.',
+    'Baglæns-dag': 'Baklengsdagen',
+    '!dag-snælgaB …Undskyld. Jeg øver mig bare.': '!negadsgnelkaB …Unnskyld. Jeg øver meg bare.',
+    'Sovedyrsdag': 'Kosedyrdagen',
+    'Sovedyrsdag! Min bamse hedder Direktøren. Han er min chef.': 'Kosedyrdagen! Bamsen min heter Direktøren. Han er sjefen min.',
+    'Tidsmaskinen': 'Tidsmaskinen',
+    'Kaj har bygget en tidsmaskine af en papkasse. Hvor skal vi hen?': 'Kai har bygd en tidsmaskin av en pappeske. Hvor skal vi?',
+    'Til dinosaurerne': 'Til dinosaurene',
+    'Dinosaurerne! Jeg tager stemplet med. De mangler sikkert kontrakter.': 'Dinosaurene! Jeg tar med stempelet. De mangler sikkert kontrakter.',
+    'Til fremtiden': 'Til framtiden',
+    'Fremtiden! …Så er vi der. Den ligner i dag, bare lidt senere.': 'Framtiden! …Så er vi her. Den ligner på i dag, bare litt senere.',
+    'Til frokost': 'Til lunsj',
+    'Til frokost! Den bedste idé, nogen har haft i en papkasse.': 'Til lunsj! Den beste ideen noen har hatt i en pappeske.',
+    'Snemanden på taget': 'Snømannen på taket',
+    'Vi vil bygge en snemand. Men det er juni. Hvad gør vi?': 'Vi vil bygge en snømann. Men det er juni. Hva gjør vi?',
+    'Bygger den af flødeskum': 'Bygger den av krem',
+    'Flødeskum! Vi skal bare spise ham, før solen gør det.': 'Krem! Vi må bare spise ham før sola gjør det.',
+    'Bygger den af papir': 'Bygger den av papir',
+    'En papirmand! Han må bare ikke stå i nærheden af regn.': 'En papirmann! Han må bare ikke stå ute når det regner.',
+    'Venter til december': 'Venter til desember',
+    'Vente … Det var fornuftigt. Jeg står klar med guleroden.': 'Vente … Det var fornuftig. Jeg står klar med gulrota.',
+    'Chefens frisure': 'Sjefens frisyre',
+    'Jeg skal til frisør. Hvordan skal jeg klippes?': 'Jeg skal til frisøren. Hvordan skal jeg klippes?',
+    'Som en ananas': 'Som en ananas',
+    'En ananas! Jeg er halvvejs i forvejen.': 'En ananas! Jeg er halvveis allerede.',
+    'Helt glat': 'Helt glatt',
+    'Helt glat! Så kan kunderne spejle sig i mig.': 'Helt glatt! Da kan kundene speile seg i meg.',
+    'Kun den ene side': 'Bare på den ene siden',
+    'Så er jeg klippet, når jeg går den vej, og ny, når jeg går hjem.': 'Da er jeg nyklippet når jeg går den veien, og langhåret når jeg går hjem.',
+    'Kontorets lugt': 'Lukten på kontoret',
+    'Hvad skal der dufte af, når man kommer ind?': 'Hva skal det lukte når man kommer inn?',
+    'Nybagt brød': 'Nybakt brød',
+    'Nybagt brød! Kunderne kommer med smør.': 'Nybakt brød! Kundene tar med smør.',
+    'Skov': 'Skog',
+    'Skov! Jeg har bestilt tolv grantræer og en egern-tegning.': 'Skog! Jeg har bestilt tolv grantrær og en tegning av et ekorn.',
+    'Ny kontrakt': 'Ny kontrakt',
+    'Aaah, ny kontrakt! Jeg vil have den som sæbe.': 'Aaah, ny kontrakt! Jeg vil ha den som såpe.',
+    'Månens nabo': 'Månens nabo',
+    'Vi har opdaget en ny planet! Hvad skal den hedde?': 'Vi har oppdaget en ny planet! Hva skal den hete?',
+    'Planeten Bo': 'Planeten Bo',
+    'Planeten Bo! Den er rund, varm og har lidt skæg.': 'Planeten Bo! Den er rund, varm og har litt skjegg.',
+    'Papirus 7': 'Papirus 7',
+    'Papirus 7! Der er intet liv. Kun formularer.': 'Papirus 7! Der er det ikke noe liv. Bare skjemaer.',
+    'Bold': 'Ball',
+    'Bold. Kort og klart. Universet siger tak.': 'Ball. Kort og greit. Universet sier takk.',
+    'Et nyt ord': 'Et nytt ord',
+    'Vi skal opfinde et ord for at være glad og træt på samme tid.': 'Vi skal finne på et ord for å være glad og trøtt på samme tid.',
+    'Gladtræt': 'Gladtrøtt',
+    'Gladtræt! Præcis sådan har jeg det hver fredag klokken 15.': 'Gladtrøtt! Akkurat sånn har jeg det hver fredag klokka 15.',
+    'Snorkefryd': 'Snorkefryd',
+    'Snorkefryd! Jeg skriver det i ordbogen. Med kuglepen.': 'Snorkefryd! Jeg skriver det i ordboka. Med kulepenn.',
+    'Bo': 'Bo',
+    'Bo? “Jeg er så bo i dag.” …Det er rigtigt. Det er jeg.': 'Bo? «Jeg er så bo i dag.» …Det stemmer. Det er jeg.',
+    'Kontorets vagt': 'Kontorets vakt',
+    'Hvem skal passe på kontoret om natten?': 'Hvem skal passe på kontoret om natta?',
+    'En ugle': 'En ugle',
+    'En ugle! Den siger “uhu” til alle, der ikke har en aftale.': 'En ugle! Den sier «uhu» til alle som ikke har avtale.',
+    'En kaktus med hat': 'En kaktus med hatt',
+    'Kaktussen! Ingen tør give den et skub.': 'Kaktusen! Ingen tør å dytte til den.',
+    'En meget streng lampe': 'En veldig streng lampe',
+    'Den tænder, hvis nogen kommer. Det er faktisk ret smart.': 'Den slår seg på hvis noen kommer. Det er faktisk ganske smart.',
+    'Alle ind i mødelokalet! Det tager kun fem minutter. Cirka. Plus-minus en time.': 'Alle inn på møterommet! Det tar bare fem minutter. Cirka. Pluss-minus en time.',
+    'MØDE! Tag en stol. Ikke den der knirker — det er Kajs.': 'MØTE! Ta en stol. Ikke den som knirker — det er Kai sin.',
+    'Ding-dong, mødetid! Jeg har lavet slides. Tre af dem handler om kanelsnegle.': 'Ding-dong, møtetid! Jeg har laget lysbilder. Tre av dem handler om kanelsnurrer.',
+    'Vigtigt møde! Så vigtigt, at jeg har taget mit fine slips på. Det med prikker.': 'Viktig møte! Så viktig at jeg har tatt på meg det fine slipset. Det med prikker.',
+    'Sæt jer ned. Gunnar er med på video. Han siger blub.': 'Sett dere. Gunnar er med på video. Han sier blubb.',
+    'Møde! Og I skal stemme om noget. Demokrati er næsten lige så sjovt som stempler.': 'Møte! Og dere skal stemme over noe. Demokrati er nesten like gøy som stempler.',
+    'Hastemøde! Det haster ikke, men jeg kan godt lide ordet.': 'Hastemøte! Det haster ikke, men jeg liker ordet.',
+    'Kom ind, kom ind! Jeg har varmet stolene. Med et tæppe.': 'Kom inn, kom inn! Jeg har varmet stolene. Med et teppe.',
+    'Møde! Jeg har skrevet dagsordenen på en serviet. Pas på sennep.': 'Møte! Jeg har skrevet sakslista på en serviett. Pass på sennepen.',
+    'Så er der møde! Den, der kommer sidst, skal tørre tavlen af. …Det blev mig.': 'Da er det møte! Den som kommer sist, må tørke av tavla. …Det ble meg.',
+    'Velkommen til mødet! Jeg har øvet mig foran spejlet. Spejlet klappede.': 'Velkommen til møtet! Jeg har øvd foran speilet. Speilet klappet.',
+    'Møde om lidt! …Nu! Jeg ville bare gøre det spændende.': 'Møte om litt! …Nå! Jeg ville bare gjøre det spennende.',
+    'Alle mand til bordet! Ikke for at spise. Eller jo, lidt.': 'Alle mann til bordet! Ikke for å spise. Eller jo, litt.',
+    'Jeg har ringet med klokken. Den store. Undskyld til naboerne.': 'Jeg har ringt med bjella. Den store. Unnskyld til naboene.',
+    'Mødet begynder! Sluk telefonen, tænd ørerne.': 'Møtet begynner! Skru av telefonen, skru på ørene.',
+    'Find en plads! Den runde stol er min. Den firkantede er også min.': 'Finn en plass! Den runde stolen er min. Den firkantede er også min.',
+    'Godt møde! Vi mødes igen i morgen og taler om, hvordan det gik i dag.': 'Godt møte! Vi møtes igjen i morgen og snakker om hvordan det gikk i dag.',
+    'Tak for i dag! Referatet kommer på en gul seddel. Den er meget lille.': 'Takk for i dag! Referatet kommer på en gul lapp. Den er veldig liten.',
+    'Fantastisk møde. Jeg har lært en masse. Mest om mig selv.': 'Fantastisk møte. Jeg har lært masse. Mest om meg selv.',
+    'Mødet er slut! Husk at vinke til Gunnar på vej ud.': 'Møtet er slutt! Husk å vinke til Gunnar på vei ut.',
+    'Det var et produktivt møde. Vi har produceret tre kanelsnegle-krummer.': 'Det var et produktivt møte. Vi har produsert tre smuler av kanelsnurr.',
+    'Færdig! Jeg erklærer mødet for lukket. Og vinduet for åbent.': 'Ferdig! Jeg erklærer møtet for lukket. Og vinduet for åpent.',
+    'Sikke et møde! Jeg er nødt til at ligge ned i fire minutter.': 'For et møte! Jeg må legge meg nedpå i fire minutter.',
+    'Så blev vi enige! Jeg kan ikke huske om hvad, men vi var enige.': 'Så ble vi enige! Jeg husker ikke om hva, men vi var enige.',
+    'Slut! Tag jeres stol med. Nej, lad den stå. Tag jeres gode humør med.': 'Slutt! Ta med dere stolen. Nei, la den stå. Ta med dere det gode humøret.',
+    'Det gik jo strålende! Ingen faldt i søvn. Kun mit venstre ben.': 'Det gikk jo strålende! Ingen sovnet. Bare det venstre beinet mitt.',
+    'Tak, alle sammen! I er de bedste til at sidde ned, jeg kender.': 'Takk, alle sammen! Ingen jeg kjenner, er flinkere til å sitte enn dere.',
+    'Mødet er forbi! Tilbage til papiret. Det har savnet os.': 'Møtet er over! Tilbake til papiret. Det har savnet oss.',
+    'Godt gået! Næste møde bliver kortere. Det siger jeg hver gang.': 'Bra jobbet! Neste møte blir kortere. Det sier jeg hver gang.',
+    'Beslutninger: 0 · Kanelsnegle: 3': 'Beslutninger: 0 · Kanelsnurrer: 3',
+    'Beslutninger: 1 (ja til kage)': 'Beslutninger: 1 (ja til kake)',
+    'Idéer: 17 · Gode idéer: 2 · Kaj-idéer: 15': 'Ideer: 17 · Gode ideer: 2 · Kai-ideer: 15',
+    'Varighed: 5 min (plus 50 min)': 'Varighet: 5 min (pluss 50 min)',
+    'Referat: “Det var hyggeligt.”': 'Referat: «Det var koselig.»',
+    'Beslutninger: 2 · Glemte beslutninger: 2': 'Beslutninger: 2 · Glemte beslutninger: 2',
+    'Gab: 4 · Grin: 9': 'Gjesp: 4 · Latter: 9',
+    'Spørgsmål: 12 · Svar: “måske”': 'Spørsmål: 12 · Svar: «kanskje»',
+    'Enige: alle · Om hvad: ukendt': 'Enige: alle · Om hva: ukjent',
+    'Referat: Se bagsiden. (Den er tom.)': 'Referat: Se baksiden. (Den er tom.)',
+    'Kuglepenne brugt: 1 · Kuglepenne væk: 3': 'Kulepenner brukt: 1 · Kulepenner borte: 3',
+    'Stemning: 10 ud af 10 stempler': 'Stemning: 10 av 10 stempler',
+    'synergi!': 'synergi!',
+    'kage-kurve': 'kakekurve',
+    'BAM-faktor': 'BAM-faktor',
+    'smil pr. time': 'smil per time',
+    'Gunnar-indeks': 'Gunnar-indeks',
+    'Nik klogt': 'Nikk klokt',
+    'Sig: “Spændende!”': 'Si: «Spennende!»',
+    'Skriv noter': 'Ta notater',
+    'Kig diskret på uret': 'Kikk diskret på klokka',
+    'Sig: “Helt enig!”': 'Si: «Helt enig!»',
+    'Rynk panden tænksomt': 'Rynk panna og tenk',
+    'Klap høfligt': 'Klapp høflig',
+    'Klokken blev fire! Selv Gunnar er gået hjem. Prøv dagen igen!': 'Klokka ble fire! Til og med Gunnar har gått hjem. Prøv dagen igjen!',
+    'Fyraften! Resten af kunderne kommer igen en anden dag. Måske.': 'Arbeidsdagen er slutt! Resten av kundene kommer igjen en annen dag. Kanskje.',
+    'Uret ringede! Næste gang: lidt mindre kage og lidt flere kontrakter.': 'Klokka ringte! Neste gang: litt mindre kake og litt flere kontrakter.',
+    'Lad os se… lad os se…': 'La oss se… la oss se…',
+    'Så er det kontrakt-tid!': 'Da er det kontrakttid!',
+    'Brillerne på… og så læser vi!': 'På med brillene… og så leser vi!',
+    'Aha, en ny kontrakt! Min yndlingsting.': 'Aha, en ny kontrakt! Det beste jeg vet.',
+    'Stille, alle sammen. Chefen læser.': 'Stille, alle sammen. Sjefen leser.',
+    'Uh, den er stadig varm fra printeren!': 'Å, den er fortsatt varm fra skriveren!',
+    'Hmmm… hmmmmm…': 'Hmmm… hmmmmm…',
+    'Mmmm-hmmm…': 'Mmmm-hmmm…',
+    'Øhm… ja… øhmmm…': 'Øhm… ja… øhmmm…',
+    'Hmm-hmm-hmmmm…': 'Hmm-hmm-hmmmm…',
+    'Interessant… meget interessant…': 'Interessant… veldig interessant…',
+    'Aha… aha… AHA… nej, bare aha.': 'Aha… aha… AHA… nei, bare aha.',
+    'Hmmmmmmmmmmmm…!': 'Hmmmmmmmmmmmm…!',
+    'Nu kommer det… nu kommer det…!': 'Nå kommer det… nå kommer det…!',
+    'Jeg kan mærke det i overskægget…!': 'Jeg kjenner det i barten…!',
+    'Trommehvirvel, tak…!': 'Trommevirvel, takk…!',
+    'Uuuh, spændende… spændende…!': 'Uuuh, spennende… spennende…!',
+    'Mine tæer krøller af spænding…!': 'Tærne mine krøller seg av spenning…!',
+    '*tager stemplet*': '*tar stempelet*',
+    '*holder vejret*': '*holder pusten*',
+    '*kigger på dig*': '*ser på deg*',
+    '*sveder lidt*': '*svetter litt*',
+    'Husk vores værdigrundlag: P.A.P.I.R. Passion, Ansvar, Pingviner… nej, vent.': 'Husk verdigrunnlaget vårt: P.A.P.I.R. Pasjon, Ansvar, Pingviner… nei, vent.',
+    'Den her kontrakt er meget P.A.P.I.R.-agtig. Især I’et.': 'Denne kontrakten er veldig P.A.P.I.R.-aktig. Særlig I-en.',
+    'Er den her kontrakt synergi-optimeret? Jeg ved faktisk ikke, hvad det betyder.': 'Er denne kontrakten synergi-optimalisert? Jeg vet faktisk ikke hva det betyr.',
+    'Jeg holder lige et kort strategimøde med mig selv. …Færdig.': 'Jeg har bare et kort strategimøte med meg selv. …Ferdig.',
+    'Lad os lige tage den offline. …Nu er den online igen.': 'La oss ta den offline. …Nå er den online igjen.',
+    'Er det her en kageplet? …Nej, det er mit eget fingeraftryk.': 'Er dette en kakeflekk? …Nei, det er mitt eget fingeravtrykk.',
+    'Et øjeblik. Mine briller sidder på hovedet.': 'Et øyeblikk. Brillene mine sitter på hodet.',
+    'Gunnar, hvad siger du? …Blub. Tak, Gunnar.': 'Gunnar, hva sier du? …Blubb. Takk, Gunnar.',
+    'Jeg snuser lige til papiret. Det dufter af… kontrakt.': 'Jeg må bare lukte på papiret. Det lukter… kontrakt.',
+    'Jeg læser lige med mit gode øje. Det venstre. Nej, det højre.': 'Jeg leser med det gode øyet mitt. Det venstre. Nei, det høyre.',
+    'Vent, jeg skal lige nyse. …Nej. Den gik over.': 'Vent, jeg må nyse. …Nei. Det gikk over.',
+    'Har nogen set min kanelsnegl? Jeg lagde den her i tirsdags.': 'Har noen sett kanelsnurren min? Jeg la den her på tirsdag.',
+    'Jeg læser altid kontrakter baglæns. Det er mere spændende.': 'Jeg leser alltid kontrakter baklengs. Det er mer spennende.',
+    'Mit overskæg kilder. Det betyder enten regn eller en god kontrakt.': 'Barten min klør. Det betyr enten regn eller en god kontrakt.',
+    'Uha, flot håndskrift! Eller er det mit eget krusedulleri?': 'Oi, fin håndskrift! Eller er det min egen krusedull?',
+    'Jeg holder den lige op mod lyset. For en sikkerheds skyld.': 'Jeg holder den bare opp mot lyset. For sikkerhets skyld.',
+    'Min kaffe er kold. Men kontrakten er varm!': 'Kaffen min er kald. Men kontrakten er varm!',
+    'Vidste du, at jeg engang stemplede en banan? Den blev godkendt.': 'Visste du at jeg en gang stemplet en banan? Den ble godkjent.',
+    'Jeg tæller lige bogstaverne. Et, to, mange.': 'Jeg teller bare bokstavene. En, to, mange.',
+    'Hmm, papiret er lidt krøllet. Ligesom mit hår.': 'Hmm, papiret er litt krøllete. Akkurat som håret mitt.',
+    'Et sekund — jeg skal lige vinke til Gunnar. Hej, Gunnar!': 'Et sekund — jeg må bare vinke til Gunnar. Hei, Gunnar!',
+    'GODKENDT! Hihihi!': 'GODKJENT! Hihihi!',
+    'STEMPEL! Bum-bum!': 'STEMPEL! Bum-bum!',
+    'JAAA! GODKENDT!': 'JAAA! GODKJENT!',
+    'Hurra-hej-hop!': 'Hurra-hei-hopp!',
+    'Bingo-bango-GODKENDT!': 'Bingo-bango-GODKJENT!',
+    'Bææh! RETUR!': 'Bæææ! RETUR!',
+    'Øv-bøv! RETUR!': 'Æsj da! RETUR!',
+    'Hov-hov! RETUR!': 'Oi-oi! RETUR!',
+    'Nix pille! RETUR!': 'Niks! RETUR!',
+    'Uh-oh! RETUR!': 'Å-å! RETUR!',
+    'FANTASTISK! Jeg giver dig en high-five med begge fødder!': 'FANTASTISK! Jeg gir deg en high five med begge føttene!',
+    'Perfekt! Min guldfisk Gunnar nikker også. Tror jeg.': 'Perfekt! Gullfisken min, Gunnar, nikker også. Tror jeg.',
+    'STEMPEL-TID! Den bedste kontrakt siden tirsdag!': 'STEMPELTID! Den beste kontrakten siden tirsdag!',
+    'Wow. Jeg er så glad, at mit overskæg krøller helt af sig selv.': 'Wow. Jeg er så glad at barten min krøller seg helt av seg selv.',
+    'Godkendt! Det fejrer jeg med kanelsnegl nummer fjorten.': 'Godkjent! Det feirer jeg med kanelsnurr nummer fjorten.',
+    'Hurra! Jeg danser en lille chef-dans. Kig ikke.': 'Hurra! Jeg danser en liten sjefsdans. Ikke se.',
+    'Godkendt med stort G! Og stort O. Og alle de andre bogstaver.': 'Godkjent med stor G! Og stor O. Og alle de andre bokstavene.',
+    'Den her rammer jeg ind og hænger op på væggen!': 'Denne rammer jeg inn og henger på veggen!',
+    'Min stempelpude græder af glæde!': 'Stempelputa mi gråter av glede!',
+    'Perfekt! Du får en guldstjerne. Den er af chokolade.': 'Perfekt! Du får en gullstjerne. Den er av sjokolade.',
+    'Så god, at jeg må synge. Laaaa! Okay, færdig.': 'Så bra at jeg må synge. Laaaa! Ok, ferdig.',
+    'Ja ja JA! Jeg laver en kolbøtte. …Av. Men godkendt!': 'Ja ja JA! Jeg slår en kollbøtte. …Au. Men godkjent!',
+    'Gunnar laver saltomortaler i akvariet. Det betyder GODKENDT.': 'Gunnar tar salto i akvariet. Det betyr GODKJENT.',
+    'Fejlfri! Du er ansat. Igen. Du var allerede ansat. Men igen!': 'Feilfritt! Du er ansatt. Igjen. Du var allerede ansatt. Men igjen!',
+    'Har du lyttet til Kaj igen? Kaj tror også, at pingviner kan flyve.': 'Har du hørt på Kai igjen? Kai tror også at pingviner kan fly.',
+    'Aha, Kaj-fælden! Kaj hører kun halvdelen. Den forkerte halvdel.': 'Aha, Kai-fella! Kai hører bare halvparten. Den gale halvparten.',
+    'Kaj har været på spil! Han tror også, at jeg er 25.': 'Kai har vært på ferde! Han tror også at jeg er 25.',
+    'Kaj mener det godt. Men Kaj tager fejl. Hver gang.': 'Kai mener det godt. Men Kai tar feil. Hver gang.',
+    'Du får min guld-kaffekop. Den er ikke til låns. Jo, den er.': 'Du får gullkaffekoppen min. Den er ikke til låns. Jo, det er den.',
+    'Sikke en dag! Der er kage. Den er lidt mast, men kage er kage.': 'For en dag! Det er kake. Den er litt klemt, men kake er kake.',
+    'Du er månedens medarbejder! Undskyld, Gunnar.': 'Du er månedens medarbeider! Unnskyld, Gunnar.',
+    'Så mange stempler! Min arm er helt træt. På den gode måde.': 'Så mange stempler! Armen min er helt sliten. På den gode måten.',
+    'Jeg er så stolt, at mit overskæg står helt op!': 'Jeg er så stolt at barten min står rett opp!',
+    'Det gør ikke noget! Selv jeg stemplede engang min egen næse. Prøv igen!': 'Det gjør ingenting! Selv jeg stemplet en gang min egen nese. Prøv igjen!',
+    'Næsten! Selv Gunnar svømmer ind i glasset en gang imellem.': 'Nesten! Selv Gunnar svømmer inn i glasset en gang iblant.',
+    'Tag en kanelsnegl og prøv igen. Det gør jeg altid.': 'Ta en kanelsnurr og prøv igjen. Det gjør jeg alltid.',
+    'Rom blev ikke bygget på én dag. Kontrakter heller ikke!': 'Roma ble ikke bygd på én dag. Kontrakter heller ikke!',
+    'Jeg har selv købt en rystekugle med en rystekugle indeni. Den ryster dobbelt!': 'Jeg har selv kjøpt en snøkule med en snøkule inni. Den snør dobbelt!',
+    'Husk: en potteplante lytter bedre end Kaj.': 'Husk: en potteplante lytter bedre enn Kai.',
+    'Frikadelle vogter mit stempel. Hun har kun slikket lidt på det.': 'Karbonade vokter stempelet mitt. Hun har bare slikket litt på det.',
+    'Diskokuglen er IKKE kun til fredag. Den er også til torsdag.': 'Diskokula er IKKE bare for fredager. Den er for torsdager også.',
+    'Guldaben? Jeg har også én derhjemme. Den hedder Chef Bo 2.': 'Gullapen? Jeg har en hjemme også. Den heter Sjef Bo 2.',
+    'Storken kigger på mig. Jeg kigger tilbage. Det er en konkurrence.': 'Storken ser på meg. Jeg ser tilbake. Det er en konkurranse.',
+    'Husk: P.A.P.I.R. står for Passion, Ansvar, Proaktivitet, Innovation og… Resultater!': 'Husk: P.A.P.I.R. står for Pasjon, Ansvar, Proaktivitet, Innovasjon og… Resultater!',
+    'Navn': 'Navn',
+    'Opgave': 'Oppgave',
+    'Varighed': 'Varighet',
+    'Startdato': 'Startdato',
+    'Pris': 'Pris',
+    'Min hund Pølse har spist mine sokker igen. Han SKAL ud at gå!': 'Hunden min, Pølse, har spist sokkene mine igjen. Han MÅ ut og gå!',
+    'Min puddel hedder Hr. Fluffy, og han hader regn. Og sne. Og vind.': 'Puddelen min heter Herr Fluffy, og han hater regn. Og snø. Og vind.',
+    'Jeg har en hund, der tror, den er en kat. Den skal lære at gå tur.': 'Jeg har en hund som tror den er en katt. Den må lære å gå tur.',
+    'Min gravhund er så lang, at den skal luftes i to omgange.': 'Dachsen min er så lang at den må luftes i to omganger.',
+    'Hunden har gravet et hul i stuen. Vi har brug for hjælp. NU.': 'Hunden har gravd et hull i stua. Vi trenger hjelp. NÅ.',
+    'Min hund Bølle gør ad postbuddet. Og ad sin egen hale.': 'Hunden min, Bølla, bjeffer på postbudet. Og på sin egen hale.',
+    'Jeg har arvet tre hunde fra min moster. Og en papegøje, men den kan selv flyve.': 'Jeg har arvet tre hunder fra tanta mi. Og en papegøye, men den kan fly selv.',
+    'Min hund er bange for duer. Og blade. Og sin egen skygge.': 'Hunden min er redd for duer. Og blader. Og sin egen skygge.',
+    'Min mormor fylder 90! Hun vil have en kage, der er højere end hende.': 'Mormor fyller 90! Hun vil ha en kake som er høyere enn henne.',
+    'Jeg vil lære at bage muffins, der ikke eksploderer. Igen.': 'Jeg vil lære å bake muffins som ikke eksploderer. Igjen.',
+    'Vi har kagekonkurrence på vejen. Jeg SKAL slå nabo nr. 14.': 'Vi har kakekonkurranse i gata. Jeg MÅ slå naboen i nummer 14.',
+    'Min kat har fødselsdag. Hun ønsker sig en kage formet som en fisk.': 'Katten min har bursdag. Hun ønsker seg en kake som ligner en fisk.',
+    'Jeg bagte en kage, der smagte af sokker. Jeg har brug for en professionel.': 'Jeg bakte en kake som smakte sokker. Jeg trenger en proff.',
+    'Skolen holder kagedag, og jeg har lovet 40 cupcakes. Jeg har nul.': 'Skolen har kakedag, og jeg har lovet 40 muffins. Jeg har null.',
+    'Jeg drømte om en regnbuekage med syv lag. Nu skal den laves i virkeligheden.': 'Jeg drømte om en regnbuekake med sju lag. Nå skal den lages på ordentlig.',
+    'Min cykel siger klonk-klonk-piiiv. Det er vist ikke normalt.': 'Sykkelen min sier klonk-klonk-piiip. Det er visst ikke normalt.',
+    'Jeg er 83 år og har lige købt min første BMX. Den skal have turbo.': 'Jeg er 83 år og har nettopp kjøpt min første BMX. Den må ha turbo.',
+    'Min kæde falder af, hver gang jeg synger. Og jeg synger MEGET.': 'Kjedet faller av hver gang jeg synger. Og jeg synger MYE.',
+    'Min ringeklokke spiller kun Lille Peter Edderkop. Baglæns.': 'Ringeklokka mi spiller bare Lille Petter Edderkopp. Baklengs.',
+    'Jeg er punkteret seks gange i denne uge. Det må være en rekord.': 'Jeg har punktert seks ganger denne uka. Det må være rekord.',
+    'Min cykel har kun ét hjul nu. Det andet stak af.': 'Sykkelen min har bare ett hjul nå. Det andre stakk av.',
+    'Mine bremser hviner som en sur måge. Hjælp!': 'Bremsene mine hviner som en sur måke. Hjelp!',
+    'Min have er en jungle. I går så jeg en snegl med solbriller.': 'Hagen min er en jungel. I går så jeg en snegle med solbriller.',
+    'Mælkebøtterne har taget over. De har lavet deres egen regering.': 'Løvetennene har tatt over. De har laget sin egen regjering.',
+    'Mit græs er så højt, at jeg har mistet min lillebror derude.': 'Gresset mitt er så høyt at jeg har mistet lillebroren min der ute.',
+    'Min have skal dufte af jordbær. Lige nu dufter den af gamle gummistøvler.': 'Hagen min skal lukte jordbær. Akkurat nå lukter den gamle gummistøvler.',
+    'Mine tomater er blå. Er det normalt? Nej vel.': 'Tomatene mine er blå. Er det normalt? Nei, tenkte meg det.',
+    'Der bor et pindsvin i min hæk. Det fortjener et pænere hjem.': 'Det bor et pinnsvin i hekken min. Det fortjener et finere hjem.',
+    'Min nabo siger, min hæk ligner en sur kanin. Den skal klippes.': 'Naboen sier at hekken min ligner en sur kanin. Den må klippes.',
+    'Jeg har brug for hjælp til brøker. Brøker er ikke mine venner.': 'Jeg trenger hjelp med brøk. Brøk og jeg er ikke venner.',
+    'Hvad hedder kanelsnegl på engelsk? Det er vigtigt. Meget vigtigt.': 'Hva heter kanelsnurr på engelsk? Det er viktig. Veldig viktig.',
+    'Jeg skal holde oplæg om regnorme. Jeg ved kun, at de er lange.': 'Jeg skal holde foredrag om meitemark. Jeg vet bare at de er lange.',
+    'Min matematikbog og jeg er uvenner. Vi taler ikke sammen.': 'Matteboka og jeg er uvenner. Vi snakker ikke sammen.',
+    'Jeg skal lære alle Danmarks øer udenad. Der er over 400!': 'Jeg skal lære alle Norges fjorder utenat. Det er over 1000!',
+    'Tysk-lektier! Jeg kan kun sige Kartoffel. Det er ikke nok.': 'Tysklekser! Jeg kan bare si Kartoffel. Det er ikke nok.',
+    'Jeg skal skrive stil om min drøm. Jeg drømte om en tromle. Det var det.': 'Jeg skal skrive stil om drømmen min. Jeg drømte om en tromme. Det var alt.',
+    'Jeg holder tigerfest! Alle gæster skal males som tigre. Også min far.': 'Jeg skal ha tigerfest! Alle gjestene skal males som tigre. Pappa også.',
+    'Til fastelavn vil jeg være en regnbuedrage med glimmer.': 'På karneval vil jeg være en regnbuedrage med glitter.',
+    'Min lillesøster vil være sommerfugl. Eller dinosaur. Begge dele.': 'Lillesøsteren min vil være sommerfugl. Eller dinosaur. Begge deler.',
+    'Vi skal til fodboldkamp, og hele klassen skal være gul og grøn.': 'Vi skal på fotballkamp, og hele klassen skal være gul og grønn.',
+    'Jeg vil ligne en kat. Men en SEJ kat. Med lyn.': 'Jeg vil ligne en katt. Men en KUL katt. Med lyn.',
+    'Min bedstefar vil være pirat til sin fødselsdag. Med guldtand.': 'Bestefar vil være pirat på bursdagen sin. Med gulltann.',
+    'Vi har karneval på skolen, og jeg vil være en jordbær med ansigt.': 'Vi har karneval på skolen, og jeg vil være et jordbær med ansikt.',
+    'Åh, vent! Jeg har skiftet mening — skriv {v} i stedet!': 'Å, vent! Jeg har ombestemt meg — skriv {v} i stedet!',
+    'Hmm, min mor siger, det skal være {v}. Kan du rette det?': 'Hmm, mamma sier at det skal være {v}. Kan du rette det?',
+    'Nej, vent! {V}. Det er bedre. Helt sikkert. Næsten.': 'Nei, vent! {V}. Det er bedre. Helt sikkert. Nesten.',
+    'Ups, jeg læste min kalender på hovedet. Det skal være {v}!': 'Oi, jeg leste kalenderen opp ned. Det skal være {v}!',
+    'Ups! Jeg skal til tandlæge den dag. Kan vi starte {v} i stedet?': 'Oi! Jeg skal til tannlegen den dagen. Kan vi starte {v} i stedet?',
+    'Åh nej, min kusine har bryllup! Kan vi sige {v}?': 'Å nei, kusina mi skal gifte seg! Kan vi si {v}?',
+    'Vent — min hamster har fødselsdag den dag. Start {v} i stedet!': 'Vent — hamsteren min har bursdag den dagen. Start {v} i stedet!',
+    'Hov, den dag er jeg på lejrskole. {V} er bedre!': 'Oi, den dagen er jeg på leirskole. {V} er bedre!',
+    'Hov, jeg fandt flere penge i lommen! Skriv {v} i stedet.': 'Oi, jeg fant mer penger i lomma! Skriv {v} i stedet.',
+    'Min sparegris var tykkere, end jeg troede. Gør det til {v}!': 'Sparegrisen min var tykkere enn jeg trodde. Gjør det til {v}!',
+    'Min bedstemor gav mig lommepenge! Skriv {v}.': 'Bestemor ga meg lommepenger! Skriv {v}.',
+    'Ups, jeg har kun {v}. Kan det lade sig gøre?': 'Oi, jeg har bare {v}. Går det an?',
+    'Hmm, min bedstemor brugte pengene på kage i går. Jeg har kun {v}!': 'Hmm, bestemor brukte pengene på kake i går. Jeg har bare {v}!',
+    'Hmm… ved nærmere eftertanke vil jeg hellere have {v}!': 'Hmm… når jeg tenker meg om, vil jeg heller ha {v}!',
+    'Vent! Jeg har skiftet mening. Jeg vil have {v} i stedet.': 'Vent! Jeg har ombestemt meg. Jeg vil ha {v} i stedet.',
+    'Ups, jeg sagde forkert. Det var {v}, jeg mente!': 'Oi, jeg sa feil. Det var {v} jeg mente!',
+    'Min ven siger, at {v} er meget sjovere. Lad os tage det!': 'Vennen min sier at {v} er mye morsommere. La oss ta det!',
+    'Øhh… hvem er “{v}”? Tjek lige stavningen af navnet!': 'Øhh… hvem er «{v}»? Sjekk hvordan navnet staves!',
+    'Navnet er stavet som et nys! Tjek bogstaverne.': 'Navnet er stavet som et nys! Sjekk bokstavene.',
+    '“{v}”? Det lyder som en kage, ikke som kunden!': '«{v}»? Det høres ut som en kake, ikke som kunden!',
+    'Hov, navnet driller! Læs, hvad kunden selv sagde.': 'Oi, navnet er vrient! Les hva kunden selv sa.',
+    'Ville kunden virkelig have {v}? Selv min kaffekop ved bedre.': 'Ville kunden virkelig ha {v}? Selv kaffekoppen min vet bedre.',
+    '{V}?! Så kunne jeg lige så godt stemple en dinosaur.': '{V}?! Da kunne jeg like gjerne stemplet en dinosaur.',
+    'Opgaven er forkert! Kunden ville ikke have {v}.': 'Oppgaven er feil! Kunden ville ikke ha {v}.',
+    'Mit overskæg rynker. Det var vist ikke {v}, kunden ville have.': 'Barten min rynker seg. Det var visst ikke {v} kunden ville ha.',
+    'Varigheden er skæv som mit slips! Hvor længe var det nu?': 'Varigheten er skjev som slipset mitt! Hvor lenge var det nå igjen?',
+    '{V}? Mit ur løb baglæns af skræk!': '{V}? Klokka mi gikk baklengs av skrekk!',
+    'Hov, varigheden passer ikke. Læs sedlen igen!': 'Oi, varigheten stemmer ikke. Les lappen igjen!',
+    'Det er enten for kort eller for langt. Mest forkert.': 'Det er enten for kort eller for langt. Mest feil.',
+    'Den dato passer ikke! Min kalender begyndte at græde.': 'Den datoen stemmer ikke! Kalenderen min begynte å gråte.',
+    '{V}? Den dag holder jeg fri med Gunnar!': '{V}? Den dagen har jeg fri sammen med Gunnar!',
+    'Datoen er forkert! Tjek sedlen — og hvad kunden sagde.': 'Datoen er feil! Sjekk lappen — og hva kunden sa.',
+    'Min kalender siger nej. Den siger sjældent nej.': 'Kalenderen min sier nei. Den sier sjelden nei.',
+    'Prisen er forkert! Min lommeregner begyndte at synge opera.': 'Prisen er feil! Kalkulatoren min begynte å synge opera.',
+    '{V}? Så bliver min sparegris sur!': '{V}? Da blir sparegrisen min sur!',
+    'Hov, prisen driller! Hvad skulle kunden betale?': 'Oi, prisen er vrien! Hva skulle kunden betale?',
+    'Pengene passer ikke! Min tegnebog fik hikke.': 'Pengene stemmer ikke! Lommeboka mi fikk hikke.',
+    'Væggen, midt': 'Veggen, midt på',
+    'Væggen, øverst': 'Veggen, øverst',
+    'Væggen, nederst': 'Veggen, nederst',
+    'Loftet': 'Taket',
+    'Væggen, midten': 'Veggen, midten',
+    'Væggen, under uret': 'Veggen, under klokka',
+    'Væggen, venstre, nederst': 'Veggen, venstre, nederst',
+    'Væggen, højre, nederst': 'Veggen, høyre, nederst',
+    'Væggen, yderst, nederst': 'Veggen, ytterst, nederst',
+    'Det røde bånd 4': 'Det røde båndet 4',
+    'Skranken, venstre': 'Skranken, venstre',
+    'Skranken, midten': 'Skranken, midten',
+    'Skranken, højre': 'Skranken, høyre',
+    'Skranken, helt ude': 'Skranken, helt ytterst',
+    'Skrivebordet, bagerst venstre': 'Skrivebordet, bakerst til venstre',
+    'Skrivebordet, bagerst midt': 'Skrivebordet, bakerst i midten',
+    'Skrivebordet, bagerst højre': 'Skrivebordet, bakerst til høyre',
+    'Skrivebordet, forrest venstre': 'Skrivebordet, foran til venstre',
+    'Skrivebordet, forrest midt': 'Skrivebordet, foran i midten',
+    'Skrivebordet, forrest højre': 'Skrivebordet, foran til høyre',
+    'Væggen, helt ude til højre': 'Veggen, helt til høyre',
+    'Det røde bånd 1': 'Det røde båndet 1',
+    'Det røde bånd 2': 'Det røde båndet 2',
+    'Det røde bånd 3': 'Det røde båndet 3',
+    'Det røde bånd 5': 'Det røde båndet 5',
+    'Det røde bånd 6': 'Det røde båndet 6',
+    'Flot lavalampe! Den bobler ligesom min mave.': 'Fin lavalampe! Den bobler akkurat som magen min.',
+    'Uh, en lavalampe! Min onkel har én fra 1970.': 'Å, en lavalampe! Onkelen min har en fra 1970.',
+    'Åh, en dansk-svensk gårdhund! Må jeg klø Frikadelle bag øret?': 'Å, en dansk-svensk gårdshund! Kan jeg klø Karbonade bak øret?',
+    'Hedder hun virkelig Frikadelle? Hun ser mere ud som en Frederikke.': 'Heter hun virkelig Karbonade? Hun ser mer ut som en Fredrikke.',
+    'Er det … en udstoppet stork? Den kigger på mig.': 'Er det … en utstoppet stork? Den ser på meg.',
+    'Wow, en stork! Kommer den med babyer eller kontrakter?': 'Wow, en stork! Kommer den med babyer eller kontrakter?',
+    'Er den abe af RIGTIGT guld?!': 'Er den apen av EKTE gull?!',
+    'Sikke en fin guldabe. Den sidder bedre end mig.': 'For en fin gullape. Den sitter bedre enn meg.',
+    'Må jeg få et tyggegummi? Bare et lille ét?': 'Kan jeg få en tyggis? Bare en liten en?',
+    'En tyggegummi automat! Det her er byens bedste kontor.': 'En tyggisautomat! Dette er byens beste kontor.',
+    'Hvorfor hænger der en fisk på væggen? …Jeg kan godt lide den.': 'Hvorfor henger det en fisk på veggen? …Jeg liker den.',
+    'Flot fladfisk! Den har begge øjne på samme side.': 'Fin flatfisk! Den har begge øynene på samme side.',
+    '“Verdens bedste kollega”? Det tror jeg gerne!': '«Verdens beste kollega»? Det tror jeg på!',
+    'Fin kop! Er der kakao i?': 'Fin kopp! Er det kakao i den?',
+    'P.A.P.I.R.? Hvad står P for? …Passion? Nå.': 'P.A.P.I.R.? Hva står P for? …Pasjon? Jaså.',
+    'Jeg har læst jeres værdier. Jeg forstod ikke ét ord.': 'Jeg har lest verdiene deres. Jeg forsto ikke ett ord.',
+    'STEMPEL! Hvor er det neonskilt sejt!': 'STEMPEL! Så kult neonskilt!',
+    'Det skilt summer. Summer det altid?': 'Det skiltet summer. Summer det alltid?',
+    'Er der diskofest her? Jeg har mine dansesko på!': 'Er det diskofest her? Jeg har på meg danseskoene mine!',
+    'Uh, en diskokugle! Skal vi danse bagefter?': 'Å, en diskokule! Skal vi danse etterpå?',
+    'Hej fisk! Hvad hedder den?': 'Hei, fisk! Hva heter den?',
+    'Et akvarie! Fisken ser lidt fornem ud.': 'Et akvarium! Fisken ser litt fornem ut.',
+    'Må jeg ryste rystekuglen? Bare én gang?': 'Kan jeg riste snøkula? Bare én gang?',
+    'Sikke en fin rystekugle!': 'For en fin snøkule!',
+    'Hvor hyggeligt med lyskæde!': 'Så koselig med lyslenke!',
+    'Blinker lyskæden altid? Det er ligesom jul.': 'Blinker lyslenka alltid? Det er akkurat som jul.',
+    'Flot plante! Snakker du med den? Det gør jeg med min.': 'Fin plante! Snakker du med den? Det gjør jeg med min.',
+    'Det dufter af skov herinde!': 'Det lukter skog her inne!',
+    'Din kaktus smiler til mig!': 'Kaktusen din smiler til meg!',
+    'Sikke en sød kaktus. Stikker han?': 'For en søt kaktus. Stikker han?',
+    'Hæng i! Det skal jeg nok.': 'Heng i! Det skal jeg.',
+    'Den plakat er så motiverende. Jeg hænger i!': 'Den plakaten er så motiverende. Jeg henger i!',
+    'En globus! Kan du finde mit hus på den?': 'En globus! Kan du finne huset mitt på den?',
+    'Flot globus. Jeg har været i Sverige.': 'Fin globus. Jeg har vært i Sverige.',
+    'Siger uret kukkuk? Jeg venter …': 'Sier klokka ko-ko? Jeg venter …',
+    'Et kukur! Min oldemor havde sådan ét.': 'Et gjøkur! Oldemoren min hadde et sånt.',
+    'Månedens medarbejder? Så er jeg heldig i dag!': 'Månedens medarbeider? Da er jeg heldig i dag!',
+    'Wow, du er månedens medarbejder! Tillykke!': 'Wow, du er månedens medarbeider! Gratulerer!',
+    'Spiller radioen noget godt?': 'Spiller radioen noe bra?',
+    'En radio! Kan den spille diskomusik?': 'En radio! Kan den spille diskomusikk?',
+    'En yoyo! Må jeg prøve? Jeg kan lave “gå tur med hunden”!': 'En jojo! Kan jeg få prøve? Jeg kan «gå tur med hunden»!',
+    'Wow, en yoyo! Min farmor kan lave tricks med sådan én.': 'Wow, en jojo! Farmor kan gjøre triks med en sånn.',
+    'Åh, en grå kanin! Hvad hedder han? …Ninus? Sikke et flot navn!': 'Å, en grå kanin! Hva heter han? …Ninus? For et fint navn!',
+    'Hej Ninus! Må jeg kramme ham? Bare lidt?': 'Hei, Ninus! Kan jeg gi ham en klem? Bare litt?',
+    'Ninus ser klog ud. Er det ham, der bestemmer?': 'Ninus ser klok ut. Er det han som bestemmer?',
+    'Er det fest i dag? Hurra!': 'Er det fest i dag? Hurra!',
+    'Flotte vimpler! Har nogen fødselsdag?': 'Fine vimpler! Har noen bursdag?',
+    'Wow, en pokal! Hvad har du vundet?': 'Wow, en pokal! Hva har du vunnet?',
+    'Verdens bedste kontraktskriver? Så er jeg kommet det rigtige sted hen!': 'Verdens beste kontraktskriver? Da har jeg kommet til rett sted!',
+    'En palme! Er vi på ferie?': 'En palme! Er vi på ferie?',
+    'Aloha! Jeg tog mine solbriller med.': 'Aloha! Jeg tok med solbrillene mine.',
+    'Er det … en dinosaur? Den ser sulten ud.': 'Er det … en dinosaur? Den ser sulten ut.',
+    'Min lillebror ville ELSKE din dino!': 'Lillebroren min ville ELSKET dinoen din!',
+    'Hundeluftning': 'Hundelufting',
+    'Cykelreparation': 'Sykkelreparasjon',
+    'Havearbejde': 'Hagearbeid',
+    'Lektiehjælp': 'Leksehjelp',
+    'Ansigtsmaling': 'Ansiktsmaling',
+    'Første arbejdsdag': 'Første arbeidsdag',
+    'Velkommen! Læs kundens seddel og skriv det hele ind i kontrakten. Og hold øje med uret: vi møder kl. 8 og har fri kl. 16!': 'Velkommen! Les lappen til kunden, og skriv alt inn i kontrakten. Og følg med på klokka: vi begynner kl. 8 og slutter kl. 16!',
+    'Stavefejl-tirsdag': 'Skrivefeil-tirsdag',
+    'Pas på! Nogle kunder har fået lillebror til at skrive sedlen. Læs, hvordan de SELV staver deres navn.': 'Pass på! Noen kunder har fått lillebror til å skrive lappen. Les hvordan de SELV staver navnet sitt.',
+    'Skifte-mening-onsdag': 'Ombestemme-seg-onsdag',
+    'I dag skifter kunderne mening midt i det hele. Vent til kunden er færdig med at snakke, før du sender!': 'I dag ombestemmer kundene seg midt i alt sammen. Vent til kunden er ferdig med å snakke, før du sender!',
+    'Kollega-Kaj-torsdag': 'Kollega-Kai-torsdag',
+    'Kollega Kaj vil så gerne hjælpe. Men Kaj hører ikke så godt. Stol på kunden — ikke på Kaj.': 'Kollega Kai vil så gjerne hjelpe. Men Kai hører ikke så godt. Stol på kunden — ikke på Kai.',
+    'Fredags-kaos': 'Fredagskaos',
+    'Fredag! Stavefejl, skift af mening OG Kaj. Alt på én gang. Jeg har taget mine lykkesokker på.': 'Fredag! Skrivefeil, kunder som ombestemmer seg, OG Kai. Alt på én gang. Jeg har på meg lykkesokkene mine.',
+    'Regne-mandag': 'Matte-mandag',
+    'Nyt i dag: Nogle kunder siger, hvad de betaler PR. UGE. Så skal du selv regne prisen ud. 50 kr om ugen i 3 uger = 150 kr!': 'Nytt i dag: Noen kunder sier hva de betaler PER UKE. Da må du regne ut prisen selv. 50 kr i uka i 3 uker = 150 kr!',
+    'Fart-på-dag': 'Full fart-dagen',
+    'Nu går det stærkt! Der kommer en ekstra kunde i dag. Jeg har smurt stemplet.': 'Nå går det unna! Det kommer en ekstra kunde i dag. Jeg har smurt stempelet.',
+    'Lilla stempel-dag': 'Lilla stempel-dagen',
+    'Jeg har fået en ny stempelpude. Den er LILLA! Kunderne har kun ét trick hver i dag, så vi kan nyde farven.': 'Jeg har fått en ny stempelpute. Den er LILLA! Kundene har bare ett triks hver i dag, så vi kan nyte fargen.',
+    'Kaffe-Kaj-dag': 'Kaffe-Kai-dagen',
+    'Kaj har drukket tre kopper kaffe og vil hjælpe med ALLE kunder. Stol på kunden — ikke på Kaj!': 'Kai har drukket tre kopper kaffe og vil hjelpe med ALLE kundene. Stol på kunden — ikke på Kai!',
+    'Fuldmåne-dag': 'Fullmånedagen',
+    'Der er fuldmåne! ALLE kunder skifter mening i dag. Vent, til de er helt færdige med at snakke.': 'Det er fullmåne! ALLE kundene ombestemmer seg i dag. Vent til de er helt ferdige med å snakke.',
+    'Lillebror-dag': 'Lillebrordagen',
+    'Alle lillebrødre har skoleferie og har skrevet ALLE sedlerne. Tjek, hvordan kunderne selv staver deres navn!': 'Alle lillebrødre har fri fra skolen og har skrevet ALLE lappene. Sjekk hvordan kundene selv staver navnet sitt!',
+    'Regnvejrsdag': 'Regneværsdagen',
+    'Det regner! …Nej vent, der står REGNE-dag. Alle kunder betaler pr. uge, så du må selv regne prisen ud.': 'Det regner! …Nei vent, det står REGNE-dag. Alle kundene betaler per uke, så du må regne ut prisen selv.',
+    'Møde-dag': 'Møtedagen',
+    'Jeg har indkaldt til et vigtigt møde i dag. MEGET vigtigt. Det tager lidt tid, så skynd dig med kunderne!': 'Jeg har kalt inn til et viktig møte i dag. VELDIG viktig. Det tar litt tid, så skynd deg med kundene!',
+    'Kø-kaos': 'Køkaos',
+    'Kunderne står i kø helt ned ad gaden — der kommer en ekstra! Til gengæld aflyser jeg alle møder. Og kagen.': 'Kundene står i kø helt nedover gata — det kommer en ekstra! Til gjengjeld avlyser jeg alle møter. Og kaka.',
+    'Gunnars fødselsdag': 'Gunnars bursdag',
+    'Gunnar fylder 3! Der bliver helt sikkert serveret noget lækkert i løbet af dagen. Og fiskefoder.': 'Gunnar fyller 3! Det blir helt sikkert servert noe godt i løpet av dagen. Og fiskefôr.',
+    'Kaj har fri': 'Kai har fri',
+    'Kaj har fri! Hurra … eller? Til gengæld har ALLE kunder både stavefejl OG skifter mening.': 'Kai har fri! Hurra … eller? Til gjengjeld har ALLE kundene skrivefeil, OG de ombestemmer seg.',
+    'Dobbelt-bonus-dag': 'Dobbel bonus-dagen',
+    'Jeg har fundet sparegrisen! Bliver du færdig før fyraften, får du DOBBELT bonus.': 'Jeg har funnet sparegrisen! Blir du ferdig før arbeidsdagen er slutt, får du DOBBEL bonus.',
+    'Sovet-over-dag': 'Forsov meg-dagen',
+    'Undskyld! Jeg sov over mig, så vi åbner først kl. 9. Fyraften er stadig kl. 16 — men jeg aflyser alle møder.': 'Unnskyld! Jeg forsov meg, så vi åpner først kl. 9. Vi slutter fortsatt kl. 16 — men jeg avlyser alle møter.',
+    'Superkaos': 'Superkaos',
+    'Alle tricks er i spil — flere på én gang! Jeg har taget BEGGE mine lykkesokker på. På samme fod.': 'Alle triksene er i spill — flere på én gang! Jeg har på meg BEGGE lykkesokkene mine. På samme fot.',
+    'Sidste prøvedag': 'Siste prøvedag',
+    'Sidste dag på prøve! Kunderne har gemt deres sværeste tricks til i dag. Klarer du den, har du gennemført spillet!': 'Siste dag på prøve! Kundene har spart de vanskeligste triksene sine til i dag. Klarer du den, har du fullført spillet!',
+    'Morgenmad': 'Frokost',
+    'Godmorgen! Jeg har købt rundstykker og ost til ALLE. Vil du med i kantinen? Det tager lidt tid…': 'God morgen! Jeg har kjøpt rundstykker og ost til ALLE. Vil du bli med i kantina? Det tar litt tid…',
+    'Varm kakao': 'Varm kakao',
+    'Tirsdags-kakao med flødeskum! Skal vi lige drikke en kop sammen?': 'Tirsdagskakao med krem! Skal vi ta en kopp sammen?',
+    'Onsdagssnegl': 'Onsdagssnurr',
+    'Det er onsdag! Og onsdag betyder… ONSDAGSSNEGL! Den er på størrelse med et cykelhjul.': 'Det er onsdag! Og onsdag betyr… ONSDAGSSNURR! Den er like stor som et sykkelhjul.',
+    'Is fra fryseren': 'Is fra fryseren',
+    'Jeg fandt is i fryseren! Den er kun lidt gammel. Vil du have en?': 'Jeg fant is i fryseren! Den er bare litt gammel. Vil du ha en?',
+    'Fredagskage': 'Fredagskake',
+    'FREDAGSKAGE! Jeg har selv bagt den. Den er kun lidt brændt på den ene side.': 'FREDAGSKAKE! Jeg har bakt den selv. Den er bare litt brent på den ene siden.',
+    'Kan ikke købes! Chef Bo giver skiltet, når du har en perfekt dag.': 'Kan ikke kjøpes! Sjef Bo gir deg skiltet når du har en perfekt dag.',
+    'Kaktus Kurt': 'Kaktusen Kurt',
+    'Han stikker lidt, men han mener det ikke.': 'Han stikker litt, men han mener det ikke.',
+    'Kollega-kop': 'Kollegakopp',
+    'Der står “Verdens bedste kollega”. Kaj har også én. Han købte den selv.': 'Det står «Verdens beste kollega». Kai har også en. Han kjøpte den selv.',
+    'Hæng i-plakat': 'Heng i-plakat',
+    'En kat, der hænger i. Meget motiverende.': 'En katt som henger i. Veldig motiverende.',
+    'Potteplante': 'Potteplante',
+    'Grøn, frodig og god til at lytte.': 'Grønn, frodig og god til å lytte.',
+    'Værdigrundlag': 'Verdigrunnlag',
+    'P.A.P.I.R.! Chef Bo brugte tre måneder på at finde på det.': 'P.A.P.I.R.! Sjef Bo brukte tre måneder på å finne på det.',
+    'Rystekugle': 'Snøkule',
+    'Tryk på den på skranken — så sner det!': 'Trykk på den på skranken — så snør det!',
+    'Globus': 'Globus',
+    'Så kan du se, hvor kunderne kommer fra. Mest herfra.': 'Så kan du se hvor kundene kommer fra. Mest herfra.',
+    'Lyskæde': 'Lyslenke',
+    'Blinker hyggeligt. Hænger fint på væggen.': 'Blinker koselig. Henger fint på veggen.',
+    'Lakeret fladfisk': 'Lakkert flatfisk',
+    'Til væggen. Begge øjne på samme side — meget moderne.': 'Til veggen. Begge øynene på samme side — veldig moderne.',
+    'Kukur': 'Gjøkur',
+    'Kukkuk! Den siger det hver time. Og nogle gange bare for sjov.': 'Ko-ko! Det sier det hver time. Og noen ganger bare for gøy.',
+    'Lavalampe': 'Lavalampe',
+    'Bobler i slowmotion. Meget retro.': 'Bobler i sakte film. Veldig retro.',
+    'Tyggegummi automat': 'Tyggisautomat',
+    'Én kugle for hver godkendt kontrakt. Eller to.': 'Én kule for hver godkjent kontrakt. Eller to.',
+    'Neonskilt': 'Neonskilt',
+    'Et lyserødt skilt, der siger STEMPEL! Det summer hyggeligt.': 'Et rosa skilt som sier STEMPEL! Det summer koselig.',
+    'Diskokugle': 'Diskokule',
+    'Til de helt store stempel-fester.': 'Til de helt store stempelfestene.',
+    'Siddende guldabe': 'Sittende gullape',
+    'Ingen ved, hvorfor den er der. Alle vil have en.': 'Ingen vet hvorfor den er der. Alle vil ha en.',
+    'Akvarie': 'Akvarium',
+    'Med Gunnars kusine Gerda. Hun er lidt fornem.': 'Med Gunnars kusine Gerda. Hun er litt fornem.',
+    'Kontorhunden Frikadelle': 'Kontorhunden Karbonade',
+    'Dansk-svensk gårdhund. Hun hedder Frikadelle, fordi hun engang spiste tolv. På én gang.': 'Dansk-svensk gårdshund. Hun heter Karbonade fordi hun en gang spiste tolv. På én gang.',
+    'Udstoppet stork': 'Utstoppet stork',
+    'Den hedder Storkeline og holder øje med alt.': 'Den heter Storkeline og holder øye med alt.',
+    'Radio': 'Radio',
+    'Tryk på den — så spiller den kontor-hits.': 'Trykk på den — så spiller den kontorhits.',
+    'Yoyo': 'Jojo',
+    'Den hopper op og ned hele dagen. Tryk på den for et trick!': 'Den hopper opp og ned hele dagen. Trykk på den for et triks!',
+    'Ninus': 'Ninus',
+    'En blød, grå kanin. Han lytter til alle kundens problemer og siger aldrig noget forkert.': 'En myk, grå kanin. Han lytter til alle kundenes problemer og sier aldri noe galt.',
+    'Hurra-vimpler': 'Hurra-vimpler',
+    'Det er altid fest et eller andet sted.': 'Det er alltid fest et eller annet sted.',
+    'Pokal': 'Pokal',
+    '“Verdens bedste kontraktskriver”. Du har fortjent den!': '«Verdens beste kontraktskriver». Du har fortjent den!',
+    'Palme': 'Palme',
+    'Lidt ferie på skranken. Aloha!': 'Litt ferie på skranken. Aloha!',
+    'Plastik-dino': 'Plastdino',
+    'Den brøler, når man trykker på den. RAAWR!': 'Den brøler når man trykker på den. RAAWR!',
+    'Hov! Det stikker, undskyld!': 'Oi! Det stikker, unnskyld!',
+    'Rasle-rasle': 'Rasle-rasle',
+    'Slurp!': 'Slurp!',
+    'Snurre-snurr!': 'Snurre-snurr!',
+    'Svuuup … svuuup …': 'Svuuup … svuuup …',
+    'Jeg elsker kiks': 'Jeg elsker kjeks',
+    'Klonk! Et tyggegummi!': 'Klonk! En tyggis!',
+    'Uh-uh-ah-ah!': 'Uh-uh-ah-ah!',
+    'Blub!': 'Blubb!',
+    'Klap-klap-klap!': 'Klapp-klapp-klapp!',
+    'Hæng i!': 'Heng i!',
+    'Blink-blink!': 'Blink-blink!',
+    'DISKO!': 'DISKO!',
+    'Flap!': 'Flapp!',
+    'Kukkuk! Kukkuk!': 'Ko-ko! Ko-ko!',
+    'Bzzzzt!': 'Bzzzzt!',
+    'Det er dig!': 'Det er deg!',
+    '♪ Dum-di-dum ♪': '♪ Dum-di-dum ♪',
+    'Ninus vil have et kram!': 'Ninus vil ha en klem!',
+    'Yo-yo-yo!': 'Jo-jo-jo!',
+    'Bling!': 'Bling!',
+    'Hurra!': 'Hurra!',
+    'Aloha!': 'Aloha!',
+    'RAAAWR!': 'RAAAWR!',
+    'Sne!': 'Snø!',
+    'Passion — vi elsker papir. Især det med stempler på.': 'Pasjon — vi elsker papir. Særlig det med stempler på.',
+    'Ansvar — hvis Kaj taber noget, tager vi ansvar. Og samler op.': 'Ansvar — hvis Kai mister noe, tar vi ansvar. Og plukker opp.',
+    'Proaktivitet — vi stempler, FØR vi bliver bedt om det. Næsten.': 'Proaktivitet — vi stempler FØR vi blir bedt om det. Nesten.',
+    'Innovation — vi tænker ud af kassen. Kassen står i kælderen.': 'Innovasjon — vi tenker utenfor boksen. Boksen står i kjelleren.',
+    'Resultater — flere stjerner, flere stempler, flere kanelsnegle.': 'Resultater — flere stjerner, flere stempler, flere kanelsnurrer.',
+    'HÆNG I!': 'HENG I!',
+    'VERDENS': 'VERDENS',
+    'BEDSTE': 'BESTE',
+    'KOLLEGA': 'KOLLEGA',
+    'VORES VÆRDIER': 'VERDIENE VÅRE',
+    'assion': 'asjon',
+    'nsvar': 'nsvar',
+    'roaktivitet': 'roaktivitet',
+    'nnovation': 'nnovasjon',
+    'esultater': 'esultater',
+    'STEMPEL!': 'STEMPEL!',
+    'HURRA!': 'HURRA!',
+    'NR. 1': 'NR. 1',
+    'MÅNEDENS': 'MÅNEDENS',
+    'MEDARBEJDER': 'MEDARBEIDER',
+    'Træk den til en blinkende plads — eller tryk på pladsen.': 'Dra den til en blinkende plass — eller trykk på plassen.',
+    'Den skal hænge — vælg væggen, loftet eller det røde bånd.': 'Den må henge — velg veggen, taket eller det røde båndet.',
+    'Den skal stå — vælg skranken, skrivebordet eller det røde bånd.': 'Den må stå — velg skranken, skrivebordet eller det røde båndet.',
+    'Byttet om!': 'Byttet om!',
+    'Sat på plads — den gamle ting røg på lageret.': 'Satt på plass — den gamle tingen havnet på lageret.',
+    'Sat på plads!': 'Satt på plass!',
+    'Træk den til en ny plads — eller tryk på pladsen.': 'Dra den til en ny plass — eller trykk på plassen.',
+    'Vælg først en ting nedenunder.': 'Velg først en ting nedenfor.',
+    'Vælg først en ting til højre.': 'Velg først en ting til høyre.',
+    'Lagt på lager.': 'Lagt på lager.',
+    'Chef Bo: {0}': 'Sjef Bo: {0}',
+    'En PERFEKT dag! Du er Månedens medarbejder. Jeg har selv hængt skiltet op. Lidt skævt.': 'En PERFEKT dag! Du er Månedens medarbeider. Jeg har hengt opp skiltet selv. Litt skjevt.',
+    'Perfekt dag! Igen! Jeg er nødt til at lave et skilt til skiltet.': 'Perfekt dag! Igjen! Jeg må lage et skilt til skiltet.',
+    'Chef Bo tager læsebrillerne på': 'Sjef Bo tar på seg lesebrillene',
+    'Chef Bo læser din kontrakt': 'Sjef Bo leser kontrakten din',
+    'Chef Bo læser meget grundigt': 'Sjef Bo leser veldig nøye',
+    'Chef Bo tænker så det knager': 'Sjef Bo tenker så det knaker',
+    'Stemplet løftes': 'Stempelet løftes',
+    'Rigtigt i første forsøg: 3 stjerner og {0} i kassen!': 'Riktig på første forsøk: 3 stjerner og {0} i kassa!',
+    'Rettet og godkendt: 1 stjerne og {0} i kassen.': 'Rettet og godkjent: 1 stjerne og {0} i kassa.',
+    'Du har én gratis genindsendelse. Ret fejlen og send igen!': 'Du kan sende inn på nytt én gang gratis. Rett feilen og send igjen!',
+    '{0} går hjem og tænker over det. Ingen stjerner denne gang — næste kunde venter!': '{0} går hjem og tenker på det. Ingen stjerner denne gangen — neste kunde venter!',
+    'Ingen rekord endnu — bliv den første!': 'Ingen rekord ennå — bli den første!',
+    'tom plads': 'tom plass',
+    'Tryk på {0}': 'Trykk på {0}',
+    'Kommer i butikken, når du har klaret dag {0}.': 'Kommer i butikken når du har klart dag {0}.',
+    'LÅST': 'LÅST',
+    'Kommer på dag {0}': 'Kommer på dag {0}',
+    'Gave': 'Gave',
+    'GAVE': 'GAVE',
+    'HÆNGER': 'HENGER',
+    'STÅR': 'STÅR',
+    'Står på kontoret': 'Står på kontoret',
+    'På lageret': 'På lageret',
+    'Optjenes: perfekt dag': 'Vinnes: perfekt dag',
+    'Mangler {0}': 'Mangler {0}',
+    'Køb': 'Kjøp',
+    'Slå lyd til': 'Slå på lyden',
+    'Slå lyd fra': 'Slå av lyden',
+    'Dag {0} · {1} {2}. {3}': 'Dag {0} · {1} {2}. {3}',
+    'Fortsæt: Dag {0} · {1}': 'Fortsett: Dag {0} · {1}',
+    'Klokken blev 16:00 — fyraften! Kunder, der ikke nåede at blive betjent, gik hjem.': 'Klokka ble 16:00 — arbeidsdagen er slutt! Kunder som ikke fikk hjelp i tide, gikk hjem.',
+    '{0} kunder i dag': '{0} kunder i dag',
+    'Kunde {0} af {1}': 'Kunde {0} av {1}',
+    'Uuuh, flot køb! Tryk på Indret kontoret for at bestemme, hvor den skal stå.': 'Uuuh, fint kjøp! Trykk på Innred kontoret for å bestemme hvor den skal stå.',
+    'Træk tingene til nye pladser i rummet — eller tryk på en ting og vælg en plads.': 'Dra tingene til nye plasser i rommet — eller trykk på en ting og velg en plass.',
+    'Her kan du stille dine ting, når du har købt noget.': 'Her kan du plassere tingene dine når du har kjøpt noe.',
+    'Dag {0} · {1} {2}. {3} · {4} kunder': 'Dag {0} · {1} {2}. {3} · {4} kunder',
+    'Dagens mål: {0} stjerner. Rigtigt i første forsøg giver 3 stjerner — rettet giver 1. Mødetid 08:00, fyraften 16:00 — bliver du færdig før tid, får du bonus!': 'Dagens mål: {0} stjerner. Riktig på første forsøk gir 3 stjerner — rettet gir 1. Vi begynner 08:00 og slutter 16:00 — blir du ferdig før tiden, får du bonus!',
+    '{0} kr pr. uge': '{0} kr per uke',
+    'Nr.': 'Nr.',
+    'Kunden snakker stadig…': 'Kunden snakker fortsatt…',
+    'Kunden skriver under…': 'Kunden skriver under…',
+    'Få kundens underskrift': 'Få kundens underskrift',
+    'Send igen til Chef Bo': 'Send til Sjef Bo igjen',
+    'Send til Chef Bo': 'Send til Sjef Bo',
+    'Stemplet: GODKENDT': 'Stemplet: GODKJENT',
+    'Stemplet: RETUR': 'Stemplet: RETUR',
+    'GODKENDT': 'GODKJENT',
+    'RETUR': 'RETUR',
+    'Godkendt!': 'Godkjent!',
+    'Retur — kunden går': 'Retur — kunden går',
+    'Retur til dig!': 'Retur til deg!',
+    '{0} stjerner': '{0} stjerner',
+    'Afslut dagen': 'Avslutt dagen',
+    'Næste kunde': 'Neste kunde',
+    'Du har klaret alle {0} dage!': 'Du har klart alle {0} dagene!',
+    'Fyraften — og dagen er klaret!': 'Arbeidsdagen er slutt — og du klarte dagen!',
+    'Dagen er klaret!': 'Du klarte dagen!',
+    'Fyraften! Tiden løb ud': 'Tiden er ute!',
+    'Næsten! Prøv igen': 'Nesten! Prøv igjen',
+    'Ny stjerne-rekord: {0} ★ på en dag!': 'Ny stjernerekord: {0} ★ på en dag!',
+    'Nåede ikke — fyraften!': 'Rakk det ikke — tiden var ute!',
+    'Godkendt i første forsøg': 'Godkjent på første forsøk',
+    'Godkendt efter rettelse': 'Godkjent etter retting',
+    'Sendt hjem': 'Sendt hjem',
+    'Næste dag · {0} af {1}': 'Neste dag · {0} av {1}',
+    'Chef Bo': 'Sjef Bo',
+    'Kundens underskrift': 'Kundens underskrift',
+    'Kontraktkontoret': 'Kontraktkontoret',
+    'Klokken er {0}': 'Klokka er {0}',
+    'Stjerner i dag': 'Stjerner i dag',
+    'Penge i kassen': 'Penger i kassa',
+    'Kontorbutikken': 'Kontorbutikken',
+    'Til forsiden': 'Til forsiden',
+    'Dit allerførste job!': 'Din aller første jobb!',
+    'Kontrakt<br>kontoret': 'Kontrakt<br>kontoret',
+    'Kunderne står i kø! Læs godt efter, udfyld deres kontrakter helt rigtigt — og vent spændt på, om den lidt tossede Chef Bo slår sit stempel. Han har ansat dig på prøve i <b>20 arbejdsdage</b>. Klarer du dem alle, har du gennemført spillet — og så lærer han måske endda dit navn.': 'Kundene står i kø! Les godt, fyll ut kontraktene deres helt riktig — og vent spent på om den litt sprø Sjef Bo smeller ned stempelet sitt. Han har ansatt deg på prøve i <b>20 arbeidsdager</b>. Klarer du alle, har du fullført spillet — og da lærer han kanskje til og med navnet ditt.',
+    'Se finalen igen': 'Se finalen igjen',
+    'Start på dag 1': 'Start på dag 1',
+    'Nyt spil': 'Nytt spill',
+    'Start arbejdsdagen': 'Start arbeidsdagen',
+    'Spillet gemmes automatisk i browseren.': 'Spillet lagres automatisk.',
+    'Er du sikker på du vil starte spillet forfra? Alle dine penge og indkøbte ting forsvinder.': 'Er du sikker på at du vil starte spillet på nytt? Alle pengene dine og tingene du har kjøpt, forsvinner.',
+    'Ja, det vil jeg gerne': 'Ja, det vil jeg',
+    'Nej, behold det': 'Nei, behold det',
+    'Læs kunden': 'Les lappen',
+    'Læs sedlen og kundens talebobler. Pas på: nogle skifter mening!': 'Les lappen og snakkeboblene til kunden. Pass på: noen ombestemmer seg!',
+    'Udfyld kontrakten': 'Fyll ut kontrakten',
+    'Navn, opgave, varighed, dato og pris.': 'Navn, oppgave, varighet, dato og pris.',
+    'Chef Bo stempler': 'Sjef Bo stempler',
+    'Godkendt giver penge og stjerner — penge giver pynt, og flest stjerner på en dag giver rekord!': 'Godkjent gir penger og stjerner — penger gir pynt, og flest stjerner på en dag gir rekord!',
+    'Velkommen! Jeg er Chef Bo. Jeg elsker stempler. Og møder. LANGE møder!': 'Velkommen! Jeg er Sjef Bo. Jeg elsker stempler. Og møter. LANGE møter!',
+    'Dagens værdi fra P.A.P.I.R.': 'Dagens verdi fra P.A.P.I.R.',
+    'Åbn skranken': 'Åpne skranken',
+    'Kontrakt': 'Kontrakt',
+    'KONTRAKT': 'KONTRAKT',
+    'Kontraktkontoret A/S': 'Kontraktkontoret AS',
+    'Chefens stempel': 'Sjefens stempel',
+    'Kundens navn': 'Kundens navn',
+    'Tjek stavningen — læs, hvad kunden siger!': 'Sjekk stavingen — les hva kunden sier!',
+    'Skriv for- og efternavn': 'Skriv for- og etternavn',
+    'Kunden skriver under, når alt er udfyldt': 'Kunden skriver under når alt er fylt ut',
+    'Indret kontoret': 'Innred kontoret',
+    'Hængende ting på væg og loft · stående ting på skranke og skrivebord.': 'Hengende ting på vegg og tak · stående ting på skranke og skrivebord.',
+    'Dine ting ({0})': 'Tingene dine ({0})',
+    'Du har ikke købt noget endnu. Tjen penge hos kunderne og køb pynt i Kontorbutikken!': 'Du har ikke kjøpt noe ennå. Tjen penger hos kundene, og kjøp pynt i Kontorbutikken!',
+    'Læg på lager': 'Legg på lager',
+    'Til butikken': 'Til butikken',
+    'Færdig': 'Ferdig',
+    'Kalender': 'Kalender',
+    'Uret viser {0}': 'Klokka viser {0}',
+    'Mit skrivebord! Vælg en ting, og tryk så på en stiplet plads.': 'Skrivebordet mitt! Velg en ting, og trykk så på en stiplet plass.',
+    'Kollega Kaj': 'Kollega Kai',
+    'Tak, Kaj …': 'Takk, Kai …',
+    'Tid': 'Tid',
+    'Start': 'Start',
+    'Hvad skal kunden have hjælp til?': 'Hva trenger kunden hjelp til?',
+    'Hvor længe?': 'Hvor lenge?',
+    'Hvornår starter vi?': 'Når starter vi?',
+    'Hvad koster det i alt?': 'Hva koster det til sammen?',
+    'Hvad betaler kunden?': 'Hva betaler kunden?',
+    'Passer det hele? Tryk for at rette.': 'Stemmer alt? Trykk for å rette.',
+    'udfyldt': 'fylt ut',
+    'Hvordan staves kundens navn?': 'Hvordan staves navnet til kunden?',
+    'For- og efternavn': 'For- og etternavn',
+    'Næste felt': 'Neste felt',
+    'Hvad sagde du før?': 'Hva sa du før?',
+    'Kundens bestillingsseddel': 'Kundens bestillingslapp',
+    'Jeg vil have': 'Jeg vil ha',
+    'Hvor længe': 'Hvor lenge',
+    'Jeg betaler': 'Jeg betaler',
+    'Ret kontrakten': 'Rett kontrakten',
+    'MÅNEDENS<br>MEDARBEJDER: GUNNAR': 'MÅNEDENS<br>MEDARBEIDER: GUNNAR',
+    'Chef Bo kommer forbi …': 'Sjef Bo kommer innom …',
+    'Siger du ja, går uret {0} minutter frem — men du får en bonusstjerne for godt humør.': 'Sier du ja, går klokka {0} minutter fram — men du får en bonusstjerne for godt humør.',
+    'Ja tak! ({0} min, +1 ★)': 'Ja takk! ({0} min, +1 ★)',
+    'Nej tak, jeg har travlt': 'Nei takk, jeg har det travelt',
+    'Mums!': 'Nam!',
+    'Nåh …': 'Nei vel …',
+    'Tak for hyggen!': 'Takk for kosen!',
+    'Så spiser Bo den selv': 'Da spiser Bo den selv',
+    'Klokken er nu {0}.': 'Klokka er nå {0}.',
+    'Tilbage til skranken': 'Tilbake til skranken',
+    'MØDE — NU!': 'MØTE — NÅ!',
+    'Dagsorden: {0} vigtige punkter — og en afstemning!': 'Saksliste: {0} viktige punkter — og en avstemning!',
+    'Sæt dig ned ({0} min)': 'Sett deg ned ({0} min)',
+    'Videre til næste punkt': 'Videre til neste punkt',
+    'Mødet er slut!': 'Møtet er slutt!',
+    'Klokken er {0}. Kunderne venter …': 'Klokka er {0}. Kundene venter …',
+    'Dag {0} er klaret!': 'Du klarte dag {0}!',
+    'Vent lige et øjeblik …': 'Vent litt …',
+    'Før jeg ruller konfettikanonen ind, skal jeg vide én ting: Hvad hedder du egentlig? Det skal stå på dit diplom!': 'Før jeg ruller fram konfettikanonen, må jeg vite én ting: Hva heter du egentlig? Det skal stå på diplomet ditt!',
+    'Dit navn': 'Navnet ditt',
+    'Skriv dit navn': 'Skriv navnet ditt',
+    'ALLE 20 ARBEJDSDAGE KLARET': 'DU KLARTE ALLE 20 ARBEIDSDAGENE',
+    'Du er KONTRAKTCHEF!': 'Du er KONTRAKTSJEF!',
+    'Prøvetiden er SLUT! Du er ansat. For altid!': 'Prøvetiden er SLUTT! Du er ansatt. For alltid!',
+    'DIPLOM': 'DIPLOM',
+    'Kontraktkontoret A/S udnævner hermed': 'Kontraktkontoret AS utnevner herved',
+    'til': 'til',
+    'KONTRAKTCHEF': 'KONTRAKTSJEF',
+    '{0} arbejdsdage · {1} kontrakter · {2} tjent': '{0} arbeidsdager · {1} kontrakter · {2} tjent',
+    'Chef Bo, direktør': 'Sjef Bo, direktør',
+    'BOOM!': 'BOOM!',
+    'DIN NÆSTE MISSION': 'DITT NESTE OPPDRAG',
+    'Åbn Kontraktkontoret derhjemme!': 'Åpne Kontraktkontoret hjemme!',
+    '✓ Papir og en blyant': '✓ Papir og en blyant',
+    '✓ Et stempel (eller et viskelæder, der lader som om)': '✓ Et stempel (eller et viskelær som later som)',
+    '✓ Kunder: familie, venner eller naboer — de ved det bare ikke endnu!': '✓ Kunder: familie, venner eller naboer — de vet det bare ikke ennå!',
+    '✓ En chef — og det er dig!': '✓ En sjef — og det er deg!',
+    'Spil igen fra dag 1': 'Spill igjen fra dag 1',
+    'Stjerner': 'Stjerner',
+    'Dagens mål': 'Dagens mål',
+    'Tjent i dag': 'Tjent i dag',
+    'Indret dit færdige kontor': 'Innred det ferdige kontoret ditt',
+    'Prøv dagen igen': 'Prøv dagen igjen',
+    'Gå i butikken': 'Gå til butikken',
+    'Chef Bo har hængt et Månedens medarbejder-skilt op på dit kontor!': 'Sjef Bo har hengt opp et Månedens medarbeider-skilt på kontoret ditt!',
+    'Nye varer i butikken!': 'Nye varer i butikken!',
+    'Se de nye varer': 'Se de nye varene',
+    'Pimp din skranke! Alt du køber, står på kontoret, når kunderne kommer.': 'Pynt skranken din! Alt du kjøper, står på kontoret når kundene kommer.',
+    'Tilbage': 'Tilbake',
+    'Din rekord: dag {0} klaret · {1} tjent i alt · {2} ★ på en dag': 'Rekorden din: du klarte dag {0} · {1} tjent til sammen · {2} ★ på en dag',
+    'Din rekord: dag {0} klaret · {1} tjent i alt': 'Rekorden din: du klarte dag {0} · {1} tjent til sammen',
+    'Tidlig fyraften kl. {0}: +{1} i DOBBELT bonus!': 'Ferdig før tiden, kl. {0}: +{1} i DOBBEL bonus!',
+    'Tidlig fyraften kl. {0}: +{1} i bonus!': 'Ferdig før tiden, kl. {0}: +{1} i bonus!',
+    'Mangler {0} felt': 'Mangler {0} felt',
+    'Mangler {0} felter': 'Mangler {0} felt',
+    'Punkt {0} af {1} · AFSTEMNING': 'Punkt {0} av {1} · AVSTEMNING',
+    'Punkt {0} af {1}': 'Punkt {0} av {1}'
+  }
+};
+/*SPROG-SLUT*/
+const SPROG_NAVN = { da: 'Dansk', no: 'Norsk' };
+const LANG = (() => {
+  try { const v = window.localStorage.getItem(LANG_KEY); if (SPROG_NAVN[v]) return v; } catch (e) { }
+  const l = String((typeof navigator !== 'undefined' && navigator.language) || 'da').toLowerCase();
+  return /^(no|nb|nn)\b/.test(l) ? 'no' : 'da';
+})();
+const HAS_TEXT = /[a-zæøåäö]{2}/i;
+function T(s, ...args) {
+  let t = s;
+  if (LANG !== 'da' && HAS_TEXT.test(s)) {
+    if (Object.prototype.hasOwnProperty.call(SPROG[LANG], s)) t = SPROG[LANG][s];
+    else console.warn('Mangler oversættelse (' + LANG + '): ' + s);
+  }
+  return args.length ? t.replace(/\{(\d)\}/g, (m, i) => args[i]) : t;
+}
+function setLang(l) {
+  if (l === LANG) return;
+  try { window.localStorage.setItem(LANG_KEY, l); } catch (e) { return; }
+  window.location.reload();
+}
+
 /* Et lille grundlag, så spillets logik kan køre uden rammeværk */
 class DCLogic {
   constructor(props) { this.props = props || {}; this.state = {}; }
@@ -660,6 +1825,12 @@ const LABELS = { name: 'Navn', service: 'Opgave', duration: 'Varighed', date: 'S
 
 const FIRST = ['Maja', 'Oskar', 'Sofie', 'Ahmed', 'Freja', 'Viggo', 'Ella', 'Noah', 'Liva', 'Bent', 'Alma', 'Emil', 'Ida', 'Karl', 'Laura', 'Malthe', 'Nora', 'Otto', 'Clara', 'Aksel', 'Asta', 'Magnus', 'Olivia', 'William', 'Lærke', 'Frida', 'Johan', 'Esther', 'Anton', 'Selma', 'Yasmin', 'Mikkel', 'Sara', 'Tobias', 'Agnes', 'Rasmus', 'Karla', 'Victor', 'Mathilde', 'Ali', 'Ronja', 'Gudrun', 'Poul', 'Birthe', 'Aya', 'Luna', 'Felix', 'Signe', 'Theo', 'Mille', 'Kasper', 'Josefine', 'Hassan', 'Cecilie', 'Arne', 'Vilma', 'Bjørn', 'Molly', 'Carl', 'Philip'];
 const LAST = ['Møller', 'Holm', 'Lund', 'Bakri', 'Dahl', 'Krag', 'Berg', 'Friis', 'Skov', 'Bøg', 'Jensen', 'Nielsen', 'Hansen', 'Pedersen', 'Andersen', 'Larsen', 'Sørensen', 'Rasmussen', 'Kjær', 'Madsen', 'Kristensen', 'Olsen', 'Thomsen', 'Poulsen', 'Frost', 'Vinther', 'Mikkelsen', 'Østergaard', 'Bjerre', 'Lykke', 'Koch', 'Nørgaard', 'Hald', 'Yilmaz', 'Nguyen', 'Kowalski', 'Ibsen', 'Storm', 'Svendsen', 'Mortensen', 'Brix', 'Juhl', 'Skytte', 'Kirk', 'Ravn'];
+const NAVNE = {
+  no: {
+    first: ['Maja', 'Oskar', 'Sofie', 'Ahmed', 'Frøya', 'Viggo', 'Ella', 'Noah', 'Liv', 'Bernt', 'Alma', 'Emil', 'Ida', 'Karl', 'Laura', 'Mathias', 'Nora', 'Odd', 'Klara', 'Aksel', 'Astrid', 'Magnus', 'Olivia', 'William', 'Lerke', 'Frida', 'Johan', 'Ester', 'Anton', 'Selma', 'Yasmin', 'Mikkel', 'Sara', 'Tobias', 'Agnes', 'Sindre', 'Kari', 'Viktor', 'Mathilde', 'Ali', 'Ronja', 'Gudrun', 'Pål', 'Bjørg', 'Aya', 'Luna', 'Felix', 'Signe', 'Theo', 'Mille', 'Kasper', 'Josefine', 'Hassan', 'Cecilie', 'Arne', 'Vilma', 'Bjørn', 'Tuva', 'Håkon', 'Philip'],
+    last: ['Moen', 'Holm', 'Lund', 'Bakri', 'Dahl', 'Haugen', 'Berg', 'Solberg', 'Skog', 'Bø', 'Jensen', 'Nilsen', 'Hansen', 'Pedersen', 'Andersen', 'Larsen', 'Sørensen', 'Rasmussen', 'Kjær', 'Madsen', 'Kristiansen', 'Olsen', 'Thomassen', 'Paulsen', 'Frost', 'Vinter', 'Mikkelsen', 'Østby', 'Bjerke', 'Lykke', 'Koch', 'Nygård', 'Hald', 'Yilmaz', 'Nguyen', 'Kowalski', 'Ibsen', 'Storm', 'Svendsen', 'Mortensen', 'Brekke', 'Juul', 'Aasen', 'Kirkerud', 'Ravn']
+  }
+};
 const SHAPES = ['cirkel', 'firkant', 'trekant', 'sekskant', 'kapsel'];
 const BODIES = ['#ef5b93', '#34b8b5', '#ffd84d', '#ffc2d8', '#a9e8e3', '#fff4c2', '#7fd6a8'];
 const ACCS = ['sloejfe', 'briller', 'blomst', 'ingen'];
@@ -1143,7 +2314,7 @@ function freshest(list, seen, n) {
 }
 /* kajOff: Kaj har fri den dag — så må hverken dagsorden, replikker eller referat nævne ham */
 function makeMeeting(kajOff) {
-  const ok = x => !kajOff || !/Kaj/.test(JSON.stringify(x));
+  const ok = x => !kajOff || !/Ka[ij]/.test(JSON.stringify(x));
   const seen = loadSeen();
   const take = (list, n) => freshest(list.filter(ok), seen, n);
   const points = take(AGENDA.filter(a => a[2]), 1).concat(take(AGENDA.filter(a => !a[2]), 2)).sort(() => Math.random() - 0.5);
@@ -1239,7 +2410,7 @@ const DONE_NO = [
 
 function nextOf(list, v, step) { const i = list.indexOf(v); return list[(i + (step || 1) + list.length * 4) % list.length]; }
 function norm(s) { return String(s || '').trim().replace(/\s+/g, ' ').toLowerCase(); }
-function fmtKr(n) { return Number(n).toLocaleString('da-DK') + ' kr'; }
+function fmtKr(n) { return Number(n).toLocaleString(LANG === 'no' ? 'nb-NO' : 'da-DK') + ' kr'; }
 function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
 function cap(s) { s = String(s); return s.charAt(0).toUpperCase() + s.slice(1); }
 function fill(t, v) { return t.replace(/\{v\}/g, v).replace(/\{V\}/g, cap(v)); }
@@ -1315,11 +2486,11 @@ function buildDay(day, recent) {
       service, duration: pick(DURATIONS), date: pick(DATES), price: pick(PRICES),
       hello: pick(HELLO[service]), closer: pick(CLOSERS), noteFont: pick(NOTE_FONTS), notePaper: pick(NOTE_PAPERS), sig: makeSig(navn), doodle: ''
     };
-    base.doodle = /kakao/.test(base.closer) ? 'kakao' : /krøllet/.test(base.closer) ? 'kroel' : /hjerte/.test(base.closer) ? 'hjerte' : '';
+    base.doodle = /kakao/.test(base.closer) ? 'kakao' : /krøll/.test(base.closer) ? 'kroel' : /hjerte/.test(base.closer) ? 'hjerte' : '';
     const tw = twistsFor(day, i);
     const t = { typo: tw.includes('typo'), change: tw.includes('change'), kaj: tw.includes('kaj'), math: tw.includes('math') };
     if (t.math) {
-      base.duration = pick(['1 uge', '2 uger', '3 uger']);
+      base.duration = pick(Object.keys(WEEKS));
       const w = WEEKS[base.duration];
       base.rate = pick([50, 100, 150].filter(r => r * w <= 300));
       base.price = base.rate * w;
@@ -1333,7 +2504,7 @@ function buildDay(day, recent) {
     }
     if (t.change) {
       const f = pick(t.math ? ['duration', 'date', 'service'] : ['duration', 'date', 'price', 'service']);
-      const lists = { duration: t.math ? ['1 uge', '2 uger', '3 uger'].filter(d => base.rate * WEEKS[d] <= 300) : DURATIONS, date: DATES, price: PRICES, service: svcIds };
+      const lists = { duration: t.math ? Object.keys(WEEKS).filter(d => base.rate * WEEKS[d] <= 300) : DURATIONS, date: DATES, price: PRICES, service: svcIds };
       const v = otherThan(lists[f], base[f]);
       correct[f] = v;
       if (t.math && f === 'duration') correct.price = base.rate * WEEKS[v];
@@ -1590,12 +2761,12 @@ class Component extends DCLogic {
   pickItem(id) {
     this.sfx('blip');
     const sel = this.state.decoSel === id ? null : id;
-    this.setState({ decoSel: sel, decoMsg: sel ? 'Træk den til en blinkende plads — eller tryk på pladsen.' : '' });
+    this.setState({ decoSel: sel, decoMsg: sel ? T('Træk den til en blinkende plads — eller tryk på pladsen.') : '' });
   }
   placeItem(id, k) {
     const s = this.state;
     if (s.screen !== 'decorate') return;
-    if (!fits(id, k)) { this.sfx('boing'); this.setState({ decoMsg: ITEM_TYPE[id] === 'haeng' ? 'Den skal hænge — vælg væggen, loftet eller det røde bånd.' : 'Den skal stå — vælg skranken, skrivebordet eller det røde bånd.' }); return; }
+    if (!fits(id, k)) { this.sfx('boing'); this.setState({ decoMsg: ITEM_TYPE[id] === 'haeng' ? T('Den skal hænge — vælg væggen, loftet eller det røde bånd.') : T('Den skal stå — vælg skranken, skrivebordet eller det røde bånd.') }); return; }
     const p = Object.assign({}, s.place);
     const from = slotOf(p, id);
     if (from === k) return;
@@ -1605,20 +2776,20 @@ class Component extends DCLogic {
     if (swap) p[from] = occupant;
     p[k] = id;
     this.sfx('coin');
-    this.persist({ place: p, decoSel: null, decoMsg: occupant && occupant !== id ? (swap ? 'Byttet om!' : 'Sat på plads — den gamle ting røg på lageret.') : 'Sat på plads!' });
+    this.persist({ place: p, decoSel: null, decoMsg: occupant && occupant !== id ? (swap ? T('Byttet om!') : T('Sat på plads — den gamle ting røg på lageret.')) : T('Sat på plads!') });
   }
   clickSlot(k) {
     const s = this.state;
     if (s.screen !== 'decorate') { this.poke(k); return; }
     if (s.decoSel) { this.placeItem(s.decoSel, k); return; }
-    if (s.place[k]) { this.sfx('blip'); this.setState({ decoSel: s.place[k], decoMsg: 'Træk den til en ny plads — eller tryk på pladsen.' }); }
-    else this.setState({ decoMsg: isPhone() ? 'Vælg først en ting nedenunder.' : 'Vælg først en ting til højre.' });
+    if (s.place[k]) { this.sfx('blip'); this.setState({ decoSel: s.place[k], decoMsg: T('Træk den til en ny plads — eller tryk på pladsen.') }); }
+    else this.setState({ decoMsg: isPhone() ? T('Vælg først en ting nedenunder.') : T('Vælg først en ting til højre.') });
   }
   storeItem(id) {
     const s = this.state; if (!id) return;
     const p = Object.assign({}, s.place); const from = slotOf(p, id); if (from) delete p[from];
     this.sfx('blip');
-    this.persist({ place: p, decoSel: null, decoMsg: 'Lagt på lager.' });
+    this.persist({ place: p, decoSel: null, decoMsg: T('Lagt på lager.') });
   }
   storeSel() { this.storeItem(this.state.decoSel); }
   closeShop() { this.sfx('blip'); this.setState({ screen: this.state.shopFrom || 'title', justBought: null }); }
@@ -1736,7 +2907,7 @@ class Component extends DCLogic {
     this.clearTimers();
     this.sfx('blip');
     if (this.state.clock >= DAY_MIN) return this.timeUp();
-    this.setState({ screen: 'office', talking: false, changed: true, kaj: false, kajGone: true, retryNote: 'Chef Bo: ' + this.state.verdict.remark, revStep: 0, signed: false, signing: false, pf: 5, pt: null });
+    this.setState({ screen: 'office', talking: false, changed: true, kaj: false, kajGone: true, retryNote: T('Chef Bo: {0}', this.state.verdict.remark), revStep: 0, signed: false, signing: false, pf: 5, pt: null });
   }
   next() {
     this.sfx('blip');
@@ -1806,9 +2977,9 @@ class Component extends DCLogic {
     };
     const perfect = !s.timeUp && s.results.length > 0 && s.results.every(r => r.stars === 3);
     if (perfect && !s.owned.includes('medarbejder')) {
-      Object.assign(upd, { owned: s.owned.concat(['medarbejder']), place: autoPlace(s.place, 'medarbejder'), award: true, doneQuote: 'En PERFEKT dag! Du er Månedens medarbejder. Jeg har selv hængt skiltet op. Lidt skævt.' });
+      Object.assign(upd, { owned: s.owned.concat(['medarbejder']), place: autoPlace(s.place, 'medarbejder'), award: true, doneQuote: T('En PERFEKT dag! Du er Månedens medarbejder. Jeg har selv hængt skiltet op. Lidt skævt.') });
     } else {
-      upd.doneQuote = perfect ? 'Perfekt dag! Igen! Jeg er nødt til at lave et skilt til skiltet.' : (s.timeUp && !passed ? pick(TIMEUP_NO) : pick(passed ? DONE_YES : DONE_NO));
+      upd.doneQuote = perfect ? T('Perfekt dag! Igen! Jeg er nødt til at lave et skilt til skiltet.') : (s.timeUp && !passed ? pick(TIMEUP_NO) : pick(passed ? DONE_YES : DONE_NO));
     }
     if (final) upd.doneQuote = 'VI RULLER KONFETTI-KANONEN IND!';
     this.persist(upd);
@@ -1835,7 +3006,7 @@ class Component extends DCLogic {
     const n = s.customers.length || 3;
     const goal = n * 2;
     const inGame = s.screen !== 'title' && s.screen !== 'shop' && s.screen !== 'decorate' && s.screen !== 'finale' && s.screen !== 'finalname';
-    const dayInfo = { title: s.introTitle || 'Første arbejdsdag', tip: s.introTip };
+    const dayInfo = { title: s.introTitle || T('Første arbejdsdag'), tip: s.introTip };
     const dd = dayDate(s.day);
     const f = s.form;
     const missing = this.missing();
@@ -1862,7 +3033,7 @@ class Component extends DCLogic {
     const revealed = step >= 5;
     const boMoods = ['laeser', 'hmm', 'glad', 'sved', 'hmm'];
     const boClasses = ['bo-in', 'bo-tilt', 'bo-bounce', 'bo-tremble', 'bo-still'];
-    const statusTexts = ['Chef Bo tager læsebrillerne på', 'Chef Bo læser din kontrakt', 'Chef Bo læser meget grundigt', 'Chef Bo tænker så det knager', 'Stemplet løftes'];
+    const statusTexts = [T('Chef Bo tager læsebrillerne på'), T('Chef Bo læser din kontrakt'), T('Chef Bo læser meget grundigt'), T('Chef Bo tænker så det knager'), T('Stemplet løftes')];
     const rows = FIELDS.map(k => {
       const bad = revealed && v.wrong.includes(k);
       return { label: LABELS[k], value: k === 'name' ? (f.name.trim() || '—') : valText(k, f[k]).replace(/^./, m => m.toUpperCase()), ok: revealed && !bad, bad, cls: bad ? 'row-bad' : '' };
@@ -1871,13 +3042,13 @@ class Component extends DCLogic {
     const isLast = s.idx + 1 >= n;
 
     let verdictSub;
-    if (v.ok) verdictSub = v.stars === 3 ? 'Rigtigt i første forsøg: 3 stjerner og ' + fmtKr(c.correct.price) + ' i kassen!' : 'Rettet og godkendt: 1 stjerne og ' + fmtKr(c.correct.price) + ' i kassen.';
-    else if (!v.final) verdictSub = 'Du har én gratis genindsendelse. Ret fejlen og send igen!';
-    else verdictSub = c.navn + ' går hjem og tænker over det. Ingen stjerner denne gang — næste kunde venter!';
+    if (v.ok) verdictSub = v.stars === 3 ? T('Rigtigt i første forsøg: 3 stjerner og {0} i kassen!', fmtKr(c.correct.price)) : T('Rettet og godkendt: 1 stjerne og {0} i kassen.', fmtKr(c.correct.price));
+    else if (!v.final) verdictSub = T('Du har én gratis genindsendelse. Ret fejlen og send igen!');
+    else verdictSub = T('{0} går hjem og tænker over det. Ingen stjerner denne gang — næste kunde venter!', c.navn);
 
     const passed = s.dayStars >= goal;
     const best = s.best;
-    const bestText = best ? 'Din rekord: dag ' + best.day + ' klaret · ' + fmtKr(Math.max(bestEarned(best), s.earned)) + ' tjent i alt' + (best.stars ? ' · ' + best.stars + ' ★ på en dag' : '') : 'Ingen rekord endnu — bliv den første!';
+    const bestText = best ? T(best.stars ? 'Din rekord: dag {0} klaret · {1} tjent i alt · {2} ★ på en dag' : 'Din rekord: dag {0} klaret · {1} tjent i alt', best.day, fmtKr(Math.max(bestEarned(best), s.earned)), best.stars) : T('Ingen rekord endnu — bliv den første!');
     const owns = (id) => s.owned.includes(id);
     const editing = s.screen === 'decorate';
     const sl = {};
@@ -1892,7 +3063,7 @@ class Component extends DCLogic {
         show: !!kind || editing, has: !!kind, plus: editing && !kind, kind: kind || 'kugle',
         cls: 'slot' + (editing ? ' edit' : '') + (SLOT_TYPE[k] === 'alle' && editing ? ' any' : '') + (target ? ' target' : '') + (picked ? ' picked' : '') + (!editing && kind ? ' clickable' : '') + (globe ? ' ' + (s.globe % 2 ? 'globeA' : (s.globe ? 'globeB' : '')) : '') + (poked && !globe ? (s.poke.n % 2 ? ' pokeA' : ' pokeB') : '') + (kind === 'kugle' && s.snowing ? ' snowing' : ''),
         tab: (editing || kind) ? 0 : -1,
-        label: editing ? SLOT_NAME[k] + ': ' + (item ? item.name : 'tom plads') : (item ? 'Tryk på ' + item.name : ''),
+        label: editing ? SLOT_NAME[k] + ': ' + (item ? item.name : T('tom plads')) : (item ? T('Tryk på {0}', item.name) : ''),
         click: () => this.clickSlot(k)
       };
     });
@@ -1902,41 +3073,41 @@ class Component extends DCLogic {
       const own = owns(it.id), short = it.gift ? 1 : it.price - s.money;
       const lockDay = UNLOCK[it.id] || 1, locked = !own && lockDay > level;
       if (locked) return {
-        kind: it.id, name: it.name, desc: 'Kommer i butikken, når du har klaret dag ' + (lockDay - 1) + '.', priceText: fmtKr(it.price),
-        tag: 'LÅST', tagCls: 'tag locked', cls: 'shop-card locked', btnCls: 'btn', btnText: 'Kommer på dag ' + lockDay, disabled: true, buy: () => { }
+        kind: it.id, name: it.name, desc: T('Kommer i butikken, når du har klaret dag {0}.', lockDay - 1), priceText: fmtKr(it.price),
+        tag: T('LÅST'), tagCls: 'tag locked', cls: 'shop-card locked', btnCls: 'btn', btnText: T('Kommer på dag {0}', lockDay), disabled: true, buy: () => { }
       };
       return {
-        kind: it.id, name: it.name, desc: it.desc, priceText: it.gift ? 'Gave' : fmtKr(it.price),
-        tag: it.gift ? 'GAVE' : (ITEM_TYPE[it.id] === 'haeng' ? 'HÆNGER' : 'STÅR'),
+        kind: it.id, name: it.name, desc: it.desc, priceText: it.gift ? T('Gave') : fmtKr(it.price),
+        tag: it.gift ? T('GAVE') : (ITEM_TYPE[it.id] === 'haeng' ? T('HÆNGER') : T('STÅR')),
         tagCls: 'tag ' + (it.gift ? 'gave' : ITEM_TYPE[it.id]),
         cls: 'shop-card' + (own ? ' owned' : '') + (s.justBought === it.id ? ' justbought' : ''),
         btnCls: own ? 'btn btn-teal' : (short > 0 ? 'btn' : 'btn btn-go'),
-        btnText: own ? (slotOf(s.place, it.id) ? 'Står på kontoret' : 'På lageret') : (it.gift ? 'Optjenes: perfekt dag' : (short > 0 ? 'Mangler ' + fmtKr(short) : 'Køb')),
+        btnText: own ? (slotOf(s.place, it.id) ? T('Står på kontoret') : T('På lageret')) : (it.gift ? T('Optjenes: perfekt dag') : (short > 0 ? T('Mangler {0}', fmtKr(short)) : T('Køb'))),
         disabled: own || short > 0,
         buy: () => this.buy(it.id)
       };
     });
 
     return {
-      inGame, muted: s.muted, soundOn: !s.muted, muteLabel: s.muted ? 'Slå lyd til' : 'Slå lyd fra',
+      inGame, muted: s.muted, soundOn: !s.muted, muteLabel: s.muted ? T('Slå lyd til') : T('Slå lyd fra'),
       toggleMute: () => this.setState({ muted: !s.muted }),
       goHome: () => this.goHome(),
-      dayLabel: 'Dag ' + s.day + ' · ' + dd.weekday + ' ' + dd.date + '. ' + dd.month,
+      dayLabel: T('Dag {0} · {1} {2}. {3}', s.day, dd.weekday, dd.date, dd.month),
       clockText: clockText(s.clock), clockPct: Math.round(Math.min(s.clock, DAY_MIN) / DAY_MIN * 100), late: s.clock >= DAY_MIN - 60,
       hourAng: Math.round(((8 * 60 + s.clock) % 720) / 720 * 360), minAng: (s.clock % 60) * 6,
       cal: dd, showNamePill: s.day === 1,
       signed: s.signed, signing: s.signing, sigKey: 'sig-' + s.signN,
       poke: !editing && s.poke ? s.poke : null, disco: s.disco && s.screen === 'office',
       completed: s.cleared >= MAX_DAY,
-      canContinue: (s.saveDay || 1) > 1 && s.cleared < MAX_DAY, continueLabel: 'Fortsæt: Dag ' + (s.saveDay || 1) + ' · ' + dayDate(s.saveDay || 1).weekday,
+      canContinue: (s.saveDay || 1) > 1 && s.cleared < MAX_DAY, continueLabel: T('Fortsæt: Dag {0} · {1}', s.saveDay || 1, dayDate(s.saveDay || 1).weekday),
       continueGame: () => this.continueGame(), newGame: () => this.newGame(),
       wipeAsk: !!s.wipeAsk, askWipe: () => this.askWipe(true), cancelWipe: () => this.askWipe(false),
-      bonusText: s.bonus ? 'Tidlig fyraften kl. ' + clockText(s.clock) + ': +' + fmtKr(s.bonus) + (dayMod(s.day).bonusX ? ' i DOBBELT bonus!' : ' i bonus!') : '',
-      timeUpText: s.timeUp ? 'Klokken blev 16:00 — fyraften! Kunder, der ikke nåede at blive betjent, gik hjem.' : '',
+      bonusText: s.bonus ? T(dayMod(s.day).bonusX ? 'Tidlig fyraften kl. {0}: +{1} i DOBBELT bonus!' : 'Tidlig fyraften kl. {0}: +{1} i bonus!', clockText(s.clock), fmtKr(s.bonus)) : '',
+      timeUpText: s.timeUp ? T('Klokken blev 16:00 — fyraften! Kunder, der ikke nåede at blive betjent, gik hjem.') : '',
       newItems: s.newItems || [], showNew: !!(s.newItems && s.newItems.length),
       isEvent: s.screen === 'event', ev: s.event,
       giftYes: () => this.giftAnswer(true), giftNo: () => this.giftAnswer(false), meetingNext: () => this.meetingNext(), eventDone: () => this.eventDone(),
-      custLabel: s.screen === 'done' || s.screen === 'intro' ? n + ' kunder i dag' : 'Kunde ' + (s.idx + 1) + ' af ' + n,
+      custLabel: s.screen === 'done' || s.screen === 'intro' ? T('{0} kunder i dag', n) : T('Kunde {0} af {1}', s.idx + 1, n),
       starsLabel: s.dayStars + ' / ' + goal,
       moneyLabel: fmtKr(s.money),
       isShop: s.screen === 'shop',
@@ -1944,7 +3115,7 @@ class Component extends DCLogic {
       openShop: () => this.openShop(),
       closeShop: () => this.closeShop(),
       shopItems,
-      shopQuote: s.justBought ? 'Uuuh, flot køb! Tryk på Indret kontoret for at bestemme, hvor den skal stå.' : SHOP_QUOTES[s.owned.length % SHOP_QUOTES.length],
+      shopQuote: s.justBought ? T('Uuuh, flot køb! Tryk på Indret kontoret for at bestemme, hvor den skal stå.') : SHOP_QUOTES[s.owned.length % SHOP_QUOTES.length],
       showBuyConfetti: !!s.justBought,
       sl,
       showRoom: s.screen === 'office' || s.screen === 'decorate',
@@ -1953,13 +3124,13 @@ class Component extends DCLogic {
       closeDecorate: () => this.closeDecorate(),
       storeSel: () => this.storeSel(),
       canStore: !!s.decoSel && !!slotOf(s.place, s.decoSel),
-      decoMsg: s.decoMsg || (s.owned.length ? 'Træk tingene til nye pladser i rummet — eller tryk på en ting og vælg en plads.' : 'Her kan du stille dine ting, når du har købt noget.'),
+      decoMsg: s.decoMsg || (s.owned.length ? T('Træk tingene til nye pladser i rummet — eller tryk på en ting og vælg en plads.') : T('Her kan du stille dine ting, når du har købt noget.')),
       decoMsgCls: 'bubble boss sm ' + (s.decoMsg ? 'popB' : ''),
       ownedCount: s.owned.length,
       hasOwned: s.owned.length > 0, noOwned: s.owned.length === 0,
       inventory: SHOP.filter(it => owns(it.id)).map(it => {
         const at = slotOf(s.place, it.id), on = s.decoSel === it.id;
-        return { kind: it.id, name: it.name, where: at ? SLOT_NAME[at] : 'På lageret', on: on ? 'true' : 'false', cls: 'inv' + (on ? ' on' : '') + (at ? '' : ' stored'), pick: () => this.pickItem(it.id) };
+        return { kind: it.id, name: it.name, where: at ? SLOT_NAME[at] : T('På lageret'), on: on ? 'true' : 'false', cls: 'inv' + (on ? ' on' : '') + (at ? '' : ' stored'), pick: () => this.pickItem(it.id) };
       }),
       shakeGlobe: () => this.shakeGlobe(),
       isFinalName: s.screen === 'finalname', isFinale: s.screen === 'finale',
@@ -1973,7 +3144,7 @@ class Component extends DCLogic {
       isTitle: s.screen === 'title', isIntro: s.screen === 'intro', isOffice: s.screen === 'office', isReview: s.screen === 'review', isDone: s.screen === 'done',
       startGame: () => this.startGame(),
       bestText,
-      introKicker: 'Dag ' + s.day + ' · ' + dd.weekday + ' ' + dd.date + '. ' + dd.month + ' · ' + n + ' kunder',
+      introKicker: T('Dag {0} · {1} {2}. {3} · {4} kunder', s.day, dd.weekday, dd.date, dd.month, n),
       introTitle: dayInfo.title,
       introTip: dayInfo.tip,
       introValue: { letter: (s.introValue || VALUES[0])[0], text: (s.introValue || VALUES[0])[1] },
@@ -1981,7 +3152,7 @@ class Component extends DCLogic {
       noteCls: 'tilt-note ' + (c.notePaper || 'np-yellow') + ((c.doodle === 'kroel' && (!c.t || (!c.t.typo && !c.t.change))) ? ' crumple' : ''),
       noteFontCls: c.noteFont || 'nf-hand',
       noteDoodle: (!c.t || (!c.t.typo && !c.t.change)) ? (c.doodle || '') : '',
-      introGoal: 'Dagens mål: ' + goal + ' stjerner. Rigtigt i første forsøg giver 3 stjerner — rettet giver 1. Mødetid 08:00, fyraften 16:00 — bliver du færdig før tid, får du bonus!',
+      introGoal: T('Dagens mål: {0} stjerner. Rigtigt i første forsøg giver 3 stjerner — rettet giver 1. Mødetid 08:00, fyraften 16:00 — bliver du færdig før tid, får du bonus!', goal),
       introMood: s.day >= 5 ? 'tosset' : 'glad',
       openDesk: () => this.openDesk(),
 
@@ -1991,7 +3162,7 @@ class Component extends DCLogic {
       custMood: s.talking ? 'snak' : 'glad',
       walkCls: s.retryNote ? '' : (s.idx % 2 ? 'walkB' : 'walkA'),
       bubbles,
-      note: { name: c.noteName, service: String(c.service).toLowerCase(), duration: c.duration, date: c.date, price: c.t && c.t.math ? c.rate + ' kr pr. uge' : c.price + ' kr' },
+      note: { name: c.noteName, service: String(c.service).toLowerCase(), duration: c.duration, date: c.date, price: c.t && c.t.math ? T('{0} kr pr. uge', c.rate) : c.price + ' kr' },
       showKaj: s.kaj && !s.kajGone,
       kajLine: c.kajLine || '',
       dismissKaj: () => { this.sfx('blip'); this.setState({ kajGone: true }); },
@@ -2004,11 +3175,11 @@ class Component extends DCLogic {
       durations: mkChips('duration', DURATIONS),
       dates: mkChips('date', DATES),
       prices: mkChips('price', PRICES, p => p + ' kr'),
-      contractNo: 'Nr. ' + String(40 + s.day * 10 + s.idx).padStart(4, '0'),
+      contractNo: T('Nr.') + ' ' + String(40 + s.day * 10 + s.idx).padStart(4, '0'),
       showRetry: !!s.retryNote, noRetry: !s.retryNote, retryNote: s.retryNote,
       sendDisabled: s.talking || missing > 0 || s.signing,
       sendCls: (s.talking || missing > 0 || s.signing) ? 'btn btn-go' : (s.signed ? 'btn btn-go ready' : 'btn btn-berry ready'),
-      sendLabel: s.talking ? 'Kunden snakker stadig…' : missing > 0 ? 'Mangler ' + missing + (missing === 1 ? ' felt' : ' felter') : s.signing ? 'Kunden skriver under…' : !s.signed ? 'Få kundens underskrift' : (s.tries > 0 ? 'Send igen til Chef Bo' : 'Send til Chef Bo'),
+      sendLabel: s.talking ? T('Kunden snakker stadig…') : missing > 0 ? T(missing === 1 ? 'Mangler {0} felt' : 'Mangler {0} felter', missing) : s.signing ? T('Kunden skriver under…') : !s.signed ? T('Få kundens underskrift') : (s.tries > 0 ? T('Send igen til Chef Bo') : T('Send til Chef Bo')),
       sendIcon: s.signed && !s.signing ? 'send' : 'pen',
 
       reviewCls: revealed ? 'shake' : '',
@@ -2016,44 +3187,44 @@ class Component extends DCLogic {
       boCls: revealed ? (v.ok ? 'bo-jump' : 'bo-spin') : boClasses[step],
       bubbleText: revealed ? s.boLine : s.steps[step],
       bubbleCls: 'bubble boss tail-b ' + (step % 2 ? 'popB' : 'pop'),
-      statusText: revealed ? (v.ok ? 'Stemplet: GODKENDT' : 'Stemplet: RETUR') : statusTexts[step],
+      statusText: revealed ? (v.ok ? T('Stemplet: GODKENDT') : T('Stemplet: RETUR')) : statusTexts[step],
       statusCls: revealed ? '' : 'dots',
       segs: [0, 1, 2, 3, 4].map(i => ({ cls: i <= step ? 'seg on' : 'seg' })),
       rows,
       showMag: step >= 1 && step <= 3,
       showHover: step === 4,
       showStamp: revealed,
-      stampText: v.ok ? 'GODKENDT' : 'RETUR',
+      stampText: v.ok ? T('GODKENDT') : T('RETUR'),
       stampCls: v.ok ? (dayMod(s.day).purple ? 'stamp stamp-lilla' : 'stamp stamp-ok') : 'stamp stamp-no',
       showDim: step === 4,
       showConfetti: revealed && v.ok,
       showVerdict: revealed,
       verdictCls: 'verdict pop d1 ' + (v.ok ? 'ok' : 'no'),
-      verdictTitle: v.ok ? 'Godkendt!' : (v.final ? 'Retur — kunden går' : 'Retur til dig!'),
-      starsAria: v.stars + ' stjerner',
+      verdictTitle: v.ok ? T('Godkendt!') : (v.final ? T('Retur — kunden går') : T('Retur til dig!')),
+      starsAria: T('{0} stjerner', v.stars),
       earned,
       remark: v.remark,
       verdictSub,
       canRetry: revealed && !v.final,
       canNext: revealed && v.final,
-      nextLabel: isLast ? 'Afslut dagen' : 'Næste kunde',
+      nextLabel: isLast ? T('Afslut dagen') : T('Næste kunde'),
       retry: () => this.retry(),
       next: () => this.next(),
       showCoin: revealed && v.ok,
       coinText: '+' + fmtKr(c.correct ? c.correct.price : 0),
 
-      doneTitle: passed ? ((s.final || s.day >= MAX_DAY) ? 'Du har klaret alle ' + MAX_DAY + ' dage!' : (s.timeUp ? 'Fyraften — og dagen er klaret!' : 'Dagen er klaret!')) : (s.timeUp ? 'Fyraften! Tiden løb ud' : 'Næsten! Prøv igen'),
+      doneTitle: passed ? ((s.final || s.day >= MAX_DAY) ? T('Du har klaret alle {0} dage!', MAX_DAY) : (s.timeUp ? T('Fyraften — og dagen er klaret!') : T('Dagen er klaret!'))) : (s.timeUp ? T('Fyraften! Tiden løb ud') : T('Næsten! Prøv igen')),
       final: !!(s.final && passed),
       doneQuote: s.doneQuote,
       doneMood: passed ? 'jubel' : 'glad',
       doneBoCls: passed ? 'bo-jump' : 'bo-tilt',
       doneStars: s.dayStars + ' ★',
-      doneRecord: s.starRecord && passed ? 'Ny stjerne-rekord: ' + s.dayStars + ' ★ på en dag!' : '',
+      doneRecord: s.starRecord && passed ? T('Ny stjerne-rekord: {0} ★ på en dag!', s.dayStars) : '',
       doneGoal: goal + ' ★',
       doneMoney: fmtKr(s.dayMoney),
-      resultRows: s.results.map(r => ({ navn: r.navn, text: r.missed ? 'Nåede ikke — fyraften!' : r.ok ? (r.tries === 1 ? 'Godkendt i første forsøg' : 'Godkendt efter rettelse') : 'Sendt hjem', stars: r.stars ? '★'.repeat(r.stars) : '–' })),
+      resultRows: s.results.map(r => ({ navn: r.navn, text: r.missed ? T('Nåede ikke — fyraften!') : r.ok ? (r.tries === 1 ? T('Godkendt i første forsøg') : T('Godkendt efter rettelse')) : T('Sendt hjem'), stars: r.stars ? '★'.repeat(r.stars) : '–' })),
       donePassed: passed,
-      nextDayLabel: 'Næste dag · ' + (s.day + 1) + ' af ' + MAX_DAY,
+      nextDayLabel: T('Næste dag · {0} af {1}', s.day + 1, MAX_DAY),
       nextDay: () => { this.sfx('blip'); this.startDay(s.day + 1, s.money); },
       retryDay: () => { this.sfx('blip'); const m = Math.max(0, s.money - s.dayMoney); this.persist({ money: m, earned: Math.max(0, s.earned - s.dayMoney), contracts: Math.max(0, s.contracts - (s.dayContracts || 0)), dayContracts: 0 }); this.startDay(s.day, m); },
       retryDayCls: passed ? 'btn' : 'btn btn-go btn-big ready'
@@ -2142,7 +3313,7 @@ function boSVG(mood, size) {
   const ey = EYES[mood] || EYES.glad, br = BROWS[mood] || BROWS.glad, mo = MOUTH[mood] || MOUTH.glad;
   const cheeks = (mood === 'jubel' || mood === 'glad') ? 0.6 : 0;
   const sizeAttr = size ? `width="${size}" height="${Math.round(size * 320 / 280)}"` : 'width="100%"';
-  return `<svg viewBox="0 0 280 320" ${sizeAttr} style="display:block;overflow:visible;height:auto" role="img" aria-label="Chef Bo">
+  return `<svg viewBox="0 0 280 320" ${sizeAttr} style="display:block;overflow:visible;height:auto" role="img" aria-label="${T('Chef Bo')}">
 ${mood === 'jubel' ? `<path d="M34 54l5 12l12 5l-12 5l-5 12l-5 -12l-12 -5l12 -5z" fill="#ffd84d" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M244 30l4 9l9 4l-9 4l-4 9l-4 -9l-9 -4l9 -4z" fill="#34b8b5" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M252 150l3 7l7 3l-7 3l-3 7l-3 -7l-7 -3l7 -3z" fill="#ef5b93" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>` : ''}
 <path d="M40 330v-66q0 -62 100 -62q100 0 100 62v66z" fill="${INK}"/>
 <path d="M108 204l32 46l32 -46z" fill="#fff" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
@@ -2201,7 +3372,7 @@ function pyntSVG(kind, size) {
 
 function sigSVG(sg, animate) {
   if (!sg) return '';
-  return `<svg viewBox="0 0 300 72" width="100%" class="${animate ? 'sig-draw' : ''}" style="display:block;max-width:300px;overflow:visible" role="img" aria-label="Kundens underskrift: ${esc(sg.text)}"><g transform="${sg.tr || 'rotate(' + sg.tilt + ' 150 36)'}"><path d="${sg.fl}" fill="none" stroke="${sg.color}" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><text x="14" y="46" font-family="${sg.font}" font-size="${sg.size}" fill="${sg.color}" stroke="${sg.color}" stroke-width="0.6">${esc(sg.text)}</text></g></svg>`;
+  return `<svg viewBox="0 0 300 72" width="100%" class="${animate ? 'sig-draw' : ''}" style="display:block;max-width:300px;overflow:visible" role="img" aria-label="${T('Kundens underskrift')}: ${esc(sg.text)}"><g transform="${sg.tr || 'rotate(' + sg.tilt + ' 150 36)'}"><path d="${sg.fl}" fill="none" stroke="${sg.color}" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/><text x="14" y="46" font-family="${sg.font}" font-size="${sg.size}" fill="${sg.color}" stroke="${sg.color}" stroke-width="0.6">${esc(sg.text)}</text></g></svg>`;
 }
 function foodSVG(id, size) { return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true" style="display:block;overflow:visible">${FOOD[id] || ''}</svg>`; }
 const ICON = {
@@ -2216,8 +3387,8 @@ const ICON = {
   arrow: '<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   back: '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   send: '<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5l17-8-6 17-3-7z M11.5 13.5l9-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  ok: '<svg class="pop" width="34" height="34" viewBox="0 0 24 24" role="img" aria-label="Rigtigt"><circle cx="12" cy="12" r="10" fill="#0b7477" stroke="#1d2b3a" stroke-width="2"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  bad: '<svg class="pop" width="34" height="34" viewBox="0 0 24 24" role="img" aria-label="Forkert"><circle cx="12" cy="12" r="10" fill="#c2185b" stroke="#1d2b3a" stroke-width="2"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  ok: '<svg class="pop" width="34" height="34" viewBox="0 0 24 24" role="img" aria-label="' + T('Rigtigt') + '"><circle cx="12" cy="12" r="10" fill="#0b7477" stroke="#1d2b3a" stroke-width="2"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  bad: '<svg class="pop" width="34" height="34" viewBox="0 0 24 24" role="img" aria-label="' + T('Forkert') + '"><circle cx="12" cy="12" r="10" fill="#c2185b" stroke="#1d2b3a" stroke-width="2"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>',
   plus: '<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
   mug: '<svg width="70" height="80" viewBox="0 0 70 80" aria-hidden="true"><path d="M52 30h6a10 10 0 0 1 0 20h-6" fill="none" stroke="#1d2b3a" stroke-width="5"/><path d="M10 20h44v42a10 10 0 0 1 -10 10h-24a10 10 0 0 1 -10 -10z" fill="#fff" stroke="#1d2b3a" stroke-width="4"/><path d="M24 12q-4 -6 0 -10M36 12q-4 -6 0 -10" fill="none" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round"/><path d="M24 44l3 6h6l-5 4l2 6l-6 -4l-6 4l2 -6l-5 -4h6z" fill="#c2185b"/></svg>',
   logo: '<svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="#1d2b3a"/><circle cx="21" cy="21" r="18" fill="#c2185b" stroke="#1d2b3a" stroke-width="3"/><circle cx="21" cy="21" r="11" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="4 3"/><path d="M16 21.5l3.5 3.5l6.5 -7" fill="none" stroke="#ffd84d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -2253,14 +3424,14 @@ function slotHTML(v, k) {
 
 function headerHTML(v) {
   return `<header class="top">
-<div class="brand">${ICON.logo}<span class="brand-name disp">Kontraktkontoret</span></div>
+<div class="brand">${ICON.logo}<span class="brand-name disp">${T('Kontraktkontoret')}</span></div>
 ${v.inGame ? `<div class="daybox" data-key="daybox"><b class="disp">${esc(v.dayLabel)}</b><span>${esc(v.custLabel)}</span></div>` : ''}
 <div class="controls">
-${v.inGame ? `<div class="count count-clock ${v.late ? 'late' : ''}" data-key="clock" aria-label="Klokken er ${v.clockText}">${ICON.clock}<span class="disp">${v.clockText}</span><span class="clockbar" aria-hidden="true"><i style="width:${v.clockPct}%"></i></span></div>` : ''}
-${v.inGame ? `<div class="count count-star" data-key="stars" aria-label="Stjerner i dag">${ICON.star}<span class="disp">${esc(v.starsLabel)}</span></div>` : ''}
-<div class="count count-money" data-key="money" aria-label="Penge i kassen">${ICON.coin}<span class="disp">${esc(v.moneyLabel)}</span></div>
-${v.canShop ? `<button class="icon-btn" type="button" data-key="bag" data-on="${on(v.openShop)}" aria-label="Kontorbutikken">${ICON.bag}</button>` : ''}
-${v.inGame ? `<button class="icon-btn" type="button" data-key="home" data-on="${on(v.goHome)}" aria-label="Til forsiden">${ICON.home}</button>` : ''}
+${v.inGame ? `<div class="count count-clock ${v.late ? 'late' : ''}" data-key="clock" aria-label="${T('Klokken er {0}', v.clockText)}">${ICON.clock}<span class="disp">${v.clockText}</span><span class="clockbar" aria-hidden="true"><i style="width:${v.clockPct}%"></i></span></div>` : ''}
+${v.inGame ? `<div class="count count-star" data-key="stars" aria-label="${T('Stjerner i dag')}">${ICON.star}<span class="disp">${esc(v.starsLabel)}</span></div>` : ''}
+<div class="count count-money" data-key="money" aria-label="${T('Penge i kassen')}">${ICON.coin}<span class="disp">${esc(v.moneyLabel)}</span></div>
+${v.canShop ? `<button class="icon-btn" type="button" data-key="bag" data-on="${on(v.openShop)}" aria-label="${T('Kontorbutikken')}">${ICON.bag}</button>` : ''}
+${v.inGame ? `<button class="icon-btn" type="button" data-key="home" data-on="${on(v.goHome)}" aria-label="${T('Til forsiden')}">${ICON.home}</button>` : ''}
 <button class="icon-btn" type="button" data-key="mute" data-on="${on(v.toggleMute)}" aria-label="${v.muteLabel}">${v.muted ? ICON.soundOff : ICON.soundOn}</button>
 </div>
 </header>`;
@@ -2271,27 +3442,28 @@ function titleHTML(v) {
   return `<main class="screen" data-key="title">
 <div class="title-grid">
 <div class="title-text">
-<div class="disp pop kicker">Dit allerførste job!</div>
-<h1 class="disp title-h1">Kontrakt<br><span class="wobble">kontoret</span></h1>
-<p class="lead">Kunderne står i kø! Læs godt efter, udfyld deres kontrakter helt rigtigt — og vent spændt på, om den lidt tossede Chef Bo slår sit stempel. Han har ansat dig på prøve i <b>20 arbejdsdage</b>. Klarer du dem alle, har du gennemført spillet — og så lærer han måske endda dit navn.</p>
+<div class="disp pop kicker">${T('Dit allerførste job!')}</div>
+<h1 class="disp title-h1">${T('Kontrakt<br>kontoret').replace(/<br>(.*)/, '<br><span class="wobble">$1</span>')}</h1>
+<p class="lead">${T('Kunderne står i kø! Læs godt efter, udfyld deres kontrakter helt rigtigt — og vent spændt på, om den lidt tossede Chef Bo slår sit stempel. Han har ansat dig på prøve i <b>20 arbejdsdage</b>. Klarer du dem alle, har du gennemført spillet — og så lærer han måske endda dit navn.')}</p>
 <div class="btn-row">
-${v.canFinale ? `<button class="btn btn-berry" type="button" data-key="finale" data-on="${on(v.showFinale)}">Se finalen igen</button>` : ''}
+${v.canFinale ? `<button class="btn btn-berry" type="button" data-key="finale" data-on="${on(v.showFinale)}">${T('Se finalen igen')}</button>` : ''}
 ${v.canContinue ? `<button class="btn btn-go btn-big ready" type="button" data-key="cont" data-on="${on(v.continueGame)}">${esc(v.continueLabel)} ${ICON.arrow}</button>
-<button class="btn" type="button" data-key="start1" data-on="${on(v.askWipe)}">Start på dag 1</button>`
-: `<button class="btn btn-go btn-big ready" type="button" data-key="start" data-on="${on(v.completed ? v.newGame : v.startGame)}">${v.completed ? 'Nyt spil' : 'Start arbejdsdagen'} ${ICON.arrow}</button>`}
-${!v.completed ? `<button class="btn btn-teal" type="button" data-on="${on(v.openShop)}">Kontorbutikken</button>` : ''}
+<button class="btn" type="button" data-key="start1" data-on="${on(v.askWipe)}">${T('Start på dag 1')}</button>`
+: `<button class="btn btn-go btn-big ready" type="button" data-key="start" data-on="${on(v.completed ? v.newGame : v.startGame)}">${v.completed ? T('Nyt spil') : T('Start arbejdsdagen')} ${ICON.arrow}</button>`}
+${!v.completed ? `<button class="btn btn-teal" type="button" data-on="${on(v.openShop)}">${T('Kontorbutikken')}</button>` : ''}
 </div>
-<div class="muted-text">${esc(v.bestText)} · Spillet gemmes automatisk i browseren.${v.wipeAsk ? `<br><b>Er du sikker på du vil starte spillet forfra? Alle dine penge og indkøbte ting forsvinder.</b> <button class="linkbtn" type="button" data-key="wipe-yes" data-on="${on(v.newGame)}">Ja, det vil jeg gerne</button> · <button class="linkbtn" type="button" data-key="wipe-no" data-on="${on(v.cancelWipe)}">Nej, behold det</button>` : ''}</div>
+<div class="muted-text">${esc(v.bestText)} · ${T('Spillet gemmes automatisk i browseren.')}${v.wipeAsk ? `<br><b>${T('Er du sikker på du vil starte spillet forfra? Alle dine penge og indkøbte ting forsvinder.')}</b> <button class="linkbtn" type="button" data-key="wipe-yes" data-on="${on(v.newGame)}">${T('Ja, det vil jeg gerne')}</button> · <button class="linkbtn" type="button" data-key="wipe-no" data-on="${on(v.cancelWipe)}">${T('Nej, behold det')}</button>` : ''}</div>
+<div class="langs" role="group" aria-label="Sprog / Språk">${Object.keys(SPROG_NAVN).map(l => `<button class="linkbtn${l === LANG ? ' on' : ''}" type="button" aria-pressed="${l === LANG}" data-key="lang-${l}" data-on="${on(() => setLang(l))}">${SPROG_NAVN[l]}</button>`).join('')}</div>
 <div class="howto">
-<div class="howto-card"><div class="num done static">1</div><div class="disp h3">Læs kunden</div><div class="small">Læs sedlen og kundens talebobler. Pas på: nogle skifter mening!</div></div>
-<div class="howto-card"><div class="num done static">2</div><div class="disp h3">Udfyld kontrakten</div><div class="small">Navn, opgave, varighed, dato og pris.</div></div>
-<div class="howto-card"><div class="num done static">3</div><div class="disp h3">Chef Bo stempler</div><div class="small">Godkendt giver penge og stjerner — penge giver pynt, og flest stjerner på en dag giver rekord!</div></div>
+<div class="howto-card"><div class="num done static">1</div><div class="disp h3">${T('Læs kunden')}</div><div class="small">${T('Læs sedlen og kundens talebobler. Pas på: nogle skifter mening!')}</div></div>
+<div class="howto-card"><div class="num done static">2</div><div class="disp h3">${T('Udfyld kontrakten')}</div><div class="small">${T('Navn, opgave, varighed, dato og pris.')}</div></div>
+<div class="howto-card"><div class="num done static">3</div><div class="disp h3">${T('Chef Bo stempler')}</div><div class="small">${T('Godkendt giver penge og stjerner — penge giver pynt, og flest stjerner på en dag giver rekord!')}</div></div>
 </div>
 </div>
 <div class="stage card-stage title-stage" data-w="560" data-h="600"><div class="stage-in" style="width:560px;height:600px;background:#ffe0ec">
 <div style="position:absolute;left:0;right:0;bottom:0;height:150px;background:#c2185b;border-top:3px solid #1d2b3a"></div>
 <div style="position:absolute;left:0;right:0;bottom:118px;height:32px;background:#ffd84d;border-top:3px solid #1d2b3a;border-bottom:3px solid #1d2b3a"></div>
-<div class="bubble boss tail-b pop d1" style="position:absolute;left:36px;top:28px;width:300px">Velkommen! Jeg er Chef Bo. Jeg elsker stempler. Og møder. LANGE møder!</div>
+<div class="bubble boss tail-b pop d1" style="position:absolute;left:36px;top:28px;width:300px">${T('Velkommen! Jeg er Chef Bo. Jeg elsker stempler. Og møder. LANGE møder!')}</div>
 <div class="bo-peek" style="position:absolute;right:30px;bottom:150px;width:280px;height:320px;transform-origin:50% 100%">${boSVG('jubel', 280)}</div>
 <div style="position:absolute;left:26px;bottom:10px;display:flex;gap:6px;align-items:flex-end">
 ${queue.map(q => `<div class="${q[4]}">${kundeSVG({ shape: q[0], body: q[1], acc: q[2], mood: q[3] }, 120)}</div>`).join('')}
@@ -2311,8 +3483,8 @@ function introHTML(v) {
 <h2 class="disp h-big">${esc(v.introTitle)}</h2>
 <div class="bubble boss tail-l">${esc(v.introTip)}</div>
 <div class="muted-text">${esc(v.introGoal)}</div>
-<div class="value-box"><div class="disp value-letter">${esc(v.introValue.letter)}</div><div><span class="lbl" style="display:block">Dagens værdi fra P.A.P.I.R.</span>${esc(v.introValue.text)}</div></div>
-<div><button class="btn btn-go btn-big ready" type="button" data-on="${on(v.openDesk)}">Åbn skranken ${ICON.arrow}</button></div>
+<div class="value-box"><div class="disp value-letter">${esc(v.introValue.letter)}</div><div><span class="lbl" style="display:block">${T('Dagens værdi fra P.A.P.I.R.')}</span>${esc(v.introValue.text)}</div></div>
+<div><button class="btn btn-go btn-big ready" type="button" data-on="${on(v.openDesk)}">${T('Åbn skranken')} ${ICON.arrow}</button></div>
 </div>
 </div>
 </main>`;
@@ -2323,22 +3495,22 @@ function chipsHTML(list, withIcon) {
 }
 
 function contractHTML(v) {
-  return `<div class="card contract" role="form" aria-label="Kontrakt" data-key="contract">
+  return `<div class="card contract" role="form" aria-label="${T('Kontrakt')}" data-key="contract">
 <div class="clip" aria-hidden="true"></div>
 <div class="contract-head">
-<div><div class="disp contract-title">KONTRAKT</div><div class="small strong">${esc(v.contractNo)} · Kontraktkontoret A/S</div></div>
-${v.showRetry ? `<div class="bubble boss wiggle retry-note" data-key="retry">${esc(v.retryNote)}</div>` : `<div class="stamp-spot" data-key="spot">Chefens stempel</div>`}
+<div><div class="disp contract-title">${T('KONTRAKT')}</div><div class="small strong">${esc(v.contractNo)} · ${T('Kontraktkontoret A/S')}</div></div>
+${v.showRetry ? `<div class="bubble boss wiggle retry-note" data-key="retry">${esc(v.retryNote)}</div>` : `<div class="stamp-spot" data-key="spot">${T('Chefens stempel')}</div>`}
 </div>
 <div class="field">
-<label for="kunde-navn" class="field-head"><span class="${v.numCls.name}">1</span><span class="lbl">Kundens navn</span><span class="hint">Tjek stavningen — læs, hvad kunden siger!</span></label>
-<input id="kunde-navn" class="name-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" placeholder="Skriv for- og efternavn" value="${esc(v.form.name)}" data-oninput="${on(v.onName)}" data-onkey="${on(v.onNameKey)}">
+<label for="kunde-navn" class="field-head"><span class="${v.numCls.name}">1</span><span class="lbl">${T('Kundens navn')}</span><span class="hint">${T('Tjek stavningen — læs, hvad kunden siger!')}</span></label>
+<input id="kunde-navn" class="name-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" placeholder="${T('Skriv for- og efternavn')}" value="${esc(v.form.name)}" data-oninput="${on(v.onName)}" data-onkey="${on(v.onNameKey)}">
 </div>
-<div class="field"><div class="field-head"><span class="${v.numCls.service}">2</span><span class="lbl">Opgave</span></div><div class="chips g-svc" role="group" aria-label="Opgave">${chipsHTML(v.services, true)}</div></div>
-<div class="field"><div class="field-head"><span class="${v.numCls.duration}">3</span><span class="lbl">Varighed</span></div><div class="chips g-dur" role="group" aria-label="Varighed">${chipsHTML(v.durations)}</div></div>
-<div class="field"><div class="field-head"><span class="${v.numCls.date}">4</span><span class="lbl">Startdato</span></div><div class="chips g-small" role="group" aria-label="Startdato">${chipsHTML(v.dates)}</div></div>
-<div class="field"><div class="field-head"><span class="${v.numCls.price}">5</span><span class="lbl">Pris</span></div><div class="chips g-small" role="group" aria-label="Pris">${chipsHTML(v.prices)}</div></div>
+<div class="field"><div class="field-head"><span class="${v.numCls.service}">2</span><span class="lbl">${T('Opgave')}</span></div><div class="chips g-svc" role="group" aria-label="${T('Opgave')}">${chipsHTML(v.services, true)}</div></div>
+<div class="field"><div class="field-head"><span class="${v.numCls.duration}">3</span><span class="lbl">${T('Varighed')}</span></div><div class="chips g-dur" role="group" aria-label="${T('Varighed')}">${chipsHTML(v.durations)}</div></div>
+<div class="field"><div class="field-head"><span class="${v.numCls.date}">4</span><span class="lbl">${T('Startdato')}</span></div><div class="chips g-small" role="group" aria-label="${T('Startdato')}">${chipsHTML(v.dates)}</div></div>
+<div class="field"><div class="field-head"><span class="${v.numCls.price}">5</span><span class="lbl">${T('Pris')}</span></div><div class="chips g-small" role="group" aria-label="${T('Pris')}">${chipsHTML(v.prices)}</div></div>
 <div class="contract-foot">
-<div class="sign"><div class="lbl">Kundens underskrift</div><div class="sign-box" data-key="${v.signed ? v.sigKey : 'nosig'}">${v.signed ? sigSVG(v.cust.sig, v.signing) : '<div class="sign-empty">Kunden skriver under, når alt er udfyldt</div>'}</div><div class="sign-line"></div></div>
+<div class="sign"><div class="lbl">${T('Kundens underskrift')}</div><div class="sign-box" data-key="${v.signed ? v.sigKey : 'nosig'}">${v.signed ? sigSVG(v.cust.sig, v.signing) : `<div class="sign-empty">${T('Kunden skriver under, når alt er udfyldt')}</div>`}</div><div class="sign-line"></div></div>
 <button class="${v.sendCls}" type="button" data-on="${on(v.onSend)}" ${v.sendDisabled ? 'disabled' : ''}>${esc(v.sendLabel)} ${v.sendIcon === 'send' ? ICON.send : ICON.pen}</button>
 </div>
 </div>`;
@@ -2346,15 +3518,15 @@ ${v.showRetry ? `<div class="bubble boss wiggle retry-note" data-key="retry">${e
 
 function decoPanelHTML(v) {
   return `<div class="card deco-panel" data-key="deco">
-<div><h2 class="disp h-mid">Indret kontoret</h2><div class="muted-text">Hængende ting på væg og loft · stående ting på skranke og skrivebord.</div></div>
+<div><h2 class="disp h-mid">${T('Indret kontoret')}</h2><div class="muted-text">${T('Hængende ting på væg og loft · stående ting på skranke og skrivebord.')}</div></div>
 <div class="${v.decoMsgCls}" data-key="decomsg">${esc(v.decoMsg)}</div>
-<div class="lbl">Dine ting (${v.ownedCount})</div>
+<div class="lbl">${T('Dine ting ({0})', v.ownedCount)}</div>
 ${v.hasOwned ? `<div class="inv-grid" data-key="invgrid">${v.inventory.map(it => `<button class="${it.cls}" type="button" data-on="${on(it.pick)}" aria-pressed="${it.on}" data-key="inv-${it.kind}">${pyntSVG(it.kind, 60)}<div class="disp inv-name">${esc(it.name)}</div><div class="inv-where">${esc(it.where)}</div></button>`).join('')}</div>`
-      : `<div class="empty" data-key="empty">Du har ikke købt noget endnu. Tjen penge hos kunderne og køb pynt i Kontorbutikken!</div>`}
+      : `<div class="empty" data-key="empty">${T('Du har ikke købt noget endnu. Tjen penge hos kunderne og køb pynt i Kontorbutikken!')}</div>`}
 <div class="btn-row">
-${v.canStore ? `<button class="btn btn-berry" type="button" data-key="store" data-on="${on(v.storeSel)}">Læg på lager</button>` : ''}
-<button class="btn btn-teal" type="button" data-key="toshop" data-on="${on(v.openShop)}">Til butikken</button>
-<button class="btn btn-go ready" type="button" data-key="finish" data-on="${on(v.closeDecorate)}">Færdig</button>
+${v.canStore ? `<button class="btn btn-berry" type="button" data-key="store" data-on="${on(v.storeSel)}">${T('Læg på lager')}</button>` : ''}
+<button class="btn btn-teal" type="button" data-key="toshop" data-on="${on(v.openShop)}">${T('Til butikken')}</button>
+<button class="btn btn-go ready" type="button" data-key="finish" data-on="${on(v.closeDecorate)}">${T('Færdig')}</button>
 </div>
 </div>`;
 }
@@ -2376,8 +3548,8 @@ function roomHTML(v) {
   }
   return `<div class="stage card-stage room-stage" data-w="616" data-h="784"><div class="stage-in" style="width:616px;height:784px">
 <div style="position:absolute;left:0;right:0;top:0;height:440px;background:#d3f4f1 repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 46px,rgba(255,255,255,.45) 46px 58px)"></div>
-<div class="wall-cal" aria-label="Kalender: ${esc(v.cal.weekday)} ${v.cal.date}. ${esc(v.cal.month)}"><div class="wall-cal-top">${esc(v.cal.month.toUpperCase())}</div><div class="disp wall-cal-num">${v.cal.date}</div><div class="wall-cal-wd">${esc(v.cal.weekday)}</div></div>
-<svg class="wall-clock ${v.late ? 'late' : ''}" width="60" height="60" viewBox="0 0 64 64" aria-label="Uret viser ${v.clockText}"><circle cx="32" cy="32" r="28" fill="${v.late ? '#ffe0ec' : '#fff'}" stroke="#1d2b3a" stroke-width="4"/><path d="M32 8v5M32 51v5M8 32h5M51 32h5" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round"/><g transform="rotate(${v.hourAng} 32 32)"><path d="M32 32V19" stroke="#1d2b3a" stroke-width="5" stroke-linecap="round"/></g><g transform="rotate(${v.minAng} 32 32)"><path d="M32 32V12" stroke="#c2185b" stroke-width="3" stroke-linecap="round"/></g><circle cx="32" cy="32" r="3.5" fill="#1d2b3a"/></svg>
+<div class="wall-cal" aria-label="${T('Kalender')}: ${esc(v.cal.weekday)} ${v.cal.date}. ${esc(v.cal.month)}"><div class="wall-cal-top">${esc(v.cal.month.toUpperCase())}</div><div class="disp wall-cal-num">${v.cal.date}</div><div class="wall-cal-wd">${esc(v.cal.weekday)}</div></div>
+<svg class="wall-clock ${v.late ? 'late' : ''}" width="60" height="60" viewBox="0 0 64 64" aria-label="${T('Uret viser {0}', v.clockText)}"><circle cx="32" cy="32" r="28" fill="${v.late ? '#ffe0ec' : '#fff'}" stroke="#1d2b3a" stroke-width="4"/><path d="M32 8v5M32 51v5M8 32h5M51 32h5" stroke="#1d2b3a" stroke-width="3" stroke-linecap="round"/><g transform="rotate(${v.hourAng} 32 32)"><path d="M32 32V19" stroke="#1d2b3a" stroke-width="5" stroke-linecap="round"/></g><g transform="rotate(${v.minAng} 32 32)"><path d="M32 32V12" stroke="#c2185b" stroke-width="3" stroke-linecap="round"/></g><circle cx="32" cy="32" r="3.5" fill="#1d2b3a"/></svg>
 ${walls}
 ${v.isOffice ? `<div class="${v.walkCls}" data-key="cust-${esc(v.contractNo)}" style="position:absolute;left:110px;top:232px;width:200px;height:240px"><div class="bob">${kundeSVG({ shape: c.shape, body: c.body, acc: c.acc, mood: v.custMood }, 200)}</div></div>` : ''}
 <div style="position:absolute;left:0;right:0;top:440px;height:24px;background:#ffd84d;border-top:3px solid #1d2b3a;border-bottom:3px solid #1d2b3a"></div>
@@ -2387,7 +3559,7 @@ ${counter}
 <div style="position:absolute;left:0;right:0;top:566px;bottom:0;background:#34b8b5 repeating-linear-gradient(0deg,rgba(29,43,58,0) 0 34px,rgba(29,43,58,.08) 34px 37px);border-top:4px solid #1d2b3a"></div>
 <div style="position:absolute;left:0;right:0;top:570px;height:10px;background:#a9e8e3"></div>
 <svg width="150" height="30" viewBox="0 0 150 30" style="position:absolute;left:150px;top:742px;transform:rotate(-8deg)" aria-hidden="true"><path d="M10 10h110l18 5l-18 5h-110z" fill="#ffd84d" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/><path d="M10 10h-4a5 5 0 0 0 0 10h4z" fill="#ef5b93" stroke="#1d2b3a" stroke-width="3"/><path d="M120 10v10" stroke="#1d2b3a" stroke-width="3"/></svg>
-${v.isDecorate ? `<div class="tilt-note np-yellow deco-sticky" data-key="decosticky"><div class="hand" style="font-size:21px;line-height:27px">Mit skrivebord! Vælg en ting, og tryk så på en stiplet plads.</div></div>` : ''}
+${v.isDecorate ? `<div class="tilt-note np-yellow deco-sticky" data-key="decosticky"><div class="hand" style="font-size:21px;line-height:27px">${T('Mit skrivebord! Vælg en ting, og tryk så på en stiplet plads.')}</div></div>` : ''}
 ${desk}
 ${v.disco ? '<div class="disco-lights" data-key="disco" aria-hidden="true"></div>' : ''}
 ${pokePop}
@@ -2402,8 +3574,8 @@ function isTyping() { const a = document.activeElement; return !!a && a.id === '
 function kajHTML(v) {
   return v.showKaj ? `<div class="kaj-toast kajIn" data-key="kaj">
 <div class="kaj-fig">${kundeSVG({ shape: 'sekskant', body: '#a9e8e3', acc: 'briller', mood: 'snak' }, 110)}</div>
-<div class="bubble tail-l pop d1 kaj-bubble"><div class="lbl" style="margin-bottom:2px">Kollega Kaj</div>${esc(v.kajLine)}
-<div style="margin-top:8px"><button class="btn btn-small" type="button" data-on="${on(v.dismissKaj)}">Tak, Kaj …</button></div></div>
+<div class="bubble tail-l pop d1 kaj-bubble"><div class="lbl" style="margin-bottom:2px">${T('Kollega Kaj')}</div>${esc(v.kajLine)}
+<div style="margin-top:8px"><button class="btn btn-small" type="button" data-on="${on(v.dismissKaj)}">${T('Tak, Kaj …')}</button></div></div>
 </div>` : '';
 }
 
@@ -2414,7 +3586,7 @@ function phoneOfficeHTML(v) {
 <div class="lbl">${esc(v.custLabel)}</div>
 ${v.bubbles.map((b, i) => `<div class="${b.cls}" data-key="b${i}">${esc(b.text)}</div>`).join('')}
 </div>
-<button class="btn btn-go ready ph-go" type="button" data-key="go" data-on="${on(() => v.phoneGo(0))}">Udfyld kontrakten ${ICON.arrow}</button>
+<button class="btn btn-go ready ph-go" type="button" data-key="go" data-on="${on(() => v.phoneGo(0))}">${T('Udfyld kontrakten')} ${ICON.arrow}</button>
 ${kajHTML(v)}
 </main>`;
 
@@ -2425,37 +3597,37 @@ ${kajHTML(v)}
   const cur = lines.includes(v.pt) ? v.pt : (v.pf === 0 && t.typo) ? c.typoLine : alert ? c.changeLine : (v.pf === 4 && t.math) ? c.mathLine : t.typo ? c.typoLine : t.math ? c.mathLine : c.hello;
   const prev = lines[(lines.indexOf(cur) + lines.length - 1) % lines.length];
 
-  const TAB = ['Navn', 'Opgave', 'Tid', 'Start', 'Pris'];
+  const TAB = [T('Navn'), T('Opgave'), T('Tid'), T('Start'), T('Pris')];
   const full = FIELDS.map(k => k === 'name' ? v.hasName : v.form[k] !== null);
   const steps = [null,
-    ['Hvad skal kunden have hjælp til?', v.services, true], ['Hvor længe?', v.durations], ['Hvornår starter vi?', v.dates],
-    [t.math ? 'Hvad koster det i alt?' : 'Hvad betaler kunden?', v.prices]];
+    [T('Hvad skal kunden have hjælp til?'), v.services, true], [T('Hvor længe?'), v.durations], [T('Hvornår starter vi?'), v.dates],
+    [t.math ? T('Hvad koster det i alt?') : T('Hvad betaler kunden?'), v.prices]];
   let card;
   if (v.pf === 5) {
     card = `${v.showRetry ? `<div class="bubble boss retry-note" data-key="retry">${esc(v.retryNote)}</div>` : ''}
-${v.signed ? `<div class="ph-sig" data-key="${v.sigKey}">${sigSVG(c.sig, v.signing)}</div>` : v.showRetry ? '' : `<div class="disp ph-q" data-key="q">Passer det hele? Tryk for at rette.</div>`}
+${v.signed ? `<div class="ph-sig" data-key="${v.sigKey}">${sigSVG(c.sig, v.signing)}</div>` : v.showRetry ? '' : `<div class="disp ph-q" data-key="q">${T('Passer det hele? Tryk for at rette.')}</div>`}
 <div class="ph-rows" data-key="rows">${FIELDS.map((k, i) => `<button class="ph-row" type="button" data-on="${on(() => v.phoneGo(i))}"><span class="lbl">${esc(LABELS[k])}</span><span class="disp">${esc(k === 'name' ? (v.form.name.trim() || '—') : cap(valText(k, v.form[k])))}</span></button>`).join('')}</div>
 <button class="${v.sendCls} ph-send" type="button" data-key="send" data-on="${on(v.onSend)}" ${v.sendDisabled ? 'disabled' : ''}>${esc(v.sendLabel)} ${v.sendIcon === 'send' ? ICON.send : ICON.pen}</button>`;
   } else {
     const st = steps[v.pf];
-    card = `<div class="ph-tabs" data-key="tabs">${TAB.map((l, i) => `<button class="ph-tab${i === v.pf ? ' on' : full[i] ? ' done' : ''}" type="button" aria-label="${esc(LABELS[FIELDS[i]])}${full[i] ? ', udfyldt' : ''}" data-on="${on(() => v.phoneGo(i))}">${full[i] && i !== v.pf ? '✓ ' : ''}${l}</button>`).join('')}</div>` +
+    card = `<div class="ph-tabs" data-key="tabs">${TAB.map((l, i) => `<button class="ph-tab${i === v.pf ? ' on' : full[i] ? ' done' : ''}" type="button" aria-label="${esc(LABELS[FIELDS[i]])}${full[i] ? ', ' + T('udfyldt') : ''}" data-on="${on(() => v.phoneGo(i))}">${full[i] && i !== v.pf ? '✓ ' : ''}${l}</button>`).join('')}</div>` +
       (v.pf === 0
-        ? `<label for="kunde-navn" class="disp ph-q" data-key="q0">Hvordan staves kundens navn?</label>
-<div class="ph-name" data-key="name"><input id="kunde-navn" class="name-input${v.form.name.length > 16 ? ' long' : ''}" type="text" enterkeyhint="next" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" placeholder="For- og efternavn" value="${esc(v.form.name)}" data-oninput="${on(v.onName)}" data-onkey="${on(v.onNameKey)}">
-<button class="btn btn-go" type="button" aria-label="Næste felt" data-on="${on(v.phoneNext)}" ${v.hasName ? '' : 'disabled'}>${ICON.arrow}</button></div>`
+        ? `<label for="kunde-navn" class="disp ph-q" data-key="q0">${T('Hvordan staves kundens navn?')}</label>
+<div class="ph-name" data-key="name"><input id="kunde-navn" class="name-input${v.form.name.length > 16 ? ' long' : ''}" type="text" enterkeyhint="next" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" placeholder="${T('For- og efternavn')}" value="${esc(v.form.name)}" data-oninput="${on(v.onName)}" data-onkey="${on(v.onNameKey)}">
+<button class="btn btn-go" type="button" aria-label="${T('Næste felt')}" data-on="${on(v.phoneNext)}" ${v.hasName ? '' : 'disabled'}>${ICON.arrow}</button></div>`
         : `<div class="disp ph-q" data-key="q${v.pf}">${st[0]}</div><div class="ph-opts${st[2] ? ' with-icon' : ''}" role="group" aria-label="${esc(LABELS[FIELDS[v.pf]])}" data-key="opts${v.pf}">${chipsHTML(st[1], st[2])}</div>`);
   }
   return `<main class="ph-main${v.pf === 0 ? ' at-name' : ''}" data-key="room">
 <div class="ph-scene" data-key="scene">${roomHTML(v)}
 <div class="bubble sm${cur === c.changeLine && alert ? ' alert' : ''}" data-key="say" aria-live="polite">${esc(cur)}</div>
-${lines.length > 1 ? `<button class="btn ph-again" type="button" data-key="again" data-on="${on(() => v.phoneSay(prev))}">Hvad sagde du før?</button>` : ''}
+${lines.length > 1 ? `<button class="btn ph-again" type="button" data-key="again" data-on="${on(() => v.phoneSay(prev))}">${T('Hvad sagde du før?')}</button>` : ''}
 </div>
 <div class="${v.noteCls} note" data-key="note">
 ${v.noteDoodle === 'kakao' ? '<div class="note-stain" aria-hidden="true"></div>' : ''}${v.noteDoodle === 'hjerte' ? '<div class="note-heart" aria-hidden="true">♥</div>' : ''}
-<div class="lbl" style="font-size:11px">Kundens bestillingsseddel</div>
-<div class="${v.noteFontCls}"><div>Navn: ${esc(v.note.name)}</div>${typing ? '' : `<div class="note-grid"><div>${esc(cap(v.note.service))}</div><div>${esc(v.note.duration)}</div><div>Start: ${esc(v.note.date)}</div><div>${esc(v.note.price)}</div></div>`}</div>
+<div class="lbl" style="font-size:11px">${T('Kundens bestillingsseddel')}</div>
+<div class="${v.noteFontCls}"><div>${T('Navn')}: ${esc(v.note.name)}</div>${typing ? '' : `<div class="note-grid"><div>${esc(cap(v.note.service))}</div><div>${esc(v.note.duration)}</div><div>${T('Start')}: ${esc(v.note.date)}</div><div>${esc(v.note.price)}</div></div>`}</div>
 </div>
-<div class="card ph-card" role="form" aria-label="Kontrakt" data-key="contract">${card}</div>
+<div class="card ph-card" role="form" aria-label="${T('Kontrakt')}" data-key="contract">${card}</div>
 ${kajHTML(v)}
 </main>`;
 }
@@ -2476,9 +3648,9 @@ function phoneDecoHTML(v) {
 <div class="${v.decoMsgCls}" data-key="decomsg">${esc(v.decoMsg)}</div>
 ${v.hasOwned ? `<div class="inv-grid ph-inv" data-key="invgrid">${v.inventory.map(it => `<button class="${it.cls}" type="button" data-on="${on(it.pick)}" aria-pressed="${it.on}" aria-label="${esc(it.name + ', ' + it.where)}" data-key="inv-${it.kind}">${pyntSVG(it.kind, 60)}<div class="disp inv-name">${esc(it.name)}</div></button>`).join('')}</div>` : ''}
 <div class="btn-row">
-${v.canStore ? `<button class="btn btn-berry" type="button" data-key="store" data-on="${on(v.storeSel)}">Læg på lager</button>` : ''}
-<button class="btn btn-teal" type="button" data-key="toshop" data-on="${on(v.openShop)}">Til butikken</button>
-<button class="btn btn-go" type="button" data-key="finish" data-on="${on(v.closeDecorate)}">Færdig</button>
+${v.canStore ? `<button class="btn btn-berry" type="button" data-key="store" data-on="${on(v.storeSel)}">${T('Læg på lager')}</button>` : ''}
+<button class="btn btn-teal" type="button" data-key="toshop" data-on="${on(v.openShop)}">${T('Til butikken')}</button>
+<button class="btn btn-go" type="button" data-key="finish" data-on="${on(v.closeDecorate)}">${T('Færdig')}</button>
 </div>
 </main>`;
 }
@@ -2495,9 +3667,9 @@ ${v.bubbles.map((b, i) => `<div class="${b.cls}" data-key="b${i}">${esc(b.text)}
 <div class="${v.noteCls} note" data-key="note">
 <div class="tape" aria-hidden="true"></div>
 ${v.noteDoodle === 'kakao' ? '<div class="note-stain" aria-hidden="true"></div>' : ''}${v.noteDoodle === 'hjerte' ? '<div class="note-heart" aria-hidden="true">♥</div>' : ''}
-<div class="lbl" style="margin-bottom:4px;font-size:11px">Kundens bestillingsseddel</div>
+<div class="lbl" style="margin-bottom:4px;font-size:11px">${T('Kundens bestillingsseddel')}</div>
 <div class="${v.noteFontCls}">
-<div>Navn: ${esc(v.note.name)}</div><div>Jeg vil have: ${esc(v.note.service)}</div><div>Hvor længe: ${esc(v.note.duration)}</div><div>Start: ${esc(v.note.date)}</div><div>Jeg betaler: ${esc(v.note.price)}</div>
+<div>${T('Navn')}: ${esc(v.note.name)}</div><div>${T('Jeg vil have')}: ${esc(v.note.service)}</div><div>${T('Hvor længe')}: ${esc(v.note.duration)}</div><div>${T('Start')}: ${esc(v.note.date)}</div><div>${T('Jeg betaler')}: ${esc(v.note.price)}</div>
 </div>
 </div>` : ''}
 </div>
@@ -2509,9 +3681,9 @@ ${kajHTML(v)}
 
 function paperHTML(v) {
   return `<div class="paper slideIn">
-<div class="paper-head"><div class="disp" style="font-size:24px;font-weight:700;letter-spacing:.04em">KONTRAKT</div><div class="small strong">${esc(v.contractNo)}</div></div>
+<div class="paper-head"><div class="disp" style="font-size:24px;font-weight:700;letter-spacing:.04em">${T('KONTRAKT')}</div><div class="small strong">${esc(v.contractNo)}</div></div>
 ${v.rows.map(r => `<div class="paper-row ${r.cls}"><div class="lbl paper-lbl">${esc(r.label)}</div><div class="disp paper-val">${esc(r.value)}</div>${r.ok ? ICON.ok : ''}${r.bad ? ICON.bad : ''}</div>`).join('')}
-<div class="paper-sig"><div class="lbl">Kundens underskrift</div>${sigSVG(v.cust.sig, false)}</div>
+<div class="paper-sig"><div class="lbl">${T('Kundens underskrift')}</div>${sigSVG(v.cust.sig, false)}</div>
 ${v.showMag ? `<svg class="mag2" data-key="mag" width="100" height="100" viewBox="0 0 120 120" aria-hidden="true"><path d="M78 78l30 30" stroke="#1d2b3a" stroke-width="14" stroke-linecap="round"/><path d="M78 78l30 30" stroke="#c2185b" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="50" r="36" fill="#fff" fill-opacity="0.35" stroke="#1d2b3a" stroke-width="9"/><path d="M32 40q6 -12 20 -14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>` : ''}
 ${v.showHover ? `<svg class="hover-stamp hover-pos" data-key="hover" width="130" height="120" viewBox="0 0 130 120" aria-hidden="true"><circle cx="65" cy="22" r="18" fill="#c2185b" stroke="#1d2b3a" stroke-width="4"/><rect x="56" y="38" width="18" height="30" fill="#1d2b3a"/><rect x="22" y="66" width="86" height="24" rx="8" fill="#ffd84d" stroke="#1d2b3a" stroke-width="4"/><rect x="16" y="88" width="98" height="14" rx="4" fill="#1d2b3a"/></svg>` : ''}
 ${v.showStamp ? `<div class="slam stamp-pos" data-key="stamp"><div class="${v.stampCls}">${esc(v.stampText)}</div></div>` : ''}
@@ -2521,7 +3693,7 @@ ${v.showVerdict ? `<div class="${v.verdictCls}" data-key="verdict">
 <div class="disp remark">“${esc(v.remark)}”</div>
 <div class="muted-text">${esc(v.verdictSub)}</div>
 <div class="btn-row" style="margin-top:auto">
-${v.canRetry ? `<button class="btn btn-berry" type="button" data-on="${on(v.retry)}">Ret kontrakten</button>` : ''}
+${v.canRetry ? `<button class="btn btn-berry" type="button" data-on="${on(v.retry)}">${T('Ret kontrakten')}</button>` : ''}
 ${v.canNext ? `<button class="btn btn-go ready" type="button" data-on="${on(v.next)}">${esc(v.nextLabel)} ${ICON.arrow}</button>` : ''}
 </div>
 ${v.showCoin ? `<div class="disp floatup coin-pop">${esc(v.coinText)}</div>` : ''}
@@ -2534,7 +3706,7 @@ function reviewHTML(v) {
 <div class="stage card-stage bo-stage" data-w="520" data-h="600"><div class="stage-in" style="width:520px;height:600px;background:#ffe0ec">
 <div style="position:absolute;left:24px;top:22px;width:136px;height:104px;border:4px solid #1d2b3a;border-radius:10px;background:#ffd84d;transform:rotate(-4deg)">
 <svg width="110" height="62" viewBox="0 0 110 62" style="display:block;margin:0 auto" aria-hidden="true"><rect width="110" height="62" fill="#a9e8e3"/><path d="M30 31q18 -18 40 0q-22 18 -40 0zM70 31l14 -10v20z" fill="#ffd84d" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="28" r="3" fill="#1d2b3a"/></svg>
-<div style="font-size:9px;line-height:11px;font-weight:800;text-align:center;padding:3px 2px 0">MÅNEDENS<br>MEDARBEJDER: GUNNAR</div>
+<div style="font-size:9px;line-height:11px;font-weight:800;text-align:center;padding:3px 2px 0">${T('MÅNEDENS<br>MEDARBEJDER: GUNNAR')}</div>
 </div>
 <div class="${v.bubbleCls}" data-key="bo-bubble-${v.bubbleCls.indexOf('popB') > -1 ? 'b' : 'a'}" style="position:absolute;right:22px;top:26px;width:300px;z-index:2">${esc(v.bubbleText)}</div>
 <div style="position:absolute;left:0;right:0;bottom:0;height:96px;background:#1d2b3a"></div>
@@ -2561,16 +3733,16 @@ function eventHTML(v) {
   if (ev.kind === 'gift') {
     const g = ev.gift || {};
     if (ev.phase === 'offer') {
-      side = `<div class="lbl">Chef Bo kommer forbi …</div><h2 class="disp h-big">${esc(g.name)}!</h2>
+      side = `<div class="lbl">${T('Chef Bo kommer forbi …')}</div><h2 class="disp h-big">${esc(g.name)}!</h2>
 <div class="bubble boss tail-l">${esc(g.line)}</div>
-<div class="muted-text">Siger du ja, går uret ${GIFT_COST} minutter frem — men du får en bonusstjerne for godt humør.</div>
-<div class="btn-row"><button class="btn btn-go btn-big ready" type="button" data-on="${on(v.giftYes)}">Ja tak! (${GIFT_COST} min, +1 ★)</button><button class="btn" type="button" data-on="${on(v.giftNo)}">Nej tak, jeg har travlt</button></div>`;
+<div class="muted-text">${T('Siger du ja, går uret {0} minutter frem — men du får en bonusstjerne for godt humør.', GIFT_COST)}</div>
+<div class="btn-row"><button class="btn btn-go btn-big ready" type="button" data-on="${on(v.giftYes)}">${T('Ja tak! ({0} min, +1 ★)', GIFT_COST)}</button><button class="btn" type="button" data-on="${on(v.giftNo)}">${T('Nej tak, jeg har travlt')}</button></div>`;
       boMood = 'jubel'; boCls = 'bo-bounce';
     } else {
-      side = `<div class="lbl">${ev.phase === 'yes' ? 'Mums!' : 'Nåh …'}</div><h2 class="disp h-big">${ev.phase === 'yes' ? 'Tak for hyggen!' : 'Så spiser Bo den selv'}</h2>
+      side = `<div class="lbl">${ev.phase === 'yes' ? T('Mums!') : T('Nåh …')}</div><h2 class="disp h-big">${ev.phase === 'yes' ? T('Tak for hyggen!') : T('Så spiser Bo den selv')}</h2>
 <div class="bubble boss tail-l">${esc(ev.line)}</div>
-<div class="muted-text">Klokken er nu ${v.clockText}.</div>
-<div><button class="btn btn-go btn-big ready" type="button" data-on="${on(v.eventDone)}">Tilbage til skranken ${ICON.arrow}</button></div>`;
+<div class="muted-text">${T('Klokken er nu {0}.', v.clockText)}</div>
+<div><button class="btn btn-go btn-big ready" type="button" data-on="${on(v.eventDone)}">${T('Tilbage til skranken')} ${ICON.arrow}</button></div>`;
       boMood = ev.phase === 'yes' ? 'jubel' : 'tosset'; boCls = ev.phase === 'yes' ? 'bo-jump' : 'bo-spin';
     }
     return `<main class="screen center-screen" data-key="event-gift">
@@ -2585,24 +3757,24 @@ ${ev.phase === 'yes' ? confettiHTML() : ''}
   const total = (ev.points || []).length;
   let board, bubble, btn;
   if (ev.phase === 'start') {
-    board = `<div class="disp board-title">MØDE — NU!</div><div class="board-sub">Dagsorden: ${total} vigtige punkter — og en afstemning!</div>`;
+    board = `<div class="disp board-title">${T('MØDE — NU!')}</div><div class="board-sub">${T('Dagsorden: {0} vigtige punkter — og en afstemning!', total)}</div>`;
     bubble = ev.open || MEETING_OPEN[0];
-    btn = `<button class="btn btn-go btn-big ready" type="button" data-on="${on(v.meetingNext)}">Sæt dig ned (${MEETING_START} min)</button>`;
+    btn = `<button class="btn btn-go btn-big ready" type="button" data-on="${on(v.meetingNext)}">${T('Sæt dig ned ({0} min)', MEETING_START)}</button>`;
   } else if (ev.phase === 'point') {
     const pt = ev.points[ev.i];
     const votes = pt[2];
-    board = `<div class="lbl">Punkt ${ev.i + 1} af ${total}${votes ? ' · AFSTEMNING' : ''}</div><div class="disp board-title">${esc(pt[0])}</div>` +
+    board = `<div class="lbl">${T(votes ? 'Punkt {0} af {1} · AFSTEMNING' : 'Punkt {0} af {1}', ev.i + 1, total)}</div><div class="disp board-title">${esc(pt[0])}</div>` +
       (votes ? `<div class="vote-list">${votes.map((c, j) => ev.answer
         ? `<div class="vote-opt${ev.chosen === c[0] ? ' on' : ''}">${ev.chosen === c[0] ? '✓ ' : ''}${esc(c[0])}</div>`
         : `<button class="vote-opt pick" type="button" data-key="vote-${j}" data-on="${on(() => game.meetingVote(j))}">${esc(c[0])}</button>`).join('')}</div>` : boardChart(ev.i, pt[0]));
     bubble = ev.answer || pt[1];
     if (votes && !ev.answer) btn = ''; /* Man stemmer ved at trykke på forslagene på tavlen */
-    else btn = `<button class="btn btn-go btn-big ready" type="button" data-on="${on(v.meetingNext)}">${votes ? 'Videre til næste punkt' : esc(ev.reply)} (${MEETING_POINT} min)</button>`;
+    else btn = `<button class="btn btn-go btn-big ready" type="button" data-on="${on(v.meetingNext)}">${votes ? T('Videre til næste punkt') : esc(ev.reply)} (${MEETING_POINT} min)</button>`;
     boMood = ev.answer ? 'jubel' : (ev.i % 2 ? 'hmm' : 'glad');
   } else {
-    board = `<div class="disp board-title">Mødet er slut!</div><div class="board-sub">${esc(ev.closeSub || MEETING_END_BOARD[0])}</div>`;
+    board = `<div class="disp board-title">${T('Mødet er slut!')}</div><div class="board-sub">${esc(ev.closeSub || MEETING_END_BOARD[0])}</div>`;
     bubble = ev.close || MEETING_END[0];
-    btn = `<button class="btn btn-go btn-big ready" type="button" data-on="${on(v.eventDone)}">Tilbage til skranken ${ICON.arrow}</button>`;
+    btn = `<button class="btn btn-go btn-big ready" type="button" data-on="${on(v.eventDone)}">${T('Tilbage til skranken')} ${ICON.arrow}</button>`;
     boMood = 'jubel'; boCls = 'bo-jump';
   }
   return `<main class="screen center-screen" data-key="event-meeting">
@@ -2611,7 +3783,7 @@ ${ev.phase === 'yes' ? confettiHTML() : ''}
 <div class="meeting-bottom">
 <div class="${boCls} bo-box small-bo" style="transform-origin:50% 100%">${boSVG(boMood)}</div>
 <div class="stack"><div class="bubble boss tail-l ${ev.i % 2 ? 'popB' : 'pop'}" data-key="mb-${ev.phase}-${ev.i}-${ev.answer ? 'a' : 'q'}">${esc(bubble)}</div>
-<div class="muted-text">Klokken er ${v.clockText}. Kunderne venter …</div>
+<div class="muted-text">${T('Klokken er {0}. Kunderne venter …', v.clockText)}</div>
 ${btn ? `<div>${btn}</div>` : ''}</div>
 </div>
 </div>
@@ -2641,11 +3813,11 @@ function finalNameHTML(v) {
 <div class="card name-card pop">
 <div class="bo-box bo-tilt" style="transform-origin:50% 100%">${boSVG('hmm')}</div>
 <div class="stack">
-<div class="lbl">Dag ${MAX_DAY} er klaret!</div>
-<h2 class="disp h-big">Vent lige et øjeblik …</h2>
-<div class="bubble boss tail-l">Før jeg ruller konfettikanonen ind, skal jeg vide én ting: Hvad hedder du egentlig? Det skal stå på dit diplom!</div>
-<label for="spiller-navn" class="lbl">Dit navn</label>
-<input id="spiller-navn" class="name-input" type="text" maxlength="20" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" placeholder="Skriv dit navn" value="${esc(v.nameDraft)}" data-oninput="${on(v.onNameDraft)}" data-onkey="${on(v.onNameDraftKey)}">
+<div class="lbl">${T('Dag {0} er klaret!', MAX_DAY)}</div>
+<h2 class="disp h-big">${T('Vent lige et øjeblik …')}</h2>
+<div class="bubble boss tail-l">${T('Før jeg ruller konfettikanonen ind, skal jeg vide én ting: Hvad hedder du egentlig? Det skal stå på dit diplom!')}</div>
+<label for="spiller-navn" class="lbl">${T('Dit navn')}</label>
+<input id="spiller-navn" class="name-input" type="text" maxlength="20" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" placeholder="${T('Skriv dit navn')}" value="${esc(v.nameDraft)}" data-oninput="${on(v.onNameDraft)}" data-onkey="${on(v.onNameDraftKey)}">
 <div><button class="btn btn-go btn-big ready" type="button" data-on="${on(v.setName)}" ${v.nameDraft.trim() ? '' : 'disabled'}>Det er mig! ${ICON.arrow}</button></div>
 </div>
 </div>
@@ -2689,35 +3861,35 @@ function finaleHTML(v) {
 
 
 <div class="fin-head" style="position: absolute; left: 120px; right: 120px; top: 66px; text-align: center">
-<div style="font-size: 16px; font-weight: 800; letter-spacing: .12em; color: #c2185b">ALLE 20 ARBEJDSDAGE KLARET</div>
-<h1 class="fin-title" style="margin: 4px 0 0; font-family: Fredoka, system-ui, sans-serif; font-size: 68px; line-height: 70px; font-weight: 700; color: #1d2b3a">Du er KONTRAKTCHEF!</h1>
+<div style="font-size: 16px; font-weight: 800; letter-spacing: .12em; color: #c2185b">${T('ALLE 20 ARBEJDSDAGE KLARET')}</div>
+<h1 class="fin-title" style="margin: 4px 0 0; font-family: Fredoka, system-ui, sans-serif; font-size: 68px; line-height: 70px; font-weight: 700; color: #1d2b3a">${T('Du er KONTRAKTCHEF!')}</h1>
 </div>
 
 <div class="fin-bo" style="position: absolute; left: 118px; top: 330px; width: 238px; height: 272px">${boSVG('jubel', 238)}</div>
-<div class="fin-say" style="position: absolute; left: 116px; top: 196px; width: 250px; box-sizing: border-box; padding: 14px 18px; border: 3px solid #1d2b3a; border-radius: 18px; background: #ffffff; box-shadow: 4px 4px 0 #1d2b3a; font-family: Fredoka, system-ui, sans-serif; font-size: 22px; line-height: 27px; font-weight: 600">Prøvetiden er SLUT! Du er ansat. For altid!</div>
+<div class="fin-say" style="position: absolute; left: 116px; top: 196px; width: 250px; box-sizing: border-box; padding: 14px 18px; border: 3px solid #1d2b3a; border-radius: 18px; background: #ffffff; box-shadow: 4px 4px 0 #1d2b3a; font-family: Fredoka, system-ui, sans-serif; font-size: 22px; line-height: 27px; font-weight: 600">${T('Prøvetiden er SLUT! Du er ansat. For altid!')}</div>
 
 <div class="fin-dip" style="position: absolute; left: 392px; top: 170px; width: 470px; height: 440px; box-sizing: border-box; padding: 16px; background: #fffaf0; border: 4px solid #1d2b3a; border-radius: 10px; box-shadow: 8px 8px 0 #1d2b3a; transform: rotate(-2deg)">
 <div style="height: 100%; box-sizing: border-box; border: 3px double #c2185b; outline: 2px solid #ffd84d; outline-offset: -9px; border-radius: 6px; padding: 22px 26px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px">
 <div style="position: absolute; right: -18px; top: -22px; transform: rotate(12deg)"><svg width="84" height="84" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4l9 10l13-4l3 13l13 3l-4 13l10 9l-10 9l4 13l-13 3l-3 13l-13-4l-9 10l-9-10l-13 4l-3-13l-13-3l4-13l-10-9l10-9l-4-13l13-3l3-13l13 4z" fill="#ffd84d" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><circle cx="50" cy="50" r="24" fill="#f2c230" stroke="#1d2b3a" stroke-width="3"></circle><path d="M50 36l4 9l10 1l-7 7l2 10l-9 -5l-9 5l2 -10l-7 -7l10 -1z" fill="#ffffff" stroke="#1d2b3a" stroke-width="2" stroke-linejoin="round"></path></svg></div>
-<div style="font-family: Fredoka, system-ui, sans-serif; font-size: 42px; line-height: 44px; font-weight: 700; letter-spacing: .14em">DIPLOM</div>
-<div style="font-size: 15px; font-weight: 800; color: #4d5f6e">Kontraktkontoret A/S udnævner hermed</div>
+<div style="font-family: Fredoka, system-ui, sans-serif; font-size: 42px; line-height: 44px; font-weight: 700; letter-spacing: .14em">${T('DIPLOM')}</div>
+<div style="font-size: 15px; font-weight: 800; color: #4d5f6e">${T('Kontraktkontoret A/S udnævner hermed')}</div>
 <div style="font-family: Caveat, cursive; font-size: ${v.finNameSize}px; line-height: 64px; font-weight: 700; color: #c2185b; border-bottom: 2px solid #1d2b3a; padding: 0 30px; white-space: nowrap">${esc(v.playerName)}</div>
-<div style="font-size: 15px; font-weight: 800; color: #4d5f6e; margin-top: 4px">til</div>
-<div style="font-family: Fredoka, system-ui, sans-serif; font-size: 34px; line-height: 38px; font-weight: 700; color: #0b7477">KONTRAKTCHEF</div>
-<div style="font-size: 14px; font-weight: 800; color: #4d5f6e; margin-top: 6px">${MAX_DAY} arbejdsdage · ${v.finContracts} kontrakter · ${esc(v.finEarned)} tjent</div>
+<div style="font-size: 15px; font-weight: 800; color: #4d5f6e; margin-top: 4px">${T('til')}</div>
+<div style="font-family: Fredoka, system-ui, sans-serif; font-size: 34px; line-height: 38px; font-weight: 700; color: #0b7477">${T('KONTRAKTCHEF')}</div>
+<div style="font-size: 14px; font-weight: 800; color: #4d5f6e; margin-top: 6px">${esc(T('{0} arbejdsdage · {1} kontrakter · {2} tjent', MAX_DAY, v.finContracts, v.finEarned))}</div>
 <div style="margin-top: auto; width: 100%; display: flex; justify-content: space-between; align-items: flex-end">
 <div style="text-align: left">
 <svg width="150" height="50" viewBox="0 0 300 100" aria-hidden="true"><path d="M10 70c20-50 40-60 50-30s-20 50 10 40 30-60 50-40-10 50 20 30 40-50 60-20M150 80q60 20 140 -30" fill="none" stroke="#1d2b3a" stroke-width="5" stroke-linecap="round"></path><path d="M272 20l6 12l13 2l-9 9l2 13l-12 -6l-12 6l2 -13l-9 -9l13 -2z" fill="#ffd84d" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path></svg>
-<div style="border-top: 2px solid #1d2b3a; font-size: 12px; font-weight: 800; color: #4d5f6e; padding-top: 2px">Chef Bo, direktør</div>
+<div style="border-top: 2px solid #1d2b3a; font-size: 12px; font-weight: 800; color: #4d5f6e; padding-top: 2px">${T('Chef Bo, direktør')}</div>
 </div>
 
 </div>
 </div>
-<div class="fin-stamp" style="position: absolute; right: 26px; bottom: 34px; padding: 8px 18px; border: 6px solid #0b7477; border-radius: 12px; color: #0b7477; font-family: Fredoka, system-ui, sans-serif; font-size: 40px; line-height: 40px; font-weight: 700; letter-spacing: .08em; background: rgba(255,255,255,.6)">GODKENDT</div>
+<div class="fin-stamp" style="position: absolute; right: 26px; bottom: 34px; padding: 8px 18px; border: 6px solid #0b7477; border-radius: 12px; color: #0b7477; font-family: Fredoka, system-ui, sans-serif; font-size: 40px; line-height: 40px; font-weight: 700; letter-spacing: .08em; background: rgba(255,255,255,.6)">${T('GODKENDT')}</div>
 </div>
 
 <div class="fin-boom" style="position: absolute; left: 846px; top: 404px; width: 170px; height: 130px">
-<svg width="170" height="130" viewBox="0 0 170 130" aria-hidden="true"><path d="M85 4l14 28l30-14l-4 32l36 4l-26 22l24 26l-34 -2l-4 32l-26 -22l-24 24l-6 -32l-34 6l18 -28l-26 -20l34 -8l-6 -32l30 14z" fill="#ffd84d" stroke="#1d2b3a" stroke-width="4" stroke-linejoin="round"></path><text x="85" y="76" text-anchor="middle" font-family="Fredoka, system-ui, sans-serif" font-weight="700" font-size="30" fill="#c2185b">BOOM!</text></svg>
+<svg width="170" height="130" viewBox="0 0 170 130" aria-hidden="true"><path d="M85 4l14 28l30-14l-4 32l36 4l-26 22l24 26l-34 -2l-4 32l-26 -22l-24 24l-6 -32l-34 6l18 -28l-26 -20l34 -8l-6 -32l30 14z" fill="#ffd84d" stroke="#1d2b3a" stroke-width="4" stroke-linejoin="round"></path><text x="85" y="76" text-anchor="middle" font-family="Fredoka, system-ui, sans-serif" font-weight="700" font-size="30" fill="#c2185b">${T('BOOM!')}</text></svg>
 </div>
 <i class="fin-burst" style="left: 944px; top: 492px; border-radius: 999px; width: 14px; height: 14px; background: #ffd84d; --dx: -196px; --dy: -13px; --rot: -101deg; animation-delay: 1.55s"></i>
 <i class="fin-burst" style="left: 944px; top: 492px; border-radius: 3px; width: 11px; height: 20px; background: #ef5b93; --dx: -164px; --dy: 24px; --rot: -32deg; animation-delay: 1.62s"></i>
@@ -2775,16 +3947,16 @@ function finaleHTML(v) {
 </div></div>
 <div class="fin-bottom">
 <div class="mission">
-<div class="mission-kicker">DIN NÆSTE MISSION</div>
-<div class="disp mission-title">Åbn Kontraktkontoret derhjemme!</div>
+<div class="mission-kicker">${T('DIN NÆSTE MISSION')}</div>
+<div class="disp mission-title">${T('Åbn Kontraktkontoret derhjemme!')}</div>
 <div class="mission-list">
-<div>✓ Papir og en blyant</div><div>✓ Et stempel (eller et viskelæder, der lader som om)</div>
-<div>✓ Kunder: familie, venner eller naboer — de ved det bare ikke endnu!</div><div>✓ En chef — og det er dig!</div>
+<div>${T('✓ Papir og en blyant')}</div><div>${T('✓ Et stempel (eller et viskelæder, der lader som om)')}</div>
+<div>${T('✓ Kunder: familie, venner eller naboer — de ved det bare ikke endnu!')}</div><div>${T('✓ En chef — og det er dig!')}</div>
 </div>
 </div>
 <div class="fin-buttons">
-<button class="btn btn-go" type="button" data-on="${on(v.startGame)}">Spil igen fra dag 1</button>
-<button class="btn" type="button" data-on="${on(v.goHome)}">Til forsiden</button>
+<button class="btn btn-go" type="button" data-on="${on(v.startGame)}">${T('Spil igen fra dag 1')}</button>
+<button class="btn" type="button" data-on="${on(v.goHome)}">${T('Til forsiden')}</button>
 </div>
 </div>
 </div>
@@ -2802,22 +3974,22 @@ function doneHTML(v) {
 <div class="lbl">${esc(v.dayLabel)}</div>
 <h2 class="disp h-big">${esc(v.doneTitle)}</h2>
 <div class="stats">
-<div class="stat" style="background:#fff4c2"><div class="lbl">Stjerner</div><div class="disp stat-num">${esc(v.doneStars)}</div></div>
-<div class="stat" style="background:#ffe0ec"><div class="lbl">Dagens mål</div><div class="disp stat-num">${esc(v.doneGoal)}</div></div>
-<div class="stat" style="background:#d3f4f1"><div class="lbl">Tjent i dag</div><div class="disp stat-num">${esc(v.doneMoney)}</div></div>
+<div class="stat" style="background:#fff4c2"><div class="lbl">${T('Stjerner')}</div><div class="disp stat-num">${esc(v.doneStars)}</div></div>
+<div class="stat" style="background:#ffe0ec"><div class="lbl">${T('Dagens mål')}</div><div class="disp stat-num">${esc(v.doneGoal)}</div></div>
+<div class="stat" style="background:#d3f4f1"><div class="lbl">${T('Tjent i dag')}</div><div class="disp stat-num">${esc(v.doneMoney)}</div></div>
 </div>
 <div class="btn-row">
 ${v.donePassed && !v.final ? `<button class="btn btn-go btn-big ready" type="button" data-on="${on(v.nextDay)}">${esc(v.nextDayLabel)} ${ICON.arrow}</button>` : ''}
-${v.final ? `<button class="btn btn-go btn-big ready" type="button" data-on="${on(v.openDecorate)}">Indret dit færdige kontor</button>` : `<button class="${v.retryDayCls}" type="button" data-on="${on(v.retryDay)}">Prøv dagen igen</button>`}
-<button class="btn btn-teal" type="button" data-on="${on(v.openShop)}">Gå i butikken</button>
-<button class="btn" type="button" data-on="${on(v.goHome)}">Til forsiden</button>
+${v.final ? `<button class="btn btn-go btn-big ready" type="button" data-on="${on(v.openDecorate)}">${T('Indret dit færdige kontor')}</button>` : `<button class="${v.retryDayCls}" type="button" data-on="${on(v.retryDay)}">${T('Prøv dagen igen')}</button>`}
+<button class="btn btn-teal" type="button" data-on="${on(v.openShop)}">${T('Gå i butikken')}</button>
+<button class="btn" type="button" data-on="${on(v.goHome)}">${T('Til forsiden')}</button>
 </div>
 <div class="stack-tight">${v.resultRows.map(r => `<div class="result-row"><div class="disp" style="font-size:18px;font-weight:600;flex-grow:1">${esc(r.navn)}</div><div class="small strong">${esc(r.text)}</div><div class="disp" style="font-size:18px;font-weight:700;min-width:60px;text-align:right">${esc(r.stars)}</div></div>`).join('')}</div>
 ${v.timeUpText ? `<div class="timeup-note">${esc(v.timeUpText)}</div>` : ''}
 ${v.bonusText ? `<div class="bonus-note pop d1">${esc(v.bonusText)}</div>` : ''}
 ${v.doneRecord ? `<div class="record-note pop d2">🏆 ${esc(v.doneRecord)}</div>` : ''}
-${v.showAward ? '<div class="award pop d2">Chef Bo har hængt et Månedens medarbejder-skilt op på dit kontor!</div>' : ''}
-${v.showNew ? `<div class="new-items pop d2"><div class="disp new-title">Nye varer i butikken!</div><div class="new-row">${v.newItems.map(it => `<div class="new-item">${pyntSVG(it.kind, 54)}<span>${esc(it.name)}</span></div>`).join('')}</div><button class="btn btn-teal btn-small" type="button" data-on="${on(v.openShop)}">Se de nye varer</button></div>` : ''}
+${v.showAward ? `<div class="award pop d2">${T('Chef Bo har hængt et Månedens medarbejder-skilt op på dit kontor!')}</div>` : ''}
+${v.showNew ? `<div class="new-items pop d2"><div class="disp new-title">${T('Nye varer i butikken!')}</div><div class="new-row">${v.newItems.map(it => `<div class="new-item">${pyntSVG(it.kind, 54)}<span>${esc(it.name)}</span></div>`).join('')}</div><button class="btn btn-teal btn-small" type="button" data-on="${on(v.openShop)}">${T('Se de nye varer')}</button></div>` : ''}
 <div class="muted-text">${esc(v.bestText)}</div>
 </div>
 </div>
@@ -2828,11 +4000,11 @@ ${v.final ? confettiHTML(true) : (v.donePassed ? confettiHTML() : '')}
 function shopHTML(v) {
   return `<main class="screen" data-key="shop">
 <div class="shop-head">
-<div class="shop-title"><h2 class="disp h-big" style="margin:0">Kontorbutikken</h2><div class="muted-text">Pimp din skranke! Alt du køber, står på kontoret, når kunderne kommer.</div></div>
+<div class="shop-title"><h2 class="disp h-big" style="margin:0">${T('Kontorbutikken')}</h2><div class="muted-text">${T('Pimp din skranke! Alt du køber, står på kontoret, når kunderne kommer.')}</div></div>
 <div class="bubble boss pop shop-quote">${esc(v.shopQuote)}</div>
 <div class="btn-row">
-<button class="btn btn-berry" type="button" data-on="${on(v.openDecorate)}">Indret kontoret</button>
-<button class="btn btn-go" type="button" data-on="${on(v.closeShop)}">${ICON.back} Tilbage</button>
+<button class="btn btn-berry" type="button" data-on="${on(v.openDecorate)}">${T('Indret kontoret')}</button>
+<button class="btn btn-go" type="button" data-on="${on(v.closeShop)}">${ICON.back} ${T('Tilbage')}</button>
 </div>
 </div>
 <div class="shop-grid">
@@ -3057,6 +4229,27 @@ window.addEventListener('resize', fitViewport);
 /* Et tryk på en knap må ikke lukke tastaturet, før trykket er talt med — ellers flytter knappen sig */
 document.addEventListener('mousedown', e => { if (isTyping() && isPhone() && e.target.closest('.ph button')) e.preventDefault(); });
 if (PHONE_MQ.addEventListener) PHONE_MQ.addEventListener('change', scheduleRender);
+
+/* Oversætter tabellerne på stedet, før spillet starter (T klarer resten løbende) */
+function localize() {
+  if (LANG === 'da') return;
+  const all = a => a.forEach((x, i) => { if (typeof x === 'string') a[i] = T(x); else if (Array.isArray(x)) all(x); });
+  const values = o => Object.keys(o).forEach(k => { if (Array.isArray(o[k])) all(o[k]); else o[k] = T(o[k]); });
+  const keys = o => Object.keys(o).forEach(k => { const v = o[k]; delete o[k]; o[T(k)] = v; });
+  const props = (list, names) => list.forEach(x => names.forEach(n => { x[n] = T(x[n]); }));
+  [DURATIONS, DATES, CLOSERS, TYPO_LINES, KAJ_LINES, MATH_LINES, NO_MATH, WEEKDAYS, MONTHS, GIFT_YES, GIFT_NO, AGENDA, MEETING_OPEN, MEETING_END, MEETING_END_BOARD,
+    CHART_WORDS, REPLIES, TIMEUP_NO, STEP_LINES, ASIDES, BO_YES, BO_NO, YES, KAJ_NO, DONE_YES, DONE_NO, SHOP_QUOTES].forEach(all);
+  [LABELS, HELLO, CHANGE_LINES, NO, SLOT_NAME, NOTICE].forEach(values);
+  [WEEKS, HELLO, GIFTS].forEach(keys);
+  props(SERVICES, ['id']); props(DAYS, ['title', 'tip']); props(Object.values(GIFTS), ['name', 'line']); props(SHOP, ['name', 'desc']);
+  Object.values(POKE).forEach(p => { p[0] = T(p[0]); });
+  VALUES.forEach(v => { v[1] = T(v[1]); });
+  Object.keys(PYNT).forEach(k => { PYNT[k] = PYNT[k].replace(/>([^<>]+)<\/text>/g, (m, t) => '>' + T(t) + '</text>'); });
+  FIRST.splice(0, FIRST.length, ...NAVNE[LANG].first);
+  LAST.splice(0, LAST.length, ...NAVNE[LANG].last);
+  document.documentElement.lang = LANG;
+}
+localize();
 
 const game = new Component({});
 fitViewport();
