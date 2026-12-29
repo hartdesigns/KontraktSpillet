@@ -274,6 +274,9 @@ body{background:#eefaf4 radial-gradient(#cdebdc 1.6px,transparent 1.8px) 0 0/22p
 .value-letter{width:44px;height:44px;flex-shrink:0;border-radius:12px;background:#1d2b3a;color:#ffd84d;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .done-card{width:100%;max-width:1040px;padding:clamp(20px,4vw,34px);display:grid;gap:26px;align-items:center}
 @media (min-width:860px){ .done-card{grid-template-columns:280px 1fr} }
+.done-dots{display:flex;gap:8px;justify-content:center}
+.done-dots i{width:10px;height:10px;border-radius:50%;border:2px solid #1d2b3a;background:#fff}
+.done-dots i.on{background:#1d2b3a}
 .done-bo{display:flex;flex-direction:column;align-items:center;gap:12px}
 @media (max-width:859px){ .done-bo .bo-box{max-width:170px} }
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
@@ -577,6 +580,8 @@ button.vote-opt{display:block;width:100%;text-align:left;font-family:inherit;cur
   .ph-inv .inv svg{width:46px;height:46px}
   .ph-inv.inv-grid button{touch-action:pan-x}
   .ph-inv .inv-where{display:none}
+  .ph-deco .ph-room{margin:0 -9px 0 -8px}
+  .ph-stored{line-height:14px;margin-bottom:-5px}
   .ph-deco .btn-row{flex-wrap:nowrap;gap:8px;padding-right:4px}
   .ph-deco .btn-row .btn{flex:1 1 0;min-width:0;min-height:48px;padding:0 6px;font-size:16px;line-height:18px}
 
@@ -599,6 +604,14 @@ button.vote-opt{display:block;width:100%;text-align:left;font-family:inherit;cur
   .meeting-bottom .btn-big{width:100%;padding:8px 10px;font-size:18px;line-height:21px}
   .done-card{padding:16px;gap:14px}
   .done-bo .bo-box{max-width:120px}
+  .done-card.later .done-bo{display:none}
+  .done-card .stack{gap:11px}
+  .done-card .btn{width:calc(100% - 4px)}
+  .done-card .btn-row{gap:10px}
+  .results{gap:5px}
+  .result-row{padding:4px 10px;gap:0 10px}
+  .result-row .small{order:1;flex:1 1 100%;line-height:16px}
+  .done-card .new-items{padding:9px 12px;gap:5px}
   .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
   .stat{padding:8px;border-radius:14px}
   .stat .lbl{font-size:10px;letter-spacing:.02em}
@@ -625,6 +638,17 @@ button.vote-opt{display:block;width:100%;text-align:left;font-family:inherit;cur
   .fin-buttons{flex:1 1 100%}
 }
 @media (max-width:500px) and (max-height:790px){ .title-text{gap:12px} .title-h1{font-size:48px} .title-text .lead{line-height:1.42} }
+@media (max-width:500px) and (max-height:700px){
+  .done-card{padding:12px;gap:8px}
+  .done-card .stack{gap:8px}
+  .done-bo{gap:8px}
+  .done-bo .bo-box{max-width:78px}
+  .done-card .btn{min-height:46px;padding-top:6px;padding-bottom:6px}
+  .done-card .btn-row{gap:8px}
+  .result-row{padding:2px 10px}
+  .result-row .small{line-height:14px}
+  .record-note,.bonus-note,.timeup-note{padding:6px 12px;font-size:14px}
+}
 @media (max-width:500px) and (max-height:700px){ .title-text{gap:9px} .title-h1{font-size:42px} .title-text .lead{font-size:16px;line-height:1.35} .title-text .btn-row{gap:9px} }
 @keyframes kajInTop{0%{transform:translateY(-140%) rotate(-8deg)}70%{transform:translateY(6%) rotate(3deg)}100%{transform:none}}
 
@@ -1582,7 +1606,9 @@ const SPROG = {
     'Sat på plads — den gamle ting røg på lageret.': 'Satt på plass — den gamle tingen havnet på lageret.',
     'Sat på plads!': 'Satt på plass!',
     'Træk den til en ny plads — eller tryk på pladsen.': 'Dra den til en ny plass — eller trykk på plassen.',
-    'Vælg først en ting nedenunder.': 'Velg først en ting nedenfor.',
+    'Vælg først en ting.': 'Velg først en ting.',
+    'Træk den til en plads i rummet — eller tryk på den og vælg “Læg på lager”.': 'Dra den til en plass i rommet — eller trykk på den og velg «Legg på lager».',
+    'Træk den til en plads i rummet — eller til lageret til højre.': 'Dra den til en plass i rommet — eller til lageret til høyre.',
     'Vælg først en ting til højre.': 'Velg først en ting til høyre.',
     'Lagt på lager.': 'Lagt på lager.',
     'Chef Bo: {0}': 'Sjef Bo: {0}',
@@ -1644,6 +1670,9 @@ const SPROG = {
     'Du har klaret alle {0} dage!': 'Du har klart alle {0} dagene!',
     'Fyraften — og dagen er klaret!': 'Arbeidsdagen er slutt — og du klarte dagen!',
     'Dagen er klaret!': 'Du klarte dagen!',
+    'Dagens kunder': 'Dagens kunder',
+    'Hvad vil du nu?': 'Hva vil du gjøre nå?',
+    'Videre': 'Videre',
     'Fyraften! Tiden løb ud': 'Tiden er ute!',
     'Næsten! Prøv igen': 'Nesten! Prøv igjen',
     'Ny stjerne-rekord: {0} ★ på en dag!': 'Ny stjernerekord: {0} ★ på en dag!',
@@ -2793,7 +2822,7 @@ class Component extends DCLogic {
     if (s.screen !== 'decorate') { this.poke(k); return; }
     if (s.decoSel) { this.placeItem(s.decoSel, k); return; }
     if (s.place[k]) { this.sfx('blip'); this.setState({ decoSel: s.place[k], decoMsg: T('Træk den til en ny plads — eller tryk på pladsen.') }); }
-    else this.setState({ decoMsg: isPhone() ? T('Vælg først en ting nedenunder.') : T('Vælg først en ting til højre.') });
+    else this.setState({ decoMsg: isPhone() ? T('Vælg først en ting.') : T('Vælg først en ting til højre.') });
   }
   storeItem(id) {
     const s = this.state; if (!id) return;
@@ -2982,7 +3011,7 @@ class Component extends DCLogic {
     const dayContracts = passed ? s.results.filter(r => r.ok).length : 0;
     const upd = {
       contracts: s.contracts + dayContracts, dayContracts,
-      screen: final ? 'finalname' : 'done', nameDraft: s.playerName || '', best, cleared, newItems, bonus: early, starRecord, final, saveDay: passed && s.day < MAX_DAY ? s.day + 1 : s.day,
+      screen: final ? 'finalname' : 'done', doneStep: 0, nameDraft: s.playerName || '', best, cleared, newItems, bonus: early, starRecord, final, saveDay: passed && s.day < MAX_DAY ? s.day + 1 : s.day,
       money: s.money + early, earned: s.earned + early, dayMoney: s.dayMoney + early, award: false
     };
     const perfect = !s.timeUp && s.results.length > 0 && s.results.every(r => r.stars === 3);
@@ -3138,6 +3167,7 @@ class Component extends DCLogic {
       decoMsgCls: 'bubble boss sm ' + (s.decoMsg ? 'popB' : ''),
       ownedCount: s.owned.length,
       hasOwned: s.owned.length > 0, noOwned: s.owned.length === 0,
+      stored: SHOP.filter(it => owns(it.id) && !slotOf(s.place, it.id)).map(it => ({ kind: it.id, name: it.name, where: T('På lageret'), on: s.decoSel === it.id ? 'true' : 'false', cls: 'inv stored' + (s.decoSel === it.id ? ' on' : ''), pick: () => this.pickItem(it.id) })),
       inventory: SHOP.filter(it => owns(it.id)).map(it => {
         const at = slotOf(s.place, it.id), on = s.decoSel === it.id;
         return { kind: it.id, name: it.name, where: at ? SLOT_NAME[at] : T('På lageret'), on: on ? 'true' : 'false', cls: 'inv' + (on ? ' on' : '') + (at ? '' : ' stored'), pick: () => this.pickItem(it.id) };
@@ -3226,6 +3256,8 @@ class Component extends DCLogic {
       doneTitle: passed ? ((s.final || s.day >= MAX_DAY) ? T('Du har klaret alle {0} dage!', MAX_DAY) : (s.timeUp ? T('Fyraften — og dagen er klaret!') : T('Dagen er klaret!'))) : (s.timeUp ? T('Fyraften! Tiden løb ud') : T('Næsten! Prøv igen')),
       final: !!(s.final && passed),
       doneQuote: s.doneQuote,
+      doneStep: s.doneStep || 0,
+      doneNext: () => { this.sfx('blip'); this.setState({ doneStep: Math.min(2, (this.state.doneStep || 0) + 1) }); window.scrollTo(0, 0); },
       doneMood: passed ? 'jubel' : 'glad',
       doneBoCls: passed ? 'bo-jump' : 'bo-tilt',
       doneStars: s.dayStars + ' ★',
@@ -3666,7 +3698,7 @@ function phoneDecoHTML(v) {
   return `<main class="ph-main ph-deco" data-key="room">
 <div class="ph-room" data-key="scene">${roomHTML(v)}</div>
 <div class="${v.decoMsgCls}" data-key="decomsg">${esc(v.decoMsg)}</div>
-${v.hasOwned ? `<div class="inv-grid ph-inv" data-key="invgrid">${v.inventory.map(it => `<button class="${it.cls}" type="button" data-on="${on(it.pick)}" aria-pressed="${it.on}" aria-label="${esc(it.name + ', ' + it.where)}" data-key="inv-${it.kind}">${pyntSVG(it.kind, 60)}<div class="disp inv-name">${esc(it.name)}</div></button>`).join('')}</div>` : ''}
+${v.stored.length ? `<div class="lbl ph-stored">${T('På lageret')}</div><div class="inv-grid ph-inv" data-key="invgrid">${v.stored.map(it => `<button class="${it.cls}" type="button" data-on="${on(it.pick)}" aria-pressed="${it.on}" aria-label="${esc(it.name + ', ' + it.where)}" data-key="inv-${it.kind}">${pyntSVG(it.kind, 60)}<div class="disp inv-name">${esc(it.name)}</div></button>`).join('')}</div>` : ''}
 <div class="btn-row">
 ${v.canStore ? `<button class="btn btn-berry" type="button" data-key="store" data-on="${on(v.storeSel)}">${T('Læg på lager')}</button>` : ''}
 <button class="btn btn-teal" type="button" data-key="toshop" data-on="${on(v.openShop)}">${T('Til butikken')}</button>
@@ -3983,34 +4015,44 @@ function finaleHTML(v) {
 </main>`;
 }
 
+/* Tre korte trin, så hvert af dem kan ses uden at scrolle: resultatet, kunderne og hvad man vil nu */
 function doneHTML(v) {
-  return `<main class="screen center-screen" data-key="done">
-<div class="card done-card pop">
-<div class="done-bo">
-<div class="bubble boss tail-b" style="font-size:17px;line-height:23px">${esc(v.doneQuote)}</div>
-<div class="bo-box ${v.doneBoCls}" style="transform-origin:50% 100%">${boSVG(v.doneMood)}</div>
-</div>
-<div class="stack">
-<div class="lbl">${esc(v.dayLabel)}</div>
+  const step = v.doneStep;
+  const more = `<div class="done-more"><button class="btn btn-go btn-big ready" type="button" data-key="done-more" data-on="${on(v.doneNext)}">${T('Videre')} ${ICON.arrow}</button></div>`;
+  let part;
+  if (step === 0) part = `<div class="lbl">${esc(v.dayLabel)}</div>
 <h2 class="disp h-big">${esc(v.doneTitle)}</h2>
 <div class="stats">
 <div class="stat" style="background:#fff4c2"><div class="lbl">${T('Stjerner')}</div><div class="disp stat-num">${esc(v.doneStars)}</div></div>
 <div class="stat" style="background:#ffe0ec"><div class="lbl">${T('Dagens mål')}</div><div class="disp stat-num">${esc(v.doneGoal)}</div></div>
 <div class="stat" style="background:#d3f4f1"><div class="lbl">${T('Tjent i dag')}</div><div class="disp stat-num">${esc(v.doneMoney)}</div></div>
 </div>
+${v.timeUpText ? `<div class="timeup-note">${esc(v.timeUpText)}</div>` : ''}
+${v.bonusText ? `<div class="bonus-note pop d1">${esc(v.bonusText)}</div>` : ''}
+${more}`;
+  else if (step === 1) part = `<h2 class="disp h-big">${T('Dagens kunder')}</h2>
+<div class="stack-tight results">${v.resultRows.map(r => `<div class="result-row"><div class="disp" style="font-size:18px;font-weight:600;flex-grow:1">${esc(r.navn)}</div><div class="small strong">${esc(r.text)}</div><div class="disp" style="font-size:18px;font-weight:700;min-width:60px;text-align:right">${esc(r.stars)}</div></div>`).join('')}</div>
+${v.doneRecord ? `<div class="record-note pop d2">🏆 ${esc(v.doneRecord)}</div>` : ''}
+${v.doneRecord ? '' : `<div class="muted-text">${esc(v.bestText)}</div>`}
+${more}`;
+  else part = `<h2 class="disp h-big">${T('Hvad vil du nu?')}</h2>
+${v.showAward ? `<div class="award pop d2">${T('Chef Bo har hængt et Månedens medarbejder-skilt op på dit kontor!')}</div>` : ''}
+${v.showNew ? `<div class="new-items pop d2"><div class="disp new-title">${T('Nye varer i butikken!')}</div><div class="new-row">${v.newItems.map(it => `<div class="new-item">${pyntSVG(it.kind, 54)}<span>${esc(it.name)}</span></div>`).join('')}</div></div>` : ''}
 <div class="btn-row">
 ${v.donePassed && !v.final ? `<button class="btn btn-go btn-big ready" type="button" data-on="${on(v.nextDay)}">${esc(v.nextDayLabel)} ${ICON.arrow}</button>` : ''}
 ${v.final ? `<button class="btn btn-go btn-big ready" type="button" data-on="${on(v.openDecorate)}">${T('Indret dit færdige kontor')}</button>` : `<button class="${v.retryDayCls}" type="button" data-on="${on(v.retryDay)}">${T('Prøv dagen igen')}</button>`}
 <button class="btn btn-teal" type="button" data-on="${on(v.openShop)}">${T('Gå i butikken')}</button>
 <button class="btn" type="button" data-on="${on(v.goHome)}">${T('Til forsiden')}</button>
+</div>`;
+  return `<main class="screen center-screen" data-key="done">
+<div class="card done-card pop${step ? ' later' : ''}">
+<div class="done-bo">
+<div class="bubble boss tail-b" style="font-size:17px;line-height:23px">${esc(v.doneQuote)}</div>
+<div class="bo-box ${v.doneBoCls}" style="transform-origin:50% 100%">${boSVG(v.doneMood)}</div>
 </div>
-<div class="stack-tight">${v.resultRows.map(r => `<div class="result-row"><div class="disp" style="font-size:18px;font-weight:600;flex-grow:1">${esc(r.navn)}</div><div class="small strong">${esc(r.text)}</div><div class="disp" style="font-size:18px;font-weight:700;min-width:60px;text-align:right">${esc(r.stars)}</div></div>`).join('')}</div>
-${v.timeUpText ? `<div class="timeup-note">${esc(v.timeUpText)}</div>` : ''}
-${v.bonusText ? `<div class="bonus-note pop d1">${esc(v.bonusText)}</div>` : ''}
-${v.doneRecord ? `<div class="record-note pop d2">🏆 ${esc(v.doneRecord)}</div>` : ''}
-${v.showAward ? `<div class="award pop d2">${T('Chef Bo har hængt et Månedens medarbejder-skilt op på dit kontor!')}</div>` : ''}
-${v.showNew ? `<div class="new-items pop d2"><div class="disp new-title">${T('Nye varer i butikken!')}</div><div class="new-row">${v.newItems.map(it => `<div class="new-item">${pyntSVG(it.kind, 54)}<span>${esc(it.name)}</span></div>`).join('')}</div><button class="btn btn-teal btn-small" type="button" data-on="${on(v.openShop)}">${T('Se de nye varer')}</button></div>` : ''}
-<div class="muted-text">${esc(v.bestText)}</div>
+<div class="stack" data-key="done-${step}">
+${part}
+<div class="done-dots" aria-hidden="true">${[0, 1, 2].map(i => `<i class="${i === step ? 'on' : ''}"></i>`).join('')}</div>
 </div>
 </div>
 ${v.final ? confettiHTML(true) : (v.donePassed ? confettiHTML() : '')}
@@ -4201,7 +4243,7 @@ function dragDrop(e) {
     game.storeItem(d.id);
   } else {
     game.sfx('blip');
-    game.setState({ decoMsg: isPhone() ? 'Træk den til en plads i rummet — eller til dine ting nedenunder.' : 'Træk den til en plads i rummet — eller til lageret til højre.' });
+    game.setState({ decoMsg: isPhone() ? T('Træk den til en plads i rummet — eller tryk på den og vælg “Læg på lager”.') : T('Træk den til en plads i rummet — eller til lageret til højre.') });
   }
 }
 document.addEventListener('pointerup', dragDrop);
