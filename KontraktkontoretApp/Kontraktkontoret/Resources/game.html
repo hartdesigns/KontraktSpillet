@@ -711,15 +711,17 @@ button.vote-opt{display:block;width:100%;text-align:left;font-family:inherit;cur
   .ph-talk .bubble:not(.alert){background:#fff}
   .ph-go{width:calc(100% - 4px)}
 
-  /* Mens man skriver: udsnit af samme kontor med kunden ved siden af boblen */
-  .ph-scene{position:relative;overflow:hidden;border:3px solid #1d2b3a;border-radius:20px;min-height:174px;padding:8px 8px 8px 138px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;background:linear-gradient(0deg,#c2185b 0 14px,#1d2b3a 14px 16px,#ffd84d 16px 30px,#1d2b3a 30px 32px,#d3f4f1 32px)}
-  .ph-scene .stage{position:absolute;left:-72px;bottom:-201px;width:420px;border:0;border-radius:0;box-shadow:none}
-  .ph-scene .wall-cal,.ph-scene .wall-clock{display:none}
-  .ph-scene .bubble{width:100%;z-index:4}
-  .ph-scene .ph-again{margin-top:auto}
-  .at-name .ph-scene{flex:1 1 174px;max-height:330px}
+  /* Mens man skriver: hele kontoret i lille størrelse med kundens boble ved siden af */
+  .ph-scene{flex:100 1 170px;min-height:170px;max-height:calc(76vw + 8px);display:flex;gap:12px;align-items:stretch}
+  .ph-office{flex:0 0 auto;min-height:0;padding:0 4px 4px 0}
+  .ph-office .stage{border-radius:18px;box-shadow:4px 4px 0 #1d2b3a}
+  .ph-say{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:2px 4px 4px 0}
+  .ph-say .bubble{max-width:100%;font-size:15px;line-height:19px;padding:8px 10px}
+  .ph-nav{display:flex;align-items:center;justify-content:space-between;gap:4px}
+  .ph-nav .btn{width:46px;min-height:44px;padding:0;border-radius:14px;box-shadow:2px 2px 0 #1d2b3a}
+  .ph-nav .btn svg{margin:0}
+  .ph-nav .disp{font-size:17px;font-weight:600}
   .at-name .ph-card{flex:0 0 auto}
-  .ph-again{position:relative;z-index:4;min-height:44px;padding:0 14px;border-radius:999px;font-size:15px;box-shadow:2px 2px 0 #1d2b3a}
   .ph-main .note{margin:2px 6px;max-width:none;padding:5px 14px 7px;transform:rotate(-.7deg);box-shadow:3px 3px 0 #1d2b3a}
   .ph-main .note.crumple{transform:rotate(.7deg)}
   .ph-main .note .nf-hand,.ph-main .note [class^="nf-"]{line-height:25px}
@@ -751,17 +753,18 @@ button.vote-opt{display:block;width:100%;text-align:left;font-family:inherit;cur
   /* Tastaturet er fremme */
   .is-typing .top{display:none}
   .is-typing .ph-card{flex:0 0 auto}
-  .is-low .is-typing .ph-tabs,.is-low .is-typing .ph-again{display:none}
+  .is-low .is-typing .ph-tabs{display:none}
   /* Små iPhones (SE, mini) */
   .is-short .ph-main{gap:7px;padding-top:7px;padding-bottom:8px}
-  .is-short .ph-scene{min-height:150px}
-  .is-short .is-typing .ph-scene{min-height:112px}
-  .is-short .ph-scene .ph-again{position:absolute;left:5px;bottom:5px;margin:0;padding:0 7px;font-size:12px}
+  .is-short .ph-scene{min-height:140px}
+  .is-short .ph-say .bubble{font-size:14px;line-height:17px;padding:6px 9px}
   .is-short .ph-sig,.is-short .ph-sig svg{height:44px}
   .is-short .ph-row{min-height:43px;padding-block:1px}
   .is-short .ph-card{padding:8px 10px 10px;gap:7px}
   .is-short .ph-opts{gap:8px;flex-basis:154px;min-height:154px}
-  .is-typing .ph-scene{flex:1 1 112px;min-height:112px}
+  .ph-main .ph-scene{flex-shrink:1}
+  .ph-main.at-check .ph-scene{min-height:112px}
+  .is-typing .ph-scene,.is-short .is-typing .ph-scene{min-height:112px;flex-basis:112px}
 
   .kaj-toast{position:absolute;top:58px;bottom:auto;left:8px;right:16px;align-items:flex-start}
   .is-typing .kaj-toast{top:4px}
@@ -1626,7 +1629,7 @@ const SPROG = {
     'Er den abe af RIGTIGT guld?!': 'Er den apen av EKTE gull?!',
     'Sikke en fin guldabe. Den sidder bedre end mig.': 'For en fin gullape. Den sitter bedre enn meg.',
     'Må jeg få et tyggegummi? Bare et lille ét?': 'Kan jeg få en tyggis? Bare en liten en?',
-    'En tyggegummi automat! Det her er byens bedste kontor.': 'En tyggisautomat! Dette er byens beste kontor.',
+    'En tyggegummiautomat! Det her er byens bedste kontor.': 'En tyggisautomat! Dette er byens beste kontor.',
     'Hvorfor hænger der en fisk på væggen? …Jeg kan godt lide den.': 'Hvorfor henger det en fisk på veggen? …Jeg liker den.',
     'Flot fladfisk! Den har begge øjne på samme side.': 'Fin flatfisk! Den har begge øynene på samme side.',
     '“Verdens bedste kollega”? Det tror jeg gerne!': '«Verdens beste kollega»? Det tror jeg på!',
@@ -1748,7 +1751,7 @@ const SPROG = {
     'Kukkuk! Den siger det hver time. Og nogle gange bare for sjov.': 'Ko-ko! Det sier det hver time. Og noen ganger bare for gøy.',
     'Lavalampe': 'Lavalampe',
     'Bobler i slowmotion. Meget retro.': 'Bobler i sakte film. Veldig retro.',
-    'Tyggegummi automat': 'Tyggisautomat',
+    'Tyggegummiautomat': 'Tyggisautomat',
     'Én kugle for hver godkendt kontrakt. Eller to.': 'Én kule for hver godkjent kontrakt. Eller to.',
     'Neonskilt': 'Neonskilt',
     'Et lyserødt skilt, der siger STEMPEL! Det summer hyggeligt.': 'Et rosa skilt som sier STEMPEL! Det summer koselig.',
@@ -1965,7 +1968,8 @@ const SPROG = {
     'Hvordan staves kundens navn?': 'Hvordan staves navnet til kunden?',
     'For- og efternavn': 'For- og etternavn',
     'Næste felt': 'Neste felt',
-    'Hvad sagde du før?': 'Hva sa du før?',
+    'Forrige taleboble': 'Forrige snakkeboble',
+    'Næste taleboble': 'Neste snakkeboble',
     'Kundens bestillingsseddel': 'Kundens bestillingslapp',
     'Jeg vil have': 'Jeg vil ha',
     'Hvor længe': 'Hvor lenge',
@@ -2811,7 +2815,7 @@ const SHOP = [
   { id: 'fladfisk', name: 'Lakeret fladfisk', price: 350, desc: 'Til væggen. Begge øjne på samme side — meget moderne.' },
   { id: 'kukur', name: 'Kukur', price: 400, desc: 'Kukkuk! Den siger det hver time. Og nogle gange bare for sjov.' },
   { id: 'lava', name: 'Lavalampe', price: 450, desc: 'Bobler i slowmotion. Meget retro.' },
-  { id: 'tyggegummi', name: 'Tyggegummi automat', price: 600, desc: 'Én kugle for hver godkendt kontrakt. Eller to.' },
+  { id: 'tyggegummi', name: 'Tyggegummiautomat', price: 600, desc: 'Én kugle for hver godkendt kontrakt. Eller to.' },
   { id: 'neon', name: 'Neonskilt', price: 700, desc: 'Et lyserødt skilt, der siger STEMPEL! Det summer hyggeligt.' },
   { id: 'disko', name: 'Diskokugle', price: 800, desc: 'Til de helt store stempel-fester.' },
   { id: 'guldabe', name: 'Siddende guldabe', price: 900, desc: 'Ingen ved, hvorfor den er der. Alle vil have en.' },
@@ -2849,7 +2853,7 @@ const NOTICE = {
   kat: ['Åh, en dansk-svensk gårdhund! Må jeg klø Palo bag øret?', 'Hedder hun virkelig Palo? Hun ser mere ud som en Frederikke.'],
   stork: ['Er det … en udstoppet stork? Den kigger på mig.', 'Wow, en stork! Kommer den med babyer eller kontrakter?'],
   guldabe: ['Er den abe af RIGTIGT guld?!', 'Sikke en fin guldabe. Den sidder bedre end mig.'],
-  tyggegummi: ['Må jeg få et tyggegummi? Bare et lille ét?', 'En tyggegummi automat! Det her er byens bedste kontor.'],
+  tyggegummi: ['Må jeg få et tyggegummi? Bare et lille ét?', 'En tyggegummiautomat! Det her er byens bedste kontor.'],
   fladfisk: ['Hvorfor hænger der en fisk på væggen? …Jeg kan godt lide den.', 'Flot fladfisk! Den har begge øjne på samme side.'],
   kop: ['“Verdens bedste kollega”? Det tror jeg gerne!', 'Fin kop! Er der kakao i?'],
   vaerdier: ['P.A.P.I.R.? Hvad står P for? …Passion? Nå.', 'Jeg har læst jeres værdier. Jeg forstod ikke ét ord.'],
@@ -3173,8 +3177,9 @@ class Component extends DCLogic {
   next() {
     this.sfx('blip');
     const s = this.state;
-    if (s.clock >= DAY_MIN) return this.timeUp();
+    /* Er alle betjent, er dagen bare slut — også selv om klokken nåede 16 undervejs */
     if (s.idx + 1 >= s.customers.length) return this.finishDay();
+    if (s.clock >= DAY_MIN) return this.timeUp();
     const ev = this.maybeEvent();
     if (ev) { this.clearTimers(); this.setState({ screen: 'event', event: ev, giftDone: s.giftDone || ev.kind === 'gift', meetingDone: s.meetingDone || ev.kind === 'meeting' }); this.sfx(ev.kind === 'gift' ? 'ding' : 'kuk'); return; }
     this.startCustomer(s.idx + 1);
@@ -3418,7 +3423,7 @@ class Component extends DCLogic {
       introMood: s.day >= 5 ? 'tosset' : 'glad',
       openDesk: () => this.openDesk(),
 
-      pf: s.pf, pt: s.pt, hasName: norm(f.name) !== '',
+      pf: s.pf, pt: s.pt, isTalking: s.talking, hasName: norm(f.name) !== '',
       phoneGo: (i) => { this.sfx('blip'); this.phoneGo(i); }, phoneNext: () => { this.sfx('blip'); this.phoneNext(); }, phoneSay: (t) => { this.sfx('blip'); this.setState({ pt: t }); },
       cust: c,
       custMood: s.talking ? 'snak' : 'glad',
@@ -3865,11 +3870,11 @@ ${kajHTML(v)}
 </main>`;
 
   const c = v.cust, t = c.t || {}, typing = v.pf === 0 && isTyping();
-  /* Replikkerne, der betyder noget — den nyeste vises, og man kan bladre tilbage */
+  /* Alle kundens replikker: den vigtigste for feltet vises, og man kan bladre i dem alle. Skifter kunden mening, kommer det sidst */
   const alert = v.bubbles.find(b => b.cls.indexOf('alert') > -1);
-  const lines = [c.hello].concat(t.typo ? [c.typoLine] : [], t.math ? [c.mathLine] : [], alert ? [c.changeLine] : []);
+  const lines = v.bubbles.filter(b => b !== alert).concat(alert || []).map(b => b.text);
   const cur = lines.includes(v.pt) ? v.pt : (v.pf === 0 && t.typo) ? c.typoLine : alert ? c.changeLine : (v.pf === 4 && t.math) ? c.mathLine : t.typo ? c.typoLine : t.math ? c.mathLine : c.hello;
-  const prev = lines[(lines.indexOf(cur) + lines.length - 1) % lines.length];
+  const at = lines.indexOf(cur), isAlert = !!alert && cur === c.changeLine;
 
   const TAB = [T('Navn'), T('Opgave'), T('Tid'), T('Start'), T('Pris')];
   const full = FIELDS.map(k => k === 'name' ? v.hasName : v.form[k] !== null);
@@ -3878,7 +3883,7 @@ ${kajHTML(v)}
     [t.math ? T('Hvad koster det i alt?') : T('Hvad betaler kunden?'), v.prices]];
   let card;
   if (v.pf === 5) {
-    card = `${v.showRetry ? `<div class="bubble boss retry-note" data-key="retry">${esc(v.retryNote)}</div>` : ''}
+    card = `${v.showRetry && !v.signed ? `<div class="bubble boss retry-note" data-key="retry">${esc(v.retryNote)}</div>` : ''}
 ${v.signed ? `<div class="ph-sig" data-key="${v.sigKey}">${sigSVG(c.sig, v.signing)}</div>` : v.showRetry ? '' : `<div class="disp ph-q" data-key="q">${T('Passer det hele? Tryk for at rette.')}</div>`}
 <div class="ph-rows" data-key="rows">${FIELDS.map((k, i) => `<button class="ph-row" type="button" data-on="${on(() => v.phoneGo(i))}"><span class="lbl">${esc(LABELS[k])}</span><span class="disp">${esc(k === 'name' ? (v.form.name.trim() || '—') : cap(valText(k, v.form[k])))}</span></button>`).join('')}</div>
 <button class="${v.sendCls} ph-send" type="button" data-key="send" data-on="${on(v.onSend)}" ${v.sendDisabled ? 'disabled' : ''}>${esc(v.sendLabel)} ${v.sendIcon === 'send' ? ICON.send : ICON.pen}</button>`;
@@ -3891,10 +3896,12 @@ ${v.signed ? `<div class="ph-sig" data-key="${v.sigKey}">${sigSVG(c.sig, v.signi
 <button class="btn btn-go" type="button" aria-label="${T('Næste felt')}" data-on="${on(v.phoneNext)}" ${v.hasName ? '' : 'disabled'}>${ICON.arrow}</button></div>`
         : `<div class="disp ph-q" data-key="q${v.pf}">${st[0]}</div><div class="ph-opts${st[2] ? ' with-icon' : ''}" role="group" aria-label="${esc(LABELS[FIELDS[v.pf]])}" data-key="opts${v.pf}">${chipsHTML(st[1], st[2])}</div>`);
   }
-  return `<main class="ph-main${v.pf === 0 ? ' at-name' : ''}" data-key="room">
-<div class="ph-scene" data-key="scene">${roomHTML(v)}
-<div class="bubble sm${cur === c.changeLine && alert ? ' alert' : ''}" data-key="say" aria-live="polite">${esc(cur)}</div>
-${lines.length > 1 ? `<button class="btn ph-again" type="button" data-key="again" data-on="${on(() => v.phoneSay(prev))}">${T('Hvad sagde du før?')}</button>` : ''}
+  return `<main class="ph-main${v.pf === 0 ? ' at-name' : v.pf === 5 ? ' at-check' : ''}" data-key="room">
+<div class="ph-scene" data-key="scene"><div class="ph-office" data-key="office">${roomHTML(v)}</div>
+<div class="ph-say" data-key="saybox">
+<div class="bubble sm tail-l${isAlert ? ' alert' : ''}" data-key="say" aria-live="polite">${esc(cur)}</div>
+${lines.length > 1 ? `<div class="ph-nav" data-key="nav"><button class="btn" type="button" data-key="prev" aria-label="${T('Forrige taleboble')}" data-on="${on(() => v.phoneSay(lines[at - 1]))}" ${at > 0 ? '' : 'disabled'}>${ICON.back}</button><span class="disp">${at + 1}/${lines.length}</span><button class="btn${alert && !isAlert ? ' btn-berry ready' : ''}" type="button" data-key="next" aria-label="${T('Næste taleboble')}" data-on="${on(() => v.phoneSay(lines[at + 1]))}" ${at < lines.length - 1 ? '' : 'disabled'}>${ICON.arrow}</button></div>` : v.isTalking ? `<div class="small strong ph-wait" data-key="wait">${T('Kunden snakker stadig…')}</div>` : ''}
+</div>
 </div>
 <div class="${v.noteCls} note" data-key="note">
 ${v.noteDoodle === 'kakao' ? '<div class="note-stain" aria-hidden="true"></div>' : ''}${v.noteDoodle === 'hjerte' ? '<div class="note-heart" aria-hidden="true">♥</div>' : ''}
@@ -4347,6 +4354,7 @@ function fitStages() {
   document.querySelectorAll('.stage').forEach(st => {
     const box = st.parentElement;
     if (box.classList.contains('ph-room')) st.style.width = Math.floor(Math.min(box.clientWidth - 6, (box.clientHeight - 12) * 616 / 784)) + 'px';
+    else if (box.classList.contains('ph-office')) st.style.width = Math.floor(Math.min(box.parentElement.clientWidth * .6, (box.parentElement.clientHeight - 6) * 616 / 784)) + 'px';
     else if (st.style.width) st.style.width = '';
   });
   document.querySelectorAll('.stage').forEach(st => {
