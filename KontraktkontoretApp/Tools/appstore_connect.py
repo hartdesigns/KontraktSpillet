@@ -105,12 +105,14 @@ WHATS_NEW = """Nu også på iPhone!
 • Spil Kontraktkontoret på både iPhone og iPad.
 • Møderne med Chef Bo har fået mange nye emner og afstemninger.
 • Spillet findes nu også på norsk. Skift sprog på forsiden.
+• Forsiden og dagens resultat er kortere og nemmere at læse.
 • En masse små rettelser."""
 WHATS_NEW_NO = """Nå på norsk — og på iPhone!
 
 • Hele spillet er på norsk. Du kan bytte språk på forsiden.
 • Spill Kontraktkontoret på både iPhone og iPad.
 • Møtene med Sjef Bo har fått mange nye temaer og avstemninger.
+• Forsiden og resultatet for dagen er kortere og lettere å lese.
 • Masse små forbedringer."""
 
 REVIEW_NOTES = """Single-player, fully offline office game for kids. The player reads a customer's order, fills in a contract with the correct details, and the office boss stamps it. The app is 100% offline: no network access, no ads, no in-app purchases, no social features, no sign-in. Progress is saved on the device. Nothing to configure — just start playing.

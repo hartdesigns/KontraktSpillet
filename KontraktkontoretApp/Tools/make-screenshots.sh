@@ -45,7 +45,7 @@ def demo(clicks):
     return html.replace("</body>", js, 1)
 
 for name, clicks in [
-    ("office", [(1200, "Start arbejdsdagen"), (5200, "Åbn skranken")]),
+    ("office", [(1200, "Start arbejdsdagen"), (2600, "Kom i gang"), (5200, "Åbn skranken")]),
     ("shop",   [(1200, "Kontorbutikken")]),
 ]:
     d = work + "/" + name + ".app"

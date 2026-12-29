@@ -258,9 +258,12 @@ body{background:#eefaf4 radial-gradient(#cdebdc 1.6px,transparent 1.8px) 0 0/22p
 .title-h1{margin:0;font-size:clamp(54px,11vw,92px);line-height:.92;font-weight:700;letter-spacing:-.02em}
 .title-h1 .wobble{color:#c2185b}
 .lead{margin:0;font-size:clamp(17px,2.4vw,20px);line-height:1.5;font-weight:700;max-width:560px}
+.howto-screen{width:100%;max-width:880px;display:flex;flex-direction:column;gap:20px}
 .howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
 .howto-card{padding:14px;border:3px solid #1d2b3a;border-radius:18px;background:#fff;box-shadow:4px 4px 0 #1d2b3a;display:flex;flex-direction:column;gap:6px}
 .title-stage{max-width:560px;margin:0 auto}
+/* Forsiden skal kunne ses uden at scrolle: mindre tegning på iPad på højkant, tættere tekst på lave telefoner */
+@media (min-width:501px) and (max-width:999px){ .title-stage{width:100%;max-width:370px} }
 
 /* Dagens intro + dagens resultat */
 .intro-card{width:100%;max-width:880px;padding:clamp(20px,4vw,36px);display:grid;gap:24px;align-items:center}
@@ -271,6 +274,9 @@ body{background:#eefaf4 radial-gradient(#cdebdc 1.6px,transparent 1.8px) 0 0/22p
 .value-letter{width:44px;height:44px;flex-shrink:0;border-radius:12px;background:#1d2b3a;color:#ffd84d;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .done-card{width:100%;max-width:1040px;padding:clamp(20px,4vw,34px);display:grid;gap:26px;align-items:center}
 @media (min-width:860px){ .done-card{grid-template-columns:280px 1fr} }
+.done-dots{display:flex;gap:8px;justify-content:center}
+.done-dots i{width:10px;height:10px;border-radius:50%;border:2px solid #1d2b3a;background:#fff}
+.done-dots i.on{background:#1d2b3a}
 .done-bo{display:flex;flex-direction:column;align-items:center;gap:12px}
 @media (max-width:859px){ .done-bo .bo-box{max-width:170px} }
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
@@ -574,6 +580,8 @@ button.vote-opt{display:block;width:100%;text-align:left;font-family:inherit;cur
   .ph-inv .inv svg{width:46px;height:46px}
   .ph-inv.inv-grid button{touch-action:pan-x}
   .ph-inv .inv-where{display:none}
+  .ph-deco .ph-room{margin:0 -9px 0 -8px}
+  .ph-stored{line-height:14px;margin-bottom:-5px}
   .ph-deco .btn-row{flex-wrap:nowrap;gap:8px;padding-right:4px}
   .ph-deco .btn-row .btn{flex:1 1 0;min-width:0;min-height:48px;padding:0 6px;font-size:16px;line-height:18px}
 
@@ -596,6 +604,14 @@ button.vote-opt{display:block;width:100%;text-align:left;font-family:inherit;cur
   .meeting-bottom .btn-big{width:100%;padding:8px 10px;font-size:18px;line-height:21px}
   .done-card{padding:16px;gap:14px}
   .done-bo .bo-box{max-width:120px}
+  .done-card.later .done-bo{display:none}
+  .done-card .stack{gap:11px}
+  .done-card .btn{width:calc(100% - 4px)}
+  .done-card .btn-row{gap:10px}
+  .results{gap:5px}
+  .result-row{padding:4px 10px;gap:0 10px}
+  .result-row .small{order:1;flex:1 1 100%;line-height:16px}
+  .done-card .new-items{padding:9px 12px;gap:5px}
   .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
   .stat{padding:8px;border-radius:14px}
   .stat .lbl{font-size:10px;letter-spacing:.02em}
@@ -605,6 +621,8 @@ button.vote-opt{display:block;width:100%;text-align:left;font-family:inherit;cur
   .title-h1{font-size:54px}
   .title-text{gap:15px}
   .howto{grid-template-columns:1fr}
+  .title-stage{display:none}
+  .howto-screen .btn-big{width:calc(100% - 4px)}
 
   /* Finalen: samme scene, stablet i højden (560 × 1120) */
   .fin-side{width:22px !important}
@@ -619,6 +637,19 @@ button.vote-opt{display:block;width:100%;text-align:left;font-family:inherit;cur
   .mission{flex:1 1 100%;padding:14px 16px}
   .fin-buttons{flex:1 1 100%}
 }
+@media (max-width:500px) and (max-height:790px){ .title-text{gap:12px} .title-h1{font-size:48px} .title-text .lead{line-height:1.42} }
+@media (max-width:500px) and (max-height:700px){
+  .done-card{padding:12px;gap:8px}
+  .done-card .stack{gap:8px}
+  .done-bo{gap:8px}
+  .done-bo .bo-box{max-width:78px}
+  .done-card .btn{min-height:46px;padding-top:6px;padding-bottom:6px}
+  .done-card .btn-row{gap:8px}
+  .result-row{padding:2px 10px}
+  .result-row .small{line-height:14px}
+  .record-note,.bonus-note,.timeup-note{padding:6px 12px;font-size:14px}
+}
+@media (max-width:500px) and (max-height:700px){ .title-text{gap:9px} .title-h1{font-size:42px} .title-text .lead{font-size:16px;line-height:1.35} .title-text .btn-row{gap:9px} }
 @keyframes kajInTop{0%{transform:translateY(-140%) rotate(-8deg)}70%{transform:translateY(6%) rotate(3deg)}100%{transform:none}}
 
 @media (prefers-reduced-motion:reduce){
@@ -773,8 +804,8 @@ const SPROG = {
     'Husk: Man må ikke stemple sig selv i panden. Heller ikke om fredagen.': 'Husk: Det er ikke lov å stemple seg selv i panna. Ikke på fredager heller.',
     'Kunde-ros': 'Ros fra en kunde',
     'En kunde sagde, at vores kontor dufter af kanelsnegle. Det tager vi som et kompliment.': 'En kunde sa at kontoret vårt lukter kanelsnurrer. Det tar vi som et kompliment.',
-    'Frikadelles opførsel': 'Karbonades oppførsel',
-    'Frikadelle har gemt tre kuglepenne i sin kurv. Og et stempel. Og Kajs madpakke.': 'Karbonade har gjemt tre kulepenner i kurven sin. Og et stempel. Og matpakken til Kai.',
+    'Palos opførsel': 'Palos oppførsel',
+    'Palo har gemt tre kuglepenne i sin kurv. Og et stempel. Og Kajs madpakke.': 'Palo har gjemt tre kulepenner i kurven sin. Og et stempel. Og matpakken til Kai.',
     'Elevatoren': 'Heisen',
     'Vi har fået en elevator! Den kører kun til siden. Jeg har ringet til en, der ved noget om op.': 'Vi har fått heis! Den kjører bare til siden. Jeg har ringt en som kan noe om opp.',
     'Støvsugeren': 'Støvsugeren',
@@ -855,11 +886,11 @@ const SPROG = {
     'Kontrakt er klogt! Det skal broderes på en pude.': 'Kontrakt er perfakt! Det skal broderes på en pute.',
     '“Kanelsnegle til alle”': '«Kanelsnurrer til alle»',
     'Det har intet med kontrakter at gøre. Det er PERFEKT.': 'Det har ingenting med kontrakter å gjøre. Det er PERFEKT.',
-    'Frikadelles frikadeller': 'Karbonades karbonader',
-    'Hvor mange frikadeller må kontorhunden Frikadelle spise om dagen?': 'Hvor mange karbonader får kontorhunden Karbonade spise om dagen?',
-    'Én frikadelle. Streng, men fair. Frikadelle kigger meget skuffet på dig.': 'Én karbonade. Strengt, men rettferdig. Karbonade ser veldig skuffet på deg.',
+    'Palos frikadeller': 'Palos karbonader',
+    'Hvor mange frikadeller må kontorhunden Palo spise om dagen?': 'Hvor mange karbonader får kontorhunden Palo spise om dagen?',
+    'Én frikadelle. Streng, men fair. Palo kigger meget skuffet på dig.': 'Én karbonade. Strengt, men rettferdig. Palo ser veldig skuffet på deg.',
     'Tolv': 'Tolv',
-    'TOLV?! Så hedder hun snart Frikadellen-der-ikke-kan-komme-gennem-døren.': 'TOLV?! Da heter hun snart Karbonaden-som-ikke-kommer-gjennom-døra.',
+    'TOLV?! Så kan Palo snart ikke komme gennem døren.': 'TOLV?! Da kommer Palo snart ikke gjennom døra.',
     'Nul — hun får hundemad': 'Null — hun får hundemat',
     'Hundemad … Det er så fornuftigt, at jeg slet ikke vidste, det var en mulighed.': 'Hundemat … Det er så fornuftig at jeg ikke engang visste at det var mulig.',
     'Ny farve på væggene': 'Ny farge på veggene',
@@ -922,8 +953,8 @@ const SPROG = {
     'Kontoret skal have sin egen sang. Hvad skal den handle om?': 'Kontoret skal ha sin egen sang. Hva skal den handle om?',
     'Stempler': 'Stempler',
     'BAM-BAM, stempel-stempel, BAM! …Den er færdig.': 'BAM-BAM, stempel-stempel, BAM! …Den er ferdig.',
-    'Frikadelle': 'Karbonade',
-    '“Frikadelle, lille hund, du er så rund” … Nej, det må vi nok ikke synge.': '«Karbonade, lille hund, du er så rund» … Nei, det bør vi nok ikke synge.',
+    'Palo': 'Palo',
+    '“Palo, lille hund, du er så rund” … Nej, det må vi nok ikke synge.': '«Palo, lille hund, du er så rund» … Nei, det bør vi nok ikke synge.',
     'Kontrakter': 'Kontrakter',
     'Kon-trakt, kon-trakt, du er så smukt skrevet … Jeg græder lidt.': 'Kon-trakt, kon-trakt, du er så vakkert skrevet … Jeg gråter litt.',
     'Pausegymnastik': 'Pausegym',
@@ -1248,7 +1279,7 @@ const SPROG = {
     'Rom blev ikke bygget på én dag. Kontrakter heller ikke!': 'Roma ble ikke bygd på én dag. Kontrakter heller ikke!',
     'Jeg har selv købt en rystekugle med en rystekugle indeni. Den ryster dobbelt!': 'Jeg har selv kjøpt en snøkule med en snøkule inni. Den snør dobbelt!',
     'Husk: en potteplante lytter bedre end Kaj.': 'Husk: en potteplante lytter bedre enn Kai.',
-    'Frikadelle vogter mit stempel. Hun har kun slikket lidt på det.': 'Karbonade vokter stempelet mitt. Hun har bare slikket litt på det.',
+    'Palo vogter mit stempel. Hun har kun slikket lidt på det.': 'Palo vokter stempelet mitt. Hun har bare slikket litt på det.',
     'Diskokuglen er IKKE kun til fredag. Den er også til torsdag.': 'Diskokula er IKKE bare for fredager. Den er for torsdager også.',
     'Guldaben? Jeg har også én derhjemme. Den hedder Chef Bo 2.': 'Gullapen? Jeg har en hjemme også. Den heter Sjef Bo 2.',
     'Storken kigger på mig. Jeg kigger tilbage. Det er en konkurrence.': 'Storken ser på meg. Jeg ser tilbake. Det er en konkurranse.',
@@ -1366,8 +1397,8 @@ const SPROG = {
     'Det røde bånd 6': 'Det røde båndet 6',
     'Flot lavalampe! Den bobler ligesom min mave.': 'Fin lavalampe! Den bobler akkurat som magen min.',
     'Uh, en lavalampe! Min onkel har én fra 1970.': 'Å, en lavalampe! Onkelen min har en fra 1970.',
-    'Åh, en dansk-svensk gårdhund! Må jeg klø Frikadelle bag øret?': 'Å, en dansk-svensk gårdshund! Kan jeg klø Karbonade bak øret?',
-    'Hedder hun virkelig Frikadelle? Hun ser mere ud som en Frederikke.': 'Heter hun virkelig Karbonade? Hun ser mer ut som en Fredrikke.',
+    'Åh, en dansk-svensk gårdhund! Må jeg klø Palo bag øret?': 'Å, en dansk-svensk gårdshund! Kan jeg klø Palo bak øret?',
+    'Hedder hun virkelig Palo? Hun ser mere ud som en Frederikke.': 'Heter hun virkelig Palo? Hun ser mer ut som en Fredrikke.',
     'Er det … en udstoppet stork? Den kigger på mig.': 'Er det … en utstoppet stork? Den ser på meg.',
     'Wow, en stork! Kommer den med babyer eller kontrakter?': 'Wow, en stork! Kommer den med babyer eller kontrakter?',
     'Er den abe af RIGTIGT guld?!': 'Er den apen av EKTE gull?!',
@@ -1505,8 +1536,8 @@ const SPROG = {
     'Ingen ved, hvorfor den er der. Alle vil have en.': 'Ingen vet hvorfor den er der. Alle vil ha en.',
     'Akvarie': 'Akvarium',
     'Med Gunnars kusine Gerda. Hun er lidt fornem.': 'Med Gunnars kusine Gerda. Hun er litt fornem.',
-    'Kontorhunden Frikadelle': 'Kontorhunden Karbonade',
-    'Dansk-svensk gårdhund. Hun hedder Frikadelle, fordi hun engang spiste tolv. På én gang.': 'Dansk-svensk gårdshund. Hun heter Karbonade fordi hun en gang spiste tolv. På én gang.',
+    'Kontorhunden Palo': 'Kontorhunden Palo',
+    'Dansk-svensk gårdhund. Palo spiste engang tolv frikadeller. På én gang.': 'Dansk-svensk gårdshund. Palo spiste en gang tolv karbonader. På én gang.',
     'Udstoppet stork': 'Utstoppet stork',
     'Den hedder Storkeline og holder øje med alt.': 'Den heter Storkeline og holder øye med alt.',
     'Radio': 'Radio',
@@ -1575,7 +1606,9 @@ const SPROG = {
     'Sat på plads — den gamle ting røg på lageret.': 'Satt på plass — den gamle tingen havnet på lageret.',
     'Sat på plads!': 'Satt på plass!',
     'Træk den til en ny plads — eller tryk på pladsen.': 'Dra den til en ny plass — eller trykk på plassen.',
-    'Vælg først en ting nedenunder.': 'Velg først en ting nedenfor.',
+    'Vælg først en ting.': 'Velg først en ting.',
+    'Træk den til en plads i rummet — eller tryk på den og vælg “Læg på lager”.': 'Dra den til en plass i rommet — eller trykk på den og velg «Legg på lager».',
+    'Træk den til en plads i rummet — eller til lageret til højre.': 'Dra den til en plass i rommet — eller til lageret til høyre.',
     'Vælg først en ting til højre.': 'Velg først en ting til høyre.',
     'Lagt på lager.': 'Lagt på lager.',
     'Chef Bo: {0}': 'Sjef Bo: {0}',
@@ -1637,6 +1670,9 @@ const SPROG = {
     'Du har klaret alle {0} dage!': 'Du har klart alle {0} dagene!',
     'Fyraften — og dagen er klaret!': 'Arbeidsdagen er slutt — og du klarte dagen!',
     'Dagen er klaret!': 'Du klarte dagen!',
+    'Dagens kunder': 'Dagens kunder',
+    'Hvad vil du nu?': 'Hva vil du gjøre nå?',
+    'Videre': 'Videre',
     'Fyraften! Tiden løb ud': 'Tiden er ute!',
     'Næsten! Prøv igen': 'Nesten! Prøv igjen',
     'Ny stjerne-rekord: {0} ★ på en dag!': 'Ny stjernerekord: {0} ★ på en dag!',
@@ -1665,6 +1701,8 @@ const SPROG = {
     'Ja, det vil jeg gerne': 'Ja, det vil jeg',
     'Nej, behold det': 'Nei, behold det',
     'Læs kunden': 'Les lappen',
+    'Sådan gør du': 'Slik gjør du',
+    'Kom i gang': 'Kom i gang',
     'Læs sedlen og kundens talebobler. Pas på: nogle skifter mening!': 'Les lappen og snakkeboblene til kunden. Pass på: noen ombestemmer seg!',
     'Udfyld kontrakten': 'Fyll ut kontrakten',
     'Navn, opgave, varighed, dato og pris.': 'Navn, oppgave, varighet, dato og pris.',
@@ -2096,7 +2134,7 @@ const AGENDA = [
   ['Chefens nye hobby', 'Jeg spiller blokfløjte nu. Jeg kan en hel sang. Den varer fire sekunder. Vil I høre den? …Senere.'],
   ['Sikkerhed på kontoret', 'Husk: Man må ikke stemple sig selv i panden. Heller ikke om fredagen.'],
   ['Kunde-ros', 'En kunde sagde, at vores kontor dufter af kanelsnegle. Det tager vi som et kompliment.'],
-  ['Frikadelles opførsel', 'Frikadelle har gemt tre kuglepenne i sin kurv. Og et stempel. Og Kajs madpakke.'],
+  ['Palos opførsel', 'Palo har gemt tre kuglepenne i sin kurv. Og et stempel. Og Kajs madpakke.'],
   ['Elevatoren', 'Vi har fået en elevator! Den kører kun til siden. Jeg har ringet til en, der ved noget om op.'],
   ['Støvsugeren', 'Støvsugeren har spist mit referat fra sidste møde. Så nu ved kun støvsugeren, hvad vi besluttede.'],
   ['Mandage', 'Jeg har skrevet til kalenderen og bedt om færre mandage. Den har ikke svaret endnu.'],
@@ -2137,9 +2175,9 @@ const AGENDA = [
     ['“Stemplet er vores ven”', 'Smukt. Jeg får tårer i overskægget.'],
     ['“Kontrakt er klogt”', 'Kontrakt er klogt! Det skal broderes på en pude.'],
     ['“Kanelsnegle til alle”', 'Det har intet med kontrakter at gøre. Det er PERFEKT.']]],
-  ['Frikadelles frikadeller', 'Hvor mange frikadeller må kontorhunden Frikadelle spise om dagen?', [
-    ['Én', 'Én frikadelle. Streng, men fair. Frikadelle kigger meget skuffet på dig.'],
-    ['Tolv', 'TOLV?! Så hedder hun snart Frikadellen-der-ikke-kan-komme-gennem-døren.'],
+  ['Palos frikadeller', 'Hvor mange frikadeller må kontorhunden Palo spise om dagen?', [
+    ['Én', 'Én frikadelle. Streng, men fair. Palo kigger meget skuffet på dig.'],
+    ['Tolv', 'TOLV?! Så kan Palo snart ikke komme gennem døren.'],
     ['Nul — hun får hundemad', 'Hundemad … Det er så fornuftigt, at jeg slet ikke vidste, det var en mulighed.']]],
   ['Ny farve på væggene', 'Vi skal male kontoret. Hvilken farve?', [
     ['Lyserød', 'Lyserød! Så passer væggene til mit hår.'],
@@ -2171,7 +2209,7 @@ const AGENDA = [
     ['Månen', 'Månen! Jeg har pakket madpakke. Og en ekstra luftboble.']]],
   ['Kontorets sang', 'Kontoret skal have sin egen sang. Hvad skal den handle om?', [
     ['Stempler', 'BAM-BAM, stempel-stempel, BAM! …Den er færdig.'],
-    ['Frikadelle', '“Frikadelle, lille hund, du er så rund” … Nej, det må vi nok ikke synge.'],
+    ['Palo', '“Palo, lille hund, du er så rund” … Nej, det må vi nok ikke synge.'],
     ['Kontrakter', 'Kon-trakt, kon-trakt, du er så smukt skrevet … Jeg græder lidt.']]],
   ['Pausegymnastik', 'Vi skal lave pausegymnastik. Hvilken øvelse?', [
     ['Stempel-hop', 'Stempel-hop! Man hopper og råber BAM. Jeg er allerede forpustet.'],
@@ -2556,7 +2594,7 @@ const SHOP = [
   { id: 'disko', name: 'Diskokugle', price: 800, desc: 'Til de helt store stempel-fester.' },
   { id: 'guldabe', name: 'Siddende guldabe', price: 900, desc: 'Ingen ved, hvorfor den er der. Alle vil have en.' },
   { id: 'akvarie', name: 'Akvarie', price: 1000, desc: 'Med Gunnars kusine Gerda. Hun er lidt fornem.' },
-  { id: 'kat', name: 'Kontorhunden Frikadelle', price: 1200, desc: 'Dansk-svensk gårdhund. Hun hedder Frikadelle, fordi hun engang spiste tolv. På én gang.' },
+  { id: 'kat', name: 'Kontorhunden Palo', price: 1200, desc: 'Dansk-svensk gårdhund. Palo spiste engang tolv frikadeller. På én gang.' },
   { id: 'stork', name: 'Udstoppet stork', price: 1500, desc: 'Den hedder Storkeline og holder øje med alt.' },
   { id: 'radio', name: 'Radio', price: 500, desc: 'Tryk på den — så spiller den kontor-hits.' },
   { id: 'yoyo', name: 'Yoyo', price: 150, desc: 'Den hopper op og ned hele dagen. Tryk på den for et trick!' },
@@ -2578,7 +2616,7 @@ const POKE = {
 const SHOP_QUOTES = [
   'Jeg har selv købt en rystekugle med en rystekugle indeni. Den ryster dobbelt!',
   'Husk: en potteplante lytter bedre end Kaj.',
-  'Frikadelle vogter mit stempel. Hun har kun slikket lidt på det.',
+  'Palo vogter mit stempel. Hun har kun slikket lidt på det.',
   'Diskokuglen er IKKE kun til fredag. Den er også til torsdag.',
   'Guldaben? Jeg har også én derhjemme. Den hedder Chef Bo 2.',
   'Storken kigger på mig. Jeg kigger tilbage. Det er en konkurrence.',
@@ -2586,7 +2624,7 @@ const SHOP_QUOTES = [
 ];
 const NOTICE = {
   lava: ['Flot lavalampe! Den bobler ligesom min mave.', 'Uh, en lavalampe! Min onkel har én fra 1970.'],
-  kat: ['Åh, en dansk-svensk gårdhund! Må jeg klø Frikadelle bag øret?', 'Hedder hun virkelig Frikadelle? Hun ser mere ud som en Frederikke.'],
+  kat: ['Åh, en dansk-svensk gårdhund! Må jeg klø Palo bag øret?', 'Hedder hun virkelig Palo? Hun ser mere ud som en Frederikke.'],
   stork: ['Er det … en udstoppet stork? Den kigger på mig.', 'Wow, en stork! Kommer den med babyer eller kontrakter?'],
   guldabe: ['Er den abe af RIGTIGT guld?!', 'Sikke en fin guldabe. Den sidder bedre end mig.'],
   tyggegummi: ['Må jeg få et tyggegummi? Bare et lille ét?', 'En tyggegummi automat! Det her er byens bedste kontor.'],
@@ -2733,7 +2771,8 @@ class Component extends DCLogic {
     } catch (e) { }
   }
 
-  startGame() { this.sfx('blip'); this.startDay(1, this.state.money); }
+  startGame() { this.clearTimers(); this.sfx('blip'); this.setState({ screen: 'howto', wipeAsk: false }); }
+  beginDay() { this.sfx('blip'); this.startDay(1, this.state.money); }
   continueGame() {
     if (this.state.cleared >= MAX_DAY) return;
     this.sfx('blip'); this.startDay(this.state.saveDay || 1, this.state.money);
@@ -2747,7 +2786,7 @@ class Component extends DCLogic {
     wipeSave();
     saveSave({ money: 0, earned: 0, owned: [], place: {}, day: 1, cleared: 0, name: this.state.playerName, contracts: 0 });
     this.setState({ contracts: 0, wipeAsk: false, money: 0, earned: 0, owned: [], place: {}, saveDay: 1, cleared: 0, day: 1, dayMoney: 0, dayStars: 0, results: [], customers: [], idx: 0 });
-    this.startDay(1, 0);
+    this.startGame();
   }
   persist(patch) {
     const s = Object.assign({}, this.state, patch);
@@ -2783,7 +2822,7 @@ class Component extends DCLogic {
     if (s.screen !== 'decorate') { this.poke(k); return; }
     if (s.decoSel) { this.placeItem(s.decoSel, k); return; }
     if (s.place[k]) { this.sfx('blip'); this.setState({ decoSel: s.place[k], decoMsg: T('Træk den til en ny plads — eller tryk på pladsen.') }); }
-    else this.setState({ decoMsg: isPhone() ? T('Vælg først en ting nedenunder.') : T('Vælg først en ting til højre.') });
+    else this.setState({ decoMsg: isPhone() ? T('Vælg først en ting.') : T('Vælg først en ting til højre.') });
   }
   storeItem(id) {
     const s = this.state; if (!id) return;
@@ -2972,7 +3011,7 @@ class Component extends DCLogic {
     const dayContracts = passed ? s.results.filter(r => r.ok).length : 0;
     const upd = {
       contracts: s.contracts + dayContracts, dayContracts,
-      screen: final ? 'finalname' : 'done', nameDraft: s.playerName || '', best, cleared, newItems, bonus: early, starRecord, final, saveDay: passed && s.day < MAX_DAY ? s.day + 1 : s.day,
+      screen: final ? 'finalname' : 'done', doneStep: 0, nameDraft: s.playerName || '', best, cleared, newItems, bonus: early, starRecord, final, saveDay: passed && s.day < MAX_DAY ? s.day + 1 : s.day,
       money: s.money + early, earned: s.earned + early, dayMoney: s.dayMoney + early, award: false
     };
     const perfect = !s.timeUp && s.results.length > 0 && s.results.every(r => r.stars === 3);
@@ -3005,7 +3044,7 @@ class Component extends DCLogic {
     const c = s.customers[s.idx] || { navn: '', t: {}, correct: { price: 0 }, service: '', duration: '', date: '', price: 0, shape: 'cirkel', body: '#ef5b93', acc: 'ingen', hello: '', closer: '' };
     const n = s.customers.length || 3;
     const goal = n * 2;
-    const inGame = s.screen !== 'title' && s.screen !== 'shop' && s.screen !== 'decorate' && s.screen !== 'finale' && s.screen !== 'finalname';
+    const inGame = s.screen !== 'title' && s.screen !== 'howto' && s.screen !== 'shop' && s.screen !== 'decorate' && s.screen !== 'finale' && s.screen !== 'finalname';
     const dayInfo = { title: s.introTitle || T('Første arbejdsdag'), tip: s.introTip };
     const dd = dayDate(s.day);
     const f = s.form;
@@ -3128,6 +3167,7 @@ class Component extends DCLogic {
       decoMsgCls: 'bubble boss sm ' + (s.decoMsg ? 'popB' : ''),
       ownedCount: s.owned.length,
       hasOwned: s.owned.length > 0, noOwned: s.owned.length === 0,
+      stored: SHOP.filter(it => owns(it.id) && !slotOf(s.place, it.id)).map(it => ({ kind: it.id, name: it.name, where: T('På lageret'), on: s.decoSel === it.id ? 'true' : 'false', cls: 'inv stored' + (s.decoSel === it.id ? ' on' : ''), pick: () => this.pickItem(it.id) })),
       inventory: SHOP.filter(it => owns(it.id)).map(it => {
         const at = slotOf(s.place, it.id), on = s.decoSel === it.id;
         return { kind: it.id, name: it.name, where: at ? SLOT_NAME[at] : T('På lageret'), on: on ? 'true' : 'false', cls: 'inv' + (on ? ' on' : '') + (at ? '' : ' stored'), pick: () => this.pickItem(it.id) };
@@ -3141,8 +3181,8 @@ class Component extends DCLogic {
       canFinale: s.cleared >= MAX_DAY && !!s.playerName,
       finNameSize: (s.playerName || '').length > 14 ? 40 : (s.playerName || '').length > 9 ? 52 : 64,
       finContracts: s.contracts || 0, finEarned: fmtKr(s.earned),
-      isTitle: s.screen === 'title', isIntro: s.screen === 'intro', isOffice: s.screen === 'office', isReview: s.screen === 'review', isDone: s.screen === 'done',
-      startGame: () => this.startGame(),
+      isTitle: s.screen === 'title', isHowto: s.screen === 'howto', canHome: inGame || s.screen === 'howto', isIntro: s.screen === 'intro', isOffice: s.screen === 'office', isReview: s.screen === 'review', isDone: s.screen === 'done',
+      startGame: () => this.startGame(), beginDay: () => this.beginDay(),
       bestText,
       introKicker: T('Dag {0} · {1} {2}. {3} · {4} kunder', s.day, dd.weekday, dd.date, dd.month, n),
       introTitle: dayInfo.title,
@@ -3216,6 +3256,8 @@ class Component extends DCLogic {
       doneTitle: passed ? ((s.final || s.day >= MAX_DAY) ? T('Du har klaret alle {0} dage!', MAX_DAY) : (s.timeUp ? T('Fyraften — og dagen er klaret!') : T('Dagen er klaret!'))) : (s.timeUp ? T('Fyraften! Tiden løb ud') : T('Næsten! Prøv igen')),
       final: !!(s.final && passed),
       doneQuote: s.doneQuote,
+      doneStep: s.doneStep || 0,
+      doneNext: () => { this.sfx('blip'); this.setState({ doneStep: Math.min(2, (this.state.doneStep || 0) + 1) }); window.scrollTo(0, 0); },
       doneMood: passed ? 'jubel' : 'glad',
       doneBoCls: passed ? 'bo-jump' : 'bo-tilt',
       doneStars: s.dayStars + ' ★',
@@ -3431,7 +3473,7 @@ ${v.inGame ? `<div class="count count-clock ${v.late ? 'late' : ''}" data-key="c
 ${v.inGame ? `<div class="count count-star" data-key="stars" aria-label="${T('Stjerner i dag')}">${ICON.star}<span class="disp">${esc(v.starsLabel)}</span></div>` : ''}
 <div class="count count-money" data-key="money" aria-label="${T('Penge i kassen')}">${ICON.coin}<span class="disp">${esc(v.moneyLabel)}</span></div>
 ${v.canShop ? `<button class="icon-btn" type="button" data-key="bag" data-on="${on(v.openShop)}" aria-label="${T('Kontorbutikken')}">${ICON.bag}</button>` : ''}
-${v.inGame ? `<button class="icon-btn" type="button" data-key="home" data-on="${on(v.goHome)}" aria-label="${T('Til forsiden')}">${ICON.home}</button>` : ''}
+${v.canHome ? `<button class="icon-btn" type="button" data-key="home" data-on="${on(v.goHome)}" aria-label="${T('Til forsiden')}">${ICON.home}</button>` : ''}
 <button class="icon-btn" type="button" data-key="mute" data-on="${on(v.toggleMute)}" aria-label="${v.muteLabel}">${v.muted ? ICON.soundOff : ICON.soundOn}</button>
 </div>
 </header>`;
@@ -3454,11 +3496,6 @@ ${!v.completed ? `<button class="btn btn-teal" type="button" data-on="${on(v.ope
 </div>
 <div class="muted-text">${esc(v.bestText)} · ${T('Spillet gemmes automatisk i browseren.')}${v.wipeAsk ? `<br><b>${T('Er du sikker på du vil starte spillet forfra? Alle dine penge og indkøbte ting forsvinder.')}</b> <button class="linkbtn" type="button" data-key="wipe-yes" data-on="${on(v.newGame)}">${T('Ja, det vil jeg gerne')}</button> · <button class="linkbtn" type="button" data-key="wipe-no" data-on="${on(v.cancelWipe)}">${T('Nej, behold det')}</button>` : ''}</div>
 <div class="langs" role="group" aria-label="Sprog / Språk">${Object.keys(SPROG_NAVN).map(l => `<button class="linkbtn${l === LANG ? ' on' : ''}" type="button" aria-pressed="${l === LANG}" data-key="lang-${l}" data-on="${on(() => setLang(l))}">${SPROG_NAVN[l]}</button>`).join('')}</div>
-<div class="howto">
-<div class="howto-card"><div class="num done static">1</div><div class="disp h3">${T('Læs kunden')}</div><div class="small">${T('Læs sedlen og kundens talebobler. Pas på: nogle skifter mening!')}</div></div>
-<div class="howto-card"><div class="num done static">2</div><div class="disp h3">${T('Udfyld kontrakten')}</div><div class="small">${T('Navn, opgave, varighed, dato og pris.')}</div></div>
-<div class="howto-card"><div class="num done static">3</div><div class="disp h3">${T('Chef Bo stempler')}</div><div class="small">${T('Godkendt giver penge og stjerner — penge giver pynt, og flest stjerner på en dag giver rekord!')}</div></div>
-</div>
 </div>
 <div class="stage card-stage title-stage" data-w="560" data-h="600"><div class="stage-in" style="width:560px;height:600px;background:#ffe0ec">
 <div style="position:absolute;left:0;right:0;bottom:0;height:150px;background:#c2185b;border-top:3px solid #1d2b3a"></div>
@@ -3470,6 +3507,21 @@ ${queue.map(q => `<div class="${q[4]}">${kundeSVG({ shape: q[0], body: q[1], acc
 </div>
 <div style="position:absolute;right:40px;bottom:20px">${ICON.mug}</div>
 </div></div>
+</div>
+</main>`;
+}
+
+/* Vises før dag 1, når man trykker "Start arbejdsdagen" (eller starter forfra) */
+function howtoHTML(v) {
+  return `<main class="screen center-screen" data-key="howto">
+<div class="howto-screen pop">
+<h2 class="disp h-big">${T('Sådan gør du')}</h2>
+<div class="howto">
+<div class="howto-card"><div class="num done static">1</div><div class="disp h3">${T('Læs kunden')}</div><div class="small">${T('Læs sedlen og kundens talebobler. Pas på: nogle skifter mening!')}</div></div>
+<div class="howto-card"><div class="num done static">2</div><div class="disp h3">${T('Udfyld kontrakten')}</div><div class="small">${T('Navn, opgave, varighed, dato og pris.')}</div></div>
+<div class="howto-card"><div class="num done static">3</div><div class="disp h3">${T('Chef Bo stempler')}</div><div class="small">${T('Godkendt giver penge og stjerner — penge giver pynt, og flest stjerner på en dag giver rekord!')}</div></div>
+</div>
+<div><button class="btn btn-go btn-big ready" type="button" data-key="howto-go" data-on="${on(v.beginDay)}">${T('Kom i gang')} ${ICON.arrow}</button></div>
 </div>
 </main>`;
 }
@@ -3646,7 +3698,7 @@ function phoneDecoHTML(v) {
   return `<main class="ph-main ph-deco" data-key="room">
 <div class="ph-room" data-key="scene">${roomHTML(v)}</div>
 <div class="${v.decoMsgCls}" data-key="decomsg">${esc(v.decoMsg)}</div>
-${v.hasOwned ? `<div class="inv-grid ph-inv" data-key="invgrid">${v.inventory.map(it => `<button class="${it.cls}" type="button" data-on="${on(it.pick)}" aria-pressed="${it.on}" aria-label="${esc(it.name + ', ' + it.where)}" data-key="inv-${it.kind}">${pyntSVG(it.kind, 60)}<div class="disp inv-name">${esc(it.name)}</div></button>`).join('')}</div>` : ''}
+${v.stored.length ? `<div class="lbl ph-stored">${T('På lageret')}</div><div class="inv-grid ph-inv" data-key="invgrid">${v.stored.map(it => `<button class="${it.cls}" type="button" data-on="${on(it.pick)}" aria-pressed="${it.on}" aria-label="${esc(it.name + ', ' + it.where)}" data-key="inv-${it.kind}">${pyntSVG(it.kind, 60)}<div class="disp inv-name">${esc(it.name)}</div></button>`).join('')}</div>` : ''}
 <div class="btn-row">
 ${v.canStore ? `<button class="btn btn-berry" type="button" data-key="store" data-on="${on(v.storeSel)}">${T('Læg på lager')}</button>` : ''}
 <button class="btn btn-teal" type="button" data-key="toshop" data-on="${on(v.openShop)}">${T('Til butikken')}</button>
@@ -3963,34 +4015,44 @@ function finaleHTML(v) {
 </main>`;
 }
 
+/* Tre korte trin, så hvert af dem kan ses uden at scrolle: resultatet, kunderne og hvad man vil nu */
 function doneHTML(v) {
-  return `<main class="screen center-screen" data-key="done">
-<div class="card done-card pop">
-<div class="done-bo">
-<div class="bubble boss tail-b" style="font-size:17px;line-height:23px">${esc(v.doneQuote)}</div>
-<div class="bo-box ${v.doneBoCls}" style="transform-origin:50% 100%">${boSVG(v.doneMood)}</div>
-</div>
-<div class="stack">
-<div class="lbl">${esc(v.dayLabel)}</div>
+  const step = v.doneStep;
+  const more = `<div class="done-more"><button class="btn btn-go btn-big ready" type="button" data-key="done-more" data-on="${on(v.doneNext)}">${T('Videre')} ${ICON.arrow}</button></div>`;
+  let part;
+  if (step === 0) part = `<div class="lbl">${esc(v.dayLabel)}</div>
 <h2 class="disp h-big">${esc(v.doneTitle)}</h2>
 <div class="stats">
 <div class="stat" style="background:#fff4c2"><div class="lbl">${T('Stjerner')}</div><div class="disp stat-num">${esc(v.doneStars)}</div></div>
 <div class="stat" style="background:#ffe0ec"><div class="lbl">${T('Dagens mål')}</div><div class="disp stat-num">${esc(v.doneGoal)}</div></div>
 <div class="stat" style="background:#d3f4f1"><div class="lbl">${T('Tjent i dag')}</div><div class="disp stat-num">${esc(v.doneMoney)}</div></div>
 </div>
+${v.timeUpText ? `<div class="timeup-note">${esc(v.timeUpText)}</div>` : ''}
+${v.bonusText ? `<div class="bonus-note pop d1">${esc(v.bonusText)}</div>` : ''}
+${more}`;
+  else if (step === 1) part = `<h2 class="disp h-big">${T('Dagens kunder')}</h2>
+<div class="stack-tight results">${v.resultRows.map(r => `<div class="result-row"><div class="disp" style="font-size:18px;font-weight:600;flex-grow:1">${esc(r.navn)}</div><div class="small strong">${esc(r.text)}</div><div class="disp" style="font-size:18px;font-weight:700;min-width:60px;text-align:right">${esc(r.stars)}</div></div>`).join('')}</div>
+${v.doneRecord ? `<div class="record-note pop d2">🏆 ${esc(v.doneRecord)}</div>` : ''}
+${v.doneRecord ? '' : `<div class="muted-text">${esc(v.bestText)}</div>`}
+${more}`;
+  else part = `<h2 class="disp h-big">${T('Hvad vil du nu?')}</h2>
+${v.showAward ? `<div class="award pop d2">${T('Chef Bo har hængt et Månedens medarbejder-skilt op på dit kontor!')}</div>` : ''}
+${v.showNew ? `<div class="new-items pop d2"><div class="disp new-title">${T('Nye varer i butikken!')}</div><div class="new-row">${v.newItems.map(it => `<div class="new-item">${pyntSVG(it.kind, 54)}<span>${esc(it.name)}</span></div>`).join('')}</div></div>` : ''}
 <div class="btn-row">
 ${v.donePassed && !v.final ? `<button class="btn btn-go btn-big ready" type="button" data-on="${on(v.nextDay)}">${esc(v.nextDayLabel)} ${ICON.arrow}</button>` : ''}
 ${v.final ? `<button class="btn btn-go btn-big ready" type="button" data-on="${on(v.openDecorate)}">${T('Indret dit færdige kontor')}</button>` : `<button class="${v.retryDayCls}" type="button" data-on="${on(v.retryDay)}">${T('Prøv dagen igen')}</button>`}
 <button class="btn btn-teal" type="button" data-on="${on(v.openShop)}">${T('Gå i butikken')}</button>
 <button class="btn" type="button" data-on="${on(v.goHome)}">${T('Til forsiden')}</button>
+</div>`;
+  return `<main class="screen center-screen" data-key="done">
+<div class="card done-card pop${step ? ' later' : ''}">
+<div class="done-bo">
+<div class="bubble boss tail-b" style="font-size:17px;line-height:23px">${esc(v.doneQuote)}</div>
+<div class="bo-box ${v.doneBoCls}" style="transform-origin:50% 100%">${boSVG(v.doneMood)}</div>
 </div>
-<div class="stack-tight">${v.resultRows.map(r => `<div class="result-row"><div class="disp" style="font-size:18px;font-weight:600;flex-grow:1">${esc(r.navn)}</div><div class="small strong">${esc(r.text)}</div><div class="disp" style="font-size:18px;font-weight:700;min-width:60px;text-align:right">${esc(r.stars)}</div></div>`).join('')}</div>
-${v.timeUpText ? `<div class="timeup-note">${esc(v.timeUpText)}</div>` : ''}
-${v.bonusText ? `<div class="bonus-note pop d1">${esc(v.bonusText)}</div>` : ''}
-${v.doneRecord ? `<div class="record-note pop d2">🏆 ${esc(v.doneRecord)}</div>` : ''}
-${v.showAward ? `<div class="award pop d2">${T('Chef Bo har hængt et Månedens medarbejder-skilt op på dit kontor!')}</div>` : ''}
-${v.showNew ? `<div class="new-items pop d2"><div class="disp new-title">${T('Nye varer i butikken!')}</div><div class="new-row">${v.newItems.map(it => `<div class="new-item">${pyntSVG(it.kind, 54)}<span>${esc(it.name)}</span></div>`).join('')}</div><button class="btn btn-teal btn-small" type="button" data-on="${on(v.openShop)}">${T('Se de nye varer')}</button></div>` : ''}
-<div class="muted-text">${esc(v.bestText)}</div>
+<div class="stack" data-key="done-${step}">
+${part}
+<div class="done-dots" aria-hidden="true">${[0, 1, 2].map(i => `<i class="${i === step ? 'on' : ''}"></i>`).join('')}</div>
 </div>
 </div>
 ${v.final ? confettiHTML(true) : (v.donePassed ? confettiHTML() : '')}
@@ -4088,6 +4150,7 @@ function render() {
   const ph = isPhone(), fixed = ph && (v.showRoom || v.isReview);
   let body;
   if (v.isTitle) body = titleHTML(v);
+  else if (v.isHowto) body = howtoHTML(v);
   else if (v.isIntro) body = introHTML(v);
   else if (v.showRoom) body = !ph ? officeHTML(v) : v.isOffice ? phoneOfficeHTML(v) : phoneDecoHTML(v);
   else if (v.isReview) body = ph ? phoneReviewHTML(v) : reviewHTML(v);
@@ -4180,7 +4243,7 @@ function dragDrop(e) {
     game.storeItem(d.id);
   } else {
     game.sfx('blip');
-    game.setState({ decoMsg: isPhone() ? 'Træk den til en plads i rummet — eller til dine ting nedenunder.' : 'Træk den til en plads i rummet — eller til lageret til højre.' });
+    game.setState({ decoMsg: isPhone() ? T('Træk den til en plads i rummet — eller tryk på den og vælg “Læg på lager”.') : T('Træk den til en plads i rummet — eller til lageret til højre.') });
   }
 }
 document.addEventListener('pointerup', dragDrop);
