@@ -1404,7 +1404,7 @@ const SPROG = {
     'Er den abe af RIGTIGT guld?!': 'Er den apen av EKTE gull?!',
     'Sikke en fin guldabe. Den sidder bedre end mig.': 'For en fin gullape. Den sitter bedre enn meg.',
     'Må jeg få et tyggegummi? Bare et lille ét?': 'Kan jeg få en tyggis? Bare en liten en?',
-    'En tyggegummi automat! Det her er byens bedste kontor.': 'En tyggisautomat! Dette er byens beste kontor.',
+    'En tyggegummiautomat! Det her er byens bedste kontor.': 'En tyggisautomat! Dette er byens beste kontor.',
     'Hvorfor hænger der en fisk på væggen? …Jeg kan godt lide den.': 'Hvorfor henger det en fisk på veggen? …Jeg liker den.',
     'Flot fladfisk! Den har begge øjne på samme side.': 'Fin flatfisk! Den har begge øynene på samme side.',
     '“Verdens bedste kollega”? Det tror jeg gerne!': '«Verdens beste kollega»? Det tror jeg på!',
@@ -1526,7 +1526,7 @@ const SPROG = {
     'Kukkuk! Den siger det hver time. Og nogle gange bare for sjov.': 'Ko-ko! Det sier det hver time. Og noen ganger bare for gøy.',
     'Lavalampe': 'Lavalampe',
     'Bobler i slowmotion. Meget retro.': 'Bobler i sakte film. Veldig retro.',
-    'Tyggegummi automat': 'Tyggisautomat',
+    'Tyggegummiautomat': 'Tyggisautomat',
     'Én kugle for hver godkendt kontrakt. Eller to.': 'Én kule for hver godkjent kontrakt. Eller to.',
     'Neonskilt': 'Neonskilt',
     'Et lyserødt skilt, der siger STEMPEL! Det summer hyggeligt.': 'Et rosa skilt som sier STEMPEL! Det summer koselig.',
@@ -2589,7 +2589,7 @@ const SHOP = [
   { id: 'fladfisk', name: 'Lakeret fladfisk', price: 350, desc: 'Til væggen. Begge øjne på samme side — meget moderne.' },
   { id: 'kukur', name: 'Kukur', price: 400, desc: 'Kukkuk! Den siger det hver time. Og nogle gange bare for sjov.' },
   { id: 'lava', name: 'Lavalampe', price: 450, desc: 'Bobler i slowmotion. Meget retro.' },
-  { id: 'tyggegummi', name: 'Tyggegummi automat', price: 600, desc: 'Én kugle for hver godkendt kontrakt. Eller to.' },
+  { id: 'tyggegummi', name: 'Tyggegummiautomat', price: 600, desc: 'Én kugle for hver godkendt kontrakt. Eller to.' },
   { id: 'neon', name: 'Neonskilt', price: 700, desc: 'Et lyserødt skilt, der siger STEMPEL! Det summer hyggeligt.' },
   { id: 'disko', name: 'Diskokugle', price: 800, desc: 'Til de helt store stempel-fester.' },
   { id: 'guldabe', name: 'Siddende guldabe', price: 900, desc: 'Ingen ved, hvorfor den er der. Alle vil have en.' },
@@ -2627,7 +2627,7 @@ const NOTICE = {
   kat: ['Åh, en dansk-svensk gårdhund! Må jeg klø Palo bag øret?', 'Hedder hun virkelig Palo? Hun ser mere ud som en Frederikke.'],
   stork: ['Er det … en udstoppet stork? Den kigger på mig.', 'Wow, en stork! Kommer den med babyer eller kontrakter?'],
   guldabe: ['Er den abe af RIGTIGT guld?!', 'Sikke en fin guldabe. Den sidder bedre end mig.'],
-  tyggegummi: ['Må jeg få et tyggegummi? Bare et lille ét?', 'En tyggegummi automat! Det her er byens bedste kontor.'],
+  tyggegummi: ['Må jeg få et tyggegummi? Bare et lille ét?', 'En tyggegummiautomat! Det her er byens bedste kontor.'],
   fladfisk: ['Hvorfor hænger der en fisk på væggen? …Jeg kan godt lide den.', 'Flot fladfisk! Den har begge øjne på samme side.'],
   kop: ['“Verdens bedste kollega”? Det tror jeg gerne!', 'Fin kop! Er der kakao i?'],
   vaerdier: ['P.A.P.I.R.? Hvad står P for? …Passion? Nå.', 'Jeg har læst jeres værdier. Jeg forstod ikke ét ord.'],
@@ -2951,8 +2951,9 @@ class Component extends DCLogic {
   next() {
     this.sfx('blip');
     const s = this.state;
-    if (s.clock >= DAY_MIN) return this.timeUp();
+    /* Er alle betjent, er dagen bare slut — også selv om klokken nåede 16 undervejs */
     if (s.idx + 1 >= s.customers.length) return this.finishDay();
+    if (s.clock >= DAY_MIN) return this.timeUp();
     const ev = this.maybeEvent();
     if (ev) { this.clearTimers(); this.setState({ screen: 'event', event: ev, giftDone: s.giftDone || ev.kind === 'gift', meetingDone: s.meetingDone || ev.kind === 'meeting' }); this.sfx(ev.kind === 'gift' ? 'ding' : 'kuk'); return; }
     this.startCustomer(s.idx + 1);
