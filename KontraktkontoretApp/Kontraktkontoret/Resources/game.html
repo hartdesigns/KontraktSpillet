@@ -818,10 +818,27 @@ button.vote-opt{display:block;width:100%;text-align:left;font-family:inherit;cur
   .h-big{font-size:30px}
   .event-art .bo-box{max-width:150px}
   .food{margin-top:-30px}
-  .meeting-card{padding:14px;gap:14px}
-  .whiteboard{padding:14px 16px;min-height:0}
-  .meeting-bottom{grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:start}
-  .meeting-bottom .btn-big{width:100%;padding:8px 10px;font-size:18px;line-height:21px}
+  /* Mødet fylder hele skærmen. --ms er tekstens størrelse, som fitMeeting() sætter, så alt lige kan være der */
+  .ph-meeting{padding:12px 19px 17px 14px}
+  .ph-meeting .meeting-card{flex:1 0 auto;padding:14px;gap:14px}
+  .ph-meeting .whiteboard{flex:1 0 auto;min-height:0;padding:14px 18px;display:flex;flex-direction:column}
+  .ph-meeting .whiteboard > .pop{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center}
+  .ph-meeting .whiteboard svg{flex:1 0 90px;width:100%;height:auto;min-height:0}
+  .ph-meeting .board-title{font-size:calc(26px*var(--ms,1));overflow-wrap:break-word}
+  .ph-meeting .board-sub{font-size:calc(24px*var(--ms,1))}
+  .ph-meeting .vote-list{flex:1 0 auto;gap:10px}
+  .ph-meeting .vote-opt{flex:1 0 auto;max-height:110px;display:flex;align-items:center;padding:6px 14px;font-size:calc(17px*var(--ms,1));line-height:1.25}
+  .ph-meeting .meeting-talk{display:grid;grid-template-columns:36% minmax(0,1fr);gap:16px;align-items:center;padding-right:4px}
+  .ph-meeting .bubble{font-size:calc(17px*var(--ms,1));line-height:1.3;padding:12px 14px}
+  .ph-meeting .bubble.tail-l::after{top:calc(50% - 9px)}
+  .ph-meeting .muted-text{text-align:center}
+  .ph-meeting .btn-big{width:calc(100% - 4px);min-height:64px;padding:8px 12px;line-height:25px}
+  .is-short .ph-meeting{padding-top:9px;padding-bottom:13px}
+  .is-short .ph-meeting .meeting-card{padding:11px;gap:10px}
+  .is-short .ph-meeting .whiteboard{padding:10px 14px}
+  .is-short .ph-meeting .meeting-talk{grid-template-columns:30% minmax(0,1fr)}
+  .is-short .ph-meeting .whiteboard svg{flex-basis:70px}
+  .is-short .ph-meeting .btn-big{min-height:54px;font-size:19px}
   .done-card{padding:16px;gap:14px}
   .done-bo .bo-box{max-width:120px}
   .done-card.later .done-bo{display:none}
@@ -4059,6 +4076,17 @@ ${ev.phase === 'yes' ? confettiHTML() : ''}
     btn = `<button class="btn btn-go btn-big ready" type="button" data-on="${on(v.eventDone)}">${T('Tilbage til skranken')} ${ICON.arrow}</button>`;
     boMood = 'jubel'; boCls = 'bo-jump';
   }
+  if (isPhone()) return `<main class="ph-main ph-meeting" data-key="event-meeting">
+<div class="card meeting-card pop">
+<div class="whiteboard" data-key="board-${ev.phase}-${ev.i}"><div class="pop">${board}</div></div>
+<div class="meeting-talk">
+<div class="${boCls} bo-box" style="transform-origin:50% 100%">${boSVG(boMood)}</div>
+<div class="bubble boss tail-l ${ev.i % 2 ? 'popB' : 'pop'}" data-key="mb-${ev.phase}-${ev.i}-${ev.answer ? 'a' : 'q'}">${esc(bubble)}</div>
+</div>
+<div class="muted-text">${T('Klokken er {0}. Kunderne venter …', v.clockText)}</div>
+${btn}
+</div>
+</main>`;
   return `<main class="screen center-screen" data-key="event-meeting">
 <div class="card meeting-card pop">
 <div class="whiteboard" data-key="board-${ev.phase}-${ev.i}"><div class="pop">${board}</div></div>
@@ -4350,7 +4378,18 @@ function morphChildren(from, to) {
 }
 
 /* ---------- skalering af de tegnede scener ---------- */
+/* iPhone: mødets tekst bliver så stor, som skærmen har plads til */
+function fitMeeting() {
+  const main = document.querySelector('.ph-meeting');
+  if (!main) return;
+  const boxes = [...main.querySelectorAll('.whiteboard,.vote-opt,.bubble')];
+  for (let ms = 1.5; ms > .68; ms -= .05) {
+    main.style.setProperty('--ms', ms.toFixed(2));
+    if (main.scrollHeight <= main.clientHeight && boxes.every(b => b.scrollWidth <= b.clientWidth)) break;
+  }
+}
 function fitStages() {
+  fitMeeting();
   /* iPhone: rummet fylder den højde, der er tilovers, når replikker og knapper har fået deres */
   document.querySelectorAll('.stage').forEach(st => {
     const box = st.parentElement;
@@ -4378,7 +4417,7 @@ function scheduleRender() {
 function render() {
   const v = game.renderVals();
   HANDLERS = [];
-  const ph = isPhone(), fixed = ph && (v.showRoom || v.isReview);
+  const ph = isPhone(), fixed = ph && (v.showRoom || v.isReview || (v.isEvent && v.ev.kind === 'meeting'));
   let body;
   if (v.isTitle) body = titleHTML(v);
   else if (v.isHowto) body = howtoHTML(v);
@@ -4506,6 +4545,7 @@ document.addEventListener('keydown', e => {
   if (fn) fn(e);
 });
 window.addEventListener('resize', fitStages);
+if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fitMeeting);
 
 /* ---------- iPhone: følg den synlige skærm, når tastaturet kommer frem ---------- */
 function fitViewport() {
