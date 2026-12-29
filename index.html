@@ -502,10 +502,8 @@ button.vote-opt{display:block;width:100%;text-align:left;font-family:inherit;cur
   .ph-office .stage{border-radius:18px;box-shadow:4px 4px 0 #1d2b3a}
   .ph-say{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:2px 4px 4px 0}
   .ph-say .bubble{max-width:100%;font-size:15px;line-height:19px;padding:8px 10px}
-  .ph-nav{display:flex;align-items:center;justify-content:space-between;gap:4px}
-  .ph-nav .btn{width:46px;min-height:44px;padding:0;border-radius:14px;box-shadow:2px 2px 0 #1d2b3a}
-  .ph-nav .btn svg{margin:0}
-  .ph-nav .disp{font-size:17px;font-weight:600}
+  .ph-again{width:100%;min-height:48px;padding:4px 8px;border-radius:16px;font-size:16px;line-height:18px;box-shadow:3px 3px 0 #1d2b3a}
+  .is-short .ph-again{min-height:44px;font-size:14px;line-height:16px}
   .at-name .ph-card{flex:0 0 auto}
   .ph-main .note{margin:2px 6px;max-width:none;padding:5px 14px 7px;transform:rotate(-.7deg);box-shadow:3px 3px 0 #1d2b3a}
   .ph-main .note.crumple{transform:rotate(.7deg)}
@@ -1764,8 +1762,7 @@ const SPROG = {
     'Hvordan staves kundens navn?': 'Hvordan staves navnet til kunden?',
     'For- og efternavn': 'For- og etternavn',
     'Næste felt': 'Neste felt',
-    'Forrige taleboble': 'Forrige snakkeboble',
-    'Næste taleboble': 'Neste snakkeboble',
+    'Hvad sagde du før?': 'Hva sa du før?',
     'Kundens bestillingsseddel': 'Kundens bestillingslapp',
     'Jeg vil have': 'Jeg vil ha',
     'Hvor længe': 'Hvor lenge',
@@ -3666,11 +3663,11 @@ ${kajHTML(v)}
 </main>`;
 
   const c = v.cust, t = c.t || {}, typing = v.pf === 0 && isTyping();
-  /* Alle kundens replikker: den vigtigste for feltet vises, og man kan bladre i dem alle. Skifter kunden mening, kommer det sidst */
+  /* Alle kundens replikker: den vigtigste for feltet vises, og knappen går rundt i dem alle. Skifter kunden mening, kommer det sidst */
   const alert = v.bubbles.find(b => b.cls.indexOf('alert') > -1);
   const lines = v.bubbles.filter(b => b !== alert).concat(alert || []).map(b => b.text);
   const cur = lines.includes(v.pt) ? v.pt : (v.pf === 0 && t.typo) ? c.typoLine : alert ? c.changeLine : (v.pf === 4 && t.math) ? c.mathLine : t.typo ? c.typoLine : t.math ? c.mathLine : c.hello;
-  const at = lines.indexOf(cur), isAlert = !!alert && cur === c.changeLine;
+  const prev = lines[(lines.indexOf(cur) + lines.length - 1) % lines.length], isAlert = !!alert && cur === c.changeLine;
 
   const TAB = [T('Navn'), T('Opgave'), T('Tid'), T('Start'), T('Pris')];
   const full = FIELDS.map(k => k === 'name' ? v.hasName : v.form[k] !== null);
@@ -3696,7 +3693,7 @@ ${v.signed ? `<div class="ph-sig" data-key="${v.sigKey}">${sigSVG(c.sig, v.signi
 <div class="ph-scene" data-key="scene"><div class="ph-office" data-key="office">${roomHTML(v)}</div>
 <div class="ph-say" data-key="saybox">
 <div class="bubble sm tail-l${isAlert ? ' alert' : ''}" data-key="say" aria-live="polite">${esc(cur)}</div>
-${lines.length > 1 ? `<div class="ph-nav" data-key="nav"><button class="btn" type="button" data-key="prev" aria-label="${T('Forrige taleboble')}" data-on="${on(() => v.phoneSay(lines[at - 1]))}" ${at > 0 ? '' : 'disabled'}>${ICON.back}</button><span class="disp">${at + 1}/${lines.length}</span><button class="btn${alert && !isAlert ? ' btn-berry ready' : ''}" type="button" data-key="next" aria-label="${T('Næste taleboble')}" data-on="${on(() => v.phoneSay(lines[at + 1]))}" ${at < lines.length - 1 ? '' : 'disabled'}>${ICON.arrow}</button></div>` : v.isTalking ? `<div class="small strong ph-wait" data-key="wait">${T('Kunden snakker stadig…')}</div>` : ''}
+${lines.length > 1 ? `<button class="btn ph-again" type="button" data-key="again" data-on="${on(() => v.phoneSay(prev))}">${T('Hvad sagde du før?')}</button>` : v.isTalking ? `<div class="small strong ph-wait" data-key="wait">${T('Kunden snakker stadig…')}</div>` : ''}
 </div>
 </div>
 <div class="${v.noteCls} note" data-key="note">
