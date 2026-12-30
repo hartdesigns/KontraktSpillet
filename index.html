@@ -1737,7 +1737,7 @@ const SPROG = {
     'Sikke nogle søde kunder! En af dem vinkede til mig. Eller også var det til lampen.': 'For noen hyggelige kunder! En av dem vinket til meg. Eller kanskje det var til lampen.',
     'Det var en god flok! Jeg har givet dem alle et kælenavn. Det siger vi ikke til dem.': 'Det var en fin gjeng! Jeg har gitt alle sammen et kallenavn. Det sier vi ikke til dem.',
     'Du er Månedens medarbejder! Se, jeg har hængt et skilt op. Lidt skævt.': 'Du er Månedens medarbeider! Se, jeg har hengt opp et skilt. Litt skjevt.',
-    'Psst! Der er nye varer i butikken. Jeg har prøvesiddet dem alle sammen.': 'Psst! Det er nye varer i butikken. Jeg har prøvesittet alle sammen.',
+    'Psst! Der er nye varer i butikken. Jeg ønsker mig dem alle sammen!': 'Psst! Det er nye varer i butikken. Jeg ønsker meg alle sammen!',
     'Vi prøver igen! Jeg varmer stempelpuden op imens.': 'Vi prøver igjen! Jeg varmer opp stempelputen imens.',
     'Flot kontor! Må jeg flytte ind? Jeg fylder ikke ret meget. Mest håret.': 'Flott kontor! Kan jeg flytte inn? Jeg tar ikke så mye plass. Mest håret.',
     'Jeg passer på skranken i nat. Jeg har taget min sovepose med.': 'Jeg passer på skranken i natt. Jeg har tatt med soveposen min.',
@@ -2527,7 +2527,7 @@ function doneLine(s, passed) {
     return s.day % 2 ? T('Sikke nogle søde kunder! En af dem vinkede til mig. Eller også var det til lampen.') : T('Det var en god flok! Jeg har givet dem alle et kælenavn. Det siger vi ikke til dem.');
   }
   if (s.award) return T('Du er Månedens medarbejder! Se, jeg har hængt et skilt op. Lidt skævt.');
-  if (s.newItems.length) return T('Psst! Der er nye varer i butikken. Jeg har prøvesiddet dem alle sammen.');
+  if (s.newItems.length) return T('Psst! Der er nye varer i butikken. Jeg ønsker mig dem alle sammen!');
   if (!passed) return T('Vi prøver igen! Jeg varmer stempelpuden op imens.');
   return s.day % 2 ? T('Flot kontor! Må jeg flytte ind? Jeg fylder ikke ret meget. Mest håret.') : T('Jeg passer på skranken i nat. Jeg har taget min sovepose med.');
 }
