@@ -706,6 +706,22 @@ button.vote-opt{display:block;width:100%;text-align:left;font-family:inherit;cur
   .is-low .is-typing .ph-name-main .h-big{display:none}
   .is-low .ph-name-main .fin-ask .bubble{font-size:15px;line-height:19px;padding:8px 12px}
   .ph-mission .mission-sub{margin:-4px 0 0}
+  /* Chef Bo står over boblen og fylder pladsen, der er tilovers. Er der for lidt, står figuren ved siden af */
+  .ph-intro .done-talk{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  .ph-intro .bo-box{position:relative;flex:1 0 118px;max-width:none}
+  .ph-intro .bo-box svg{position:absolute;inset:0;width:100% !important;height:100% !important}
+  .ph-intro:not(.tight) .bubble.tail-l::after{display:none}
+  .ph-intro .value-box{padding:8px 11px;font-size:14px;line-height:18px}
+  .ph-intro .muted-text{font-size:15px;line-height:20px}
+  .ph-intro.tight .done-talk{display:grid;grid-template-columns:32% minmax(0,1fr);gap:16px;align-items:center}
+  .ph-intro.tight .bo-box{height:130px}
+  .ph-intro.tight .muted-text{font-size:14px;line-height:18px}
+  .ph-intro.tighter .h-big{font-size:26px;line-height:28px}
+  .ph-intro.tighter .card{gap:8px}
+  .ph-intro.tighter .done-talk{grid-template-columns:24% minmax(0,1fr)}
+  .ph-intro.tighter .bo-box{height:96px}
+  .ph-intro.tighter .done-talk .bubble{font-size:15px;line-height:18px;padding:7px 10px}
+  .ph-intro.tightest .value-box{display:none}
   .is-short .ph-mission .mission-sub{font-size:16px;line-height:19px}
   .mission-rows{flex:1 0 auto;display:flex;flex-direction:column;gap:9px}
   .mission-row{flex:1 0 auto;max-height:104px;display:flex;align-items:center;gap:13px;padding:6px 12px;border:3px solid #1d2b3a;border-radius:16px;background:#fff4c2;font-size:17px;line-height:21px;font-weight:800}
@@ -726,6 +742,11 @@ button.vote-opt{display:block;width:100%;text-align:left;font-family:inherit;cur
 }
 @media (max-width:500px) and (max-height:790px){ .title-text{gap:12px} .title-h1{font-size:48px} .title-text .lead{line-height:1.42} }
 @media (max-width:500px) and (max-height:700px){
+  .event-art .bo-box{max-width:92px}
+  .event-art .food svg{width:88px;height:88px}
+  .center-screen{padding-top:10px;padding-bottom:12px}
+  .center-screen .intro-card{padding-block:12px}
+  .howto-screen{gap:10px}
   .ph-done{padding-top:9px;padding-bottom:13px}
   .ph-done .card{padding:10px 12px 8px;gap:8px}
   .ph-done .btn-big{min-height:52px}
@@ -4821,6 +4842,21 @@ function howtoHTML(v) {
 </main>`;
 }
 
+/* iPhone: dagens start kan ses uden at scrolle. fitDone() gør teksten mindre, hvis der mangler plads */
+function phoneIntroHTML(v) {
+  return `<main class="ph-main ph-done ph-intro" data-key="intro">
+<div class="card pop">
+<div class="lbl">${esc(v.introKicker)}</div>
+<h2 class="disp h-big">${esc(v.introTitle)}</h2>
+<div class="done-talk"><div class="bo-box bo-tilt" style="transform-origin:50% 100%">${boSVG(v.introMood)}</div>
+<div class="bubble boss tail-l">${esc(v.introTip)}</div></div>
+<div class="muted-text">${esc(v.introGoal)}</div>
+<div class="value-box"><div class="disp value-letter">${esc(v.introValue.letter)}</div><div><span class="lbl" style="display:block">${T('Dagens værdi fra P.A.P.I.R.')}</span>${esc(v.introValue.text)}</div></div>
+<button class="btn btn-go btn-big ready" type="button" data-on="${on(v.openDesk)}">${T('Åbn skranken')} ${ICON.arrow}</button>
+</div>
+</main>`;
+}
+
 function introHTML(v) {
   return `<main class="screen center-screen" data-key="intro">
 <div class="card intro-card pop">
@@ -5537,8 +5573,8 @@ function fitMeeting() {
 function fitDone() {
   const main = document.querySelector('.ph-done');
   if (!main) return;
-  main.classList.remove('tight');
-  if (!cardFits(main)) main.classList.add('tight');
+  main.classList.remove('tight', 'tighter', 'tightest');
+  for (const c of main.classList.contains('ph-intro') ? ['tight', 'tighter', 'tightest'] : ['tight']) if (!cardFits(main)) main.classList.add(c);
 }
 function fitStages() {
   fitMeeting();
@@ -5582,11 +5618,11 @@ function scheduleRender() {
 function render() {
   const v = game.renderVals();
   HANDLERS = [];
-  const ph = isPhone(), fixed = ph && (v.showRoom || v.isReview || v.isDone || v.isFinalName || v.isFinale || (v.isEvent && v.ev.kind === 'meeting'));
+  const ph = isPhone(), fixed = ph && (v.showRoom || v.isIntro || v.isReview || v.isDone || v.isFinalName || v.isFinale || (v.isEvent && v.ev.kind === 'meeting'));
   let body;
   if (v.isTitle) body = titleHTML(v);
   else if (v.isHowto) body = howtoHTML(v);
-  else if (v.isIntro) body = introHTML(v);
+  else if (v.isIntro) body = ph ? phoneIntroHTML(v) : introHTML(v);
   else if (v.showRoom) body = !ph ? officeHTML(v) : v.isOffice ? phoneOfficeHTML(v) : phoneDecoHTML(v);
   else if (v.isReview) body = ph ? phoneReviewHTML(v) : reviewHTML(v);
   else if (v.isDone) body = ph ? phoneDoneHTML(v) : doneHTML(v);
