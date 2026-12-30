@@ -3176,10 +3176,10 @@ class Component extends DCLogic {
     const c = this.state.customers[idx];
     const placed = Object.keys(this.state.place).map(k => this.state.place[k]).filter(id => NOTICE[id]);
     const notice = placed.length && Math.random() < 0.45 && !(c.t.typo && c.t.change) ? pick(NOTICE[pick(placed)]) : '';
-    this.setState({ screen: 'office', idx, notice, form: this.emptyForm(), tries: 0, talking: true, changed: false, kaj: false, kajGone: false, verdict: null, retryNote: '', revStep: 0, signed: false, signing: false, pf: -1, pt: null });
+    this.setState({ screen: 'office', idx, notice, form: this.emptyForm(), tries: 0, talking: true, changed: false, kaj: false, kajGone: false, kajWaits: false, verdict: null, retryNote: '', revStep: 0, signed: false, signing: false, pf: -1, pt: null });
     this.sfx('walk');
     let done = 1600;
-    if (c.t.kaj) { this.later(2600, () => { this.setState({ kaj: true }); this.sfx('ding'); }); done = Math.max(done, 3000); }
+    if (c.t.kaj) { this.later(2600, () => this.kajIn()); done = Math.max(done, 3000); }
     if (c.t.change) { this.later(4300, () => { this.setState({ changed: true, pt: c.changeLine }); this.sfx('ding'); }); done = Math.max(done, 4700); }
     this.later(done, () => this.setState({ talking: false }));
   }
@@ -3190,7 +3190,14 @@ class Component extends DCLogic {
     if (isPhone()) this.later(260, () => { if (this.state.screen === 'office' && this.state.pf === at) this.phoneNext(); });
   }
   /* iPhone: pf = -1 kunden kommer ind · 0–4 ét felt ad gangen · 5 hele kontrakten. pt = valgt replik */
+  /* På iPhone venter Kaj, til man er gået videre til kontrakten — ellers dækker han kunden, mens man læser */
+  kajIn() {
+    const s = this.state;
+    if (isPhone() && s.pf < 0) { this.setState({ kajWaits: true }); return; }
+    this.setState({ kaj: true, kajWaits: false }); this.sfx('ding');
+  }
   phoneGo(i) {
+    if (this.state.kajWaits) { this.setState({ kajWaits: false }); this.later(900, () => { if (this.state.screen === 'office') this.kajIn(); }); }
     const a = document.activeElement;
     if (a && a.id === 'kunde-navn') a.blur();
     this.setState({ pf: i, pt: null });
