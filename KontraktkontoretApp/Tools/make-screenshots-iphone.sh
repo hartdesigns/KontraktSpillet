@@ -3,6 +3,7 @@
 #
 #   Tools/make-screenshots-iphone.sh                        iPhone 6,9", dansk  → Screenshots/iphone-69-*.png
 #   SPROG=no Tools/make-screenshots-iphone.sh               iPhone 6,9", norsk  → Screenshots/no/iphone-69-*.png
+#   SPROG=sv Tools/make-screenshots-iphone.sh               iPhone 6,9", svensk → Screenshots/sv/iphone-69-*.png
 #   SPROG=no ENHED=ipad-13 Tools/make-screenshots-iphone.sh iPad 13" (eller ipad-11)
 #
 # Bygger appen, laver en demo-kopi pr. scene (samme app, men game.html får et
@@ -21,7 +22,7 @@ case $ENHED in
   ipad-11) TYPE=iPad-Pro-11-inch-M5-12GB; SIZE="2388 1668";;
   ipad-13) TYPE=iPad-Pro-13-inch-M5-12GB; SIZE="2732 2048";;
 esac
-case $SPROG in no) LANGS="nb da"; LOC=nb_NO;; *) LANGS=da; LOC=da_DK;; esac
+case $SPROG in no) LANGS="nb da"; LOC=nb_NO;; sv) LANGS="sv da"; LOC=sv_SE;; *) LANGS=da; LOC=da_DK;; esac
 BUNDLE=dk.hartdesigns.kontraktkontoret
 SCENES="${*:-1-titel 2-kunde 3-kontrakt 4-stempel 5-butik 6-indret}"   # eller kun de scener, der gives som argumenter
 WORK=$(mktemp -d); SIM=
