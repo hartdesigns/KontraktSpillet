@@ -677,6 +677,7 @@ button.vote-opt{display:block;width:100%;text-align:left;font-family:inherit;cur
 .mission{flex:1 1 420px;padding:14px 20px;border:3px solid #1d2b3a;border-radius:20px;background:#fff4c2;box-shadow:6px 6px 0 #1d2b3a;transform:rotate(-1deg)}
 .mission-kicker{font-size:13px;font-weight:800;letter-spacing:.1em;color:#c2185b}
 .mission-title{font-size:clamp(20px,2.4vw,24px);line-height:1.2;font-weight:700;margin:2px 0 8px}
+.mission-sub{font-size:17px;line-height:22px;font-weight:700;margin-bottom:6px}
 .mission-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 16px;font-size:16px;font-weight:800}
 .fin-buttons{flex:1 1 300px;display:flex;flex-wrap:wrap;gap:12px}
 .name-card{width:100%;max-width:760px;padding:clamp(20px,4vw,34px);display:grid;gap:22px;align-items:center}
@@ -920,6 +921,8 @@ button.vote-opt{display:block;width:100%;text-align:left;font-family:inherit;cur
   .is-typing .ph-name-main .fin-ask{flex:0 0 auto}
   .is-low .is-typing .ph-name-main .h-big{display:none}
   .is-low .ph-name-main .fin-ask .bubble{font-size:15px;line-height:19px;padding:8px 12px}
+  .ph-mission .mission-sub{margin:-4px 0 0}
+  .is-short .ph-mission .mission-sub{font-size:16px;line-height:19px}
   .mission-rows{flex:1 0 auto;display:flex;flex-direction:column;gap:9px}
   .mission-row{flex:1 0 auto;max-height:104px;display:flex;align-items:center;gap:13px;padding:6px 12px;border:3px solid #1d2b3a;border-radius:16px;background:#fff4c2;font-size:17px;line-height:21px;font-weight:800}
   .mission-row:nth-child(2){background:#ffe0ec}
@@ -929,7 +932,7 @@ button.vote-opt{display:block;width:100%;text-align:left;font-family:inherit;cur
   .ph-mission.tight .done-talk{display:none}
   .ph-mission .btn-row{grid-template-columns:1.4fr 1fr}
   .ph-mission .btn-row .btn{padding:4px 5px}
-  .ph-mission .done-talk{flex:0 0 auto;grid-template-columns:34% minmax(0,1fr)}
+  .ph-mission .done-talk{flex:0 0 auto;grid-template-columns:25% minmax(0,1fr)}
   .is-short .mission-rows{gap:6px}
   .is-short .mission-row{padding:3px 10px;font-size:15px;line-height:18px}
   .is-short .mission-row svg{width:38px;height:38px}
@@ -2106,7 +2109,8 @@ const SPROG = {
     'BOOM!': 'BOOM!',
     'Det er mig!': 'Det er meg!',
     'DIN NÆSTE MISSION': 'DITT NESTE OPPDRAG',
-    'Åbn Kontraktkontoret derhjemme!': 'Åpne Kontraktkontoret hjemme!',
+    'Åbn dit eget kontraktkontor!': 'Åpne ditt eget kontraktkontor!',
+    'Leg videre derhjemme. Du skal bruge:': 'Lek videre hjemme. Du trenger:',
     '✓ Papir og en blyant': '✓ Papir og en blyant',
     '✓ Et stempel (eller et viskelæder, der lader som om)': '✓ Et stempel (eller et viskelær som later som)',
     '✓ Kunder: familie, venner eller naboer — de ved det bare ikke endnu!': '✓ Kunder: familie, venner eller naboer — de vet det bare ikke ennå!',
@@ -3255,7 +3259,8 @@ const SPROG = {
     'BOOM!': 'BOOM!',
     'Det er mig!': 'Det är jag!',
     'DIN NÆSTE MISSION': 'DITT NÄSTA UPPDRAG',
-    'Åbn Kontraktkontoret derhjemme!': 'Öppna Kontraktskontoret hemma!',
+    'Åbn dit eget kontraktkontor!': 'Öppna ditt eget kontraktskontor!',
+    'Leg videre derhjemme. Du skal bruge:': 'Lek vidare hemma. Du behöver:',
     '✓ Papir og en blyant': '✓ Papper och en penna',
     '✓ Et stempel (eller et viskelæder, der lader som om)': '✓ En stämpel (eller ett suddgummi som låtsas)',
     '✓ Kunder: familie, venner eller naboer — de ved det bare ikke endnu!': '✓ Kunder: familj, vänner eller grannar — de vet det bara inte än!',
@@ -5529,7 +5534,8 @@ ${ph ? `</div>
 </main>` : `<div class="fin-bottom">
 <div class="mission">
 <div class="mission-kicker">${T('DIN NÆSTE MISSION')}</div>
-<div class="disp mission-title">${T('Åbn Kontraktkontoret derhjemme!')}</div>
+<div class="disp mission-title">${T('Åbn dit eget kontraktkontor!')}</div>
+<div class="mission-sub">${T('Leg videre derhjemme. Du skal bruge:')}</div>
 <div class="mission-list">
 <div>${T('✓ Papir og en blyant')}</div><div>${T('✓ Et stempel (eller et viskelæder, der lader som om)')}</div>
 <div>${T('✓ Kunder: familie, venner eller naboer — de ved det bare ikke endnu!')}</div><div>${T('✓ En chef — og det er dig!')}</div>
@@ -5568,7 +5574,8 @@ function phoneMissionHTML(v) {
   return `<main class="ph-main ph-done ph-mission" data-key="mission">
 <div class="card pop">
 <div class="mission-kicker">${T('DIN NÆSTE MISSION')}</div>
-<h2 class="disp h-big">${T('Åbn Kontraktkontoret derhjemme!')}</h2>
+<h2 class="disp h-big">${T('Åbn dit eget kontraktkontor!')}</h2>
+<div class="mission-sub">${T('Leg videre derhjemme. Du skal bruge:')}</div>
 <div class="mission-rows">${list.map((t, i) => `<div class="mission-row"><svg viewBox="0 0 64 64" aria-hidden="true">${MISSION_ART[i]}</svg><span>${esc(t.replace('✓ ', ''))}</span></div>`).join('')}</div>
 <div class="done-talk"><div class="bo-box bo-tilt" style="transform-origin:50% 100%">${boSVG('jubel')}</div>
 <div class="bubble boss tail-l pop">${T('Prøvetiden er SLUT! Du er ansat. For altid!')}</div></div>
