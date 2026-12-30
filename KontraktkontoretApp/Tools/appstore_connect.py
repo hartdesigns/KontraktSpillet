@@ -13,6 +13,7 @@ Brug:
   python3 Tools/appstore_connect.py check     # vis appens status (ændrer intet)
   python3 Tools/appstore_connect.py setup     # fyld alle metadata ud (idempotent)
   python3 Tools/appstore_connect.py norsk     # fyld den norske side ud (først når spillet på norsk er klar)
+  python3 Tools/appstore_connect.py svensk    # fyld den svenske side ud
   python3 Tools/appstore_connect.py submit    # tilknyt build + indsend til review
   python3 Tools/appstore_connect.py submit --send   # …og send den faktiske review-submission
 """
@@ -97,23 +98,65 @@ PERFEKT FOR BARN:
 Godt jobbet, medarbeider!""",
 }
 
+# ---------------------------------------------------------------------------
+# Svensk — bruges kun af kommandoen "svensk"
+# ---------------------------------------------------------------------------
+SVENSK = {
+    "locale": "sv",
+    "name": "Kontraktskontoret: Lässpel",
+    "subtitle": "Roligt kontorsspel för barn",
+    "keywords": "läsa,läsning,lästräning,lära,svenska,kontrakt,stämpel,chef,skola,jobb,lek,rollspel,räkna,stava",
+    "promo": "Ditt allra första jobb! Lyssna på kunderna, fyll i kontrakt och få dem stämplade av den lite tokiga chefen Bo.",
+    "description": """Ett roligt lässpel på svenska — utan reklam och utan köp!
+
+Har du någonsin drömt om att jobba på ett kontor? På Kontraktskontoret får du ditt allra första riktiga jobb!
+
+Du är den nya medarbetaren på ett litet kontor där allt handlar om papper. Kunderna kommer förbi med var sitt ärende, och ditt jobb är att läsa deras lapp, fylla i kontraktet helt rätt — och sedan vänta spänt på att chefen Bo slår ner sin stora stämpel.
+
+SÅ HÄR GÅR DET TILL:
+• Läs lappen och pratbubblorna NOGA. Särskilt när kunden plötsligt ändrar sig!
+• Fyll i kontraktet med rätt namn, uppdrag, tid, datum och pris.
+• Chefen Bo granskar alltihop med läsglasögonen på.
+• GODKÄNT ger pengar och stjärnor — och för pengarna får du pynt.
+• I kontorsbutiken kan du köpa kaktusar, affischer, lavalampor och mycket mer till ditt kontor.
+
+Varje dag kommer det nya kunder — och de blir allt kinkigare. Hur långt kommer du?
+
+PERFEKT FÖR BARN:
+• Tränar läsning, koncentration och tålamod — på ett roligt och lugnt sätt.
+• 100 % offline: ingen internetuppkoppling, ingen reklam, inga köp, ingen chatt. Allt innehåll följer med appen.
+• Inga riktiga förlorare: Det är aldrig någon som förlorar — det finns bara fler kunder att hjälpa.
+
+Bra jobbat, medarbetare!""",
+}
+
 URL = "https://hartdesigns.github.io/KontraktSpillet/"
 PRIVACY_URL = URL + "privatliv.html"
-# "Nyt i denne version" (1.1.0)
-WHATS_NEW = """Nu også på iPhone!
+# "Nyt i denne version" (1.1.1)
+WHATS_NEW = """Nye skærme, ny slutning og nyt sprog!
 
-• Spil Kontraktkontoret på både iPhone og iPad.
-• Møderne med Chef Bo har fået mange nye emner og afstemninger.
-• Spillet findes nu også på norsk. Skift sprog på forsiden.
-• Forsiden og dagens resultat er kortere og nemmere at læse.
+• Når dagen er klaret, venter Chef Bo, dagens kunder og dine stjerner på dig.
+• Finalen er lavet om: Få dit eget diplom og en mission, du kan lege videre med derhjemme.
+• Glemte du, hvad kunden sagde? Tryk på “Hvad sagde du før?”.
+• Kunder, møder og kontor fylder mere på iPhone, og du slipper for at scrolle.
+• Spillet findes nu også på svensk. Skift sprog på forsiden.
 • En masse små rettelser."""
-WHATS_NEW_NO = """Nå på norsk — og på iPhone!
+WHATS_NEW_NO = """Nye skjermer, ny slutt og nytt språk!
 
-• Hele spillet er på norsk. Du kan bytte språk på forsiden.
-• Spill Kontraktkontoret på både iPhone og iPad.
-• Møtene med Sjef Bo har fått mange nye temaer og avstemninger.
-• Forsiden og resultatet for dagen er kortere og lettere å lese.
+• Når arbeidsdagen er over, venter Sjef Bo, dagens kunder og stjernene dine på deg.
+• Finalen er laget på nytt: Få ditt eget diplom og et oppdrag du kan leke videre med hjemme.
+• Glemte du hva kunden sa? Trykk på «Hva sa du før?».
+• Kunder, møter og kontor fyller mer på iPhone, og du slipper å bla nedover.
+• Spillet finnes nå også på svensk. Bytt språk på forsiden.
 • Masse små forbedringer."""
+WHATS_NEW_SV = """Nu på svenska!
+
+• Hela spelet finns på svenska. Du kan byta språk på startsidan.
+• När dagen är klar väntar chefen Bo, dagens kunder och dina stjärnor på dig.
+• Ny final: Få ett eget diplom och ett uppdrag som du kan leka vidare med hemma.
+• Glömde du vad kunden sa? Tryck på ”Vad sa du nyss?”.
+• Kunder, möten och kontor får mer plats på iPhone, och du slipper scrolla.
+• Massor av små förbättringar."""
 
 REVIEW_NOTES = """Single-player, fully offline office game for kids. The player reads a customer's order, fills in a contract with the correct details, and the office boss stamps it. The app is 100% offline: no network access, no ads, no in-app purchases, no social features, no sign-in. Progress is saved on the device. Nothing to configure — just start playing.
 
@@ -500,6 +543,10 @@ def do_screenshots(api, loc_id, shots=SCREENSHOTS, sub=""):
             continue
         sid = sset["id"]
 
+        # En ny version arver de gamle billeder: fjern dem, så sættet kun får de nye (højst 10 pr. sæt)
+        for old in get_one(api, f"/appScreenshotSets/{sid}/appScreenshots") or []:
+            api.step(f"fjern gammelt billede {old['attributes'].get('fileName')}", "DELETE", f"/appScreenshots/{old['id']}")
+
         for f in fs:
             path = os.path.join(shot_dir, f)
             size = os.path.getsize(path)
@@ -654,8 +701,8 @@ def submit(api, send=False):
     api.summary()
 
 
-def norsk(api):
-    """Norsk side i App Store: navn, undertitel, søgeord og beskrivelse. Sender ikke noget til review."""
+def side(api, sprog, tekst, nyt, mappe):
+    """Norsk eller svensk side i App Store: navn, undertitel, søgeord, beskrivelse og billeder. Sender ikke noget til review."""
     app = find_app(api)
     version = get_version(api, app["id"]) if app else None
     if not version:
@@ -669,22 +716,22 @@ def norsk(api):
         return api.summary()
     for what, kind, parent, attrs in (
         ("navn + undertitel", "appInfoLocalizations", ("appInfo", "appInfos", info["id"]),
-         {"name": NORSK["name"], "subtitle": NORSK["subtitle"], "privacyPolicyUrl": PRIVACY_URL}),
+         {"name": tekst["name"], "subtitle": tekst["subtitle"], "privacyPolicyUrl": PRIVACY_URL}),
         ("beskrivelse, søgeord og markedsføring", "appStoreVersionLocalizations", ("appStoreVersion", "appStoreVersions", version["id"]),
-         {"description": NORSK["description"], "keywords": NORSK["keywords"], "promotionalText": NORSK["promo"],
-          "supportUrl": URL, "whatsNew": WHATS_NEW_NO}),
+         {"description": tekst["description"], "keywords": tekst["keywords"], "promotionalText": tekst["promo"],
+          "supportUrl": URL, "whatsNew": nyt}),
     ):
         rel, ptype, pid = parent
-        found = next((l for l in get_one(api, f"/{ptype}/{pid}/{kind}") or [] if l["attributes"].get("locale") == NORSK["locale"]), None)
+        found = next((l for l in get_one(api, f"/{ptype}/{pid}/{kind}") or [] if l["attributes"].get("locale") == tekst["locale"]), None)
         if found:
-            api.step("norsk " + what, "PATCH", f"/{kind}/{found['id']}",
+            api.step(sprog + " " + what, "PATCH", f"/{kind}/{found['id']}",
                      {"data": {"type": kind, "id": found["id"], "attributes": attrs}})
         else:
-            api.step("norsk " + what, "POST", f"/{kind}",
-                     {"data": {"type": kind, "attributes": dict(attrs, locale=NORSK["locale"]),
+            api.step(sprog + " " + what, "POST", f"/{kind}",
+                     {"data": {"type": kind, "attributes": dict(attrs, locale=tekst["locale"]),
                                "relationships": {rel: {"data": {"type": ptype, "id": pid}}}}})
     vlocs = get_one(api, f"/appStoreVersions/{version['id']}/appStoreVersionLocalizations") or []
-    do_screenshots(api, next((l["id"] for l in vlocs if l["attributes"].get("locale") == NORSK["locale"]), None), SCREENSHOTS, "no")
+    do_screenshots(api, next((l["id"] for l in vlocs if l["attributes"].get("locale") == tekst["locale"]), None), SCREENSHOTS, mappe)
     api.summary()
 
 
@@ -725,7 +772,9 @@ def main():
     elif mode == "setup":
         setup(api)
     elif mode == "norsk":
-        norsk(api)
+        side(api, "norsk", NORSK, WHATS_NEW_NO, "no")
+    elif mode == "svensk":
+        side(api, "svensk", SVENSK, WHATS_NEW_SV, "sv")
     elif mode == "submit":
         submit(api, send="--send" in sys.argv)
     else:

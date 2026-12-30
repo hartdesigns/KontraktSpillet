@@ -792,6 +792,7 @@ button.vote-opt{display:block;width:100%;text-align:left;font-family:inherit;cur
   .ph-review .paper-head{padding-bottom:6px;margin-bottom:2px}
   .ph-review .paper-row{min-height:40px;padding:0 6px}
   .ph-review .paper-lbl{width:84px}
+  .ph-review .paper-lbl:lang(sv){width:100px}
   .ph-review .paper-sig{padding-top:2px}
   .ph-review .paper-sig svg{height:44px;max-width:180px}
   .ph-review.shake .paper-sig{display:none}
@@ -922,6 +923,22 @@ button.vote-opt{display:block;width:100%;text-align:left;font-family:inherit;cur
   .is-low .is-typing .ph-name-main .h-big{display:none}
   .is-low .ph-name-main .fin-ask .bubble{font-size:15px;line-height:19px;padding:8px 12px}
   .ph-mission .mission-sub{margin:-4px 0 0}
+  /* Chef Bo står over boblen og fylder pladsen, der er tilovers. Er der for lidt, står figuren ved siden af */
+  .ph-intro .done-talk{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  .ph-intro .bo-box{position:relative;flex:1 0 118px;max-width:none}
+  .ph-intro .bo-box svg{position:absolute;inset:0;width:100% !important;height:100% !important}
+  .ph-intro:not(.tight) .bubble.tail-l::after{display:none}
+  .ph-intro .value-box{padding:8px 11px;font-size:14px;line-height:18px}
+  .ph-intro .muted-text{font-size:15px;line-height:20px}
+  .ph-intro.tight .done-talk{display:grid;grid-template-columns:32% minmax(0,1fr);gap:16px;align-items:center}
+  .ph-intro.tight .bo-box{height:130px}
+  .ph-intro.tight .muted-text{font-size:14px;line-height:18px}
+  .ph-intro.tighter .h-big{font-size:26px;line-height:28px}
+  .ph-intro.tighter .card{gap:8px}
+  .ph-intro.tighter .done-talk{grid-template-columns:24% minmax(0,1fr)}
+  .ph-intro.tighter .bo-box{height:96px}
+  .ph-intro.tighter .done-talk .bubble{font-size:15px;line-height:18px;padding:7px 10px}
+  .ph-intro.tightest .value-box{display:none}
   .is-short .ph-mission .mission-sub{font-size:16px;line-height:19px}
   .mission-rows{flex:1 0 auto;display:flex;flex-direction:column;gap:9px}
   .mission-row{flex:1 0 auto;max-height:104px;display:flex;align-items:center;gap:13px;padding:6px 12px;border:3px solid #1d2b3a;border-radius:16px;background:#fff4c2;font-size:17px;line-height:21px;font-weight:800}
@@ -942,6 +959,11 @@ button.vote-opt{display:block;width:100%;text-align:left;font-family:inherit;cur
 }
 @media (max-width:500px) and (max-height:790px){ .title-text{gap:12px} .title-h1{font-size:48px} .title-text .lead{line-height:1.42} }
 @media (max-width:500px) and (max-height:700px){
+  .event-art .bo-box{max-width:92px}
+  .event-art .food svg{width:88px;height:88px}
+  .center-screen{padding-top:10px;padding-bottom:12px}
+  .center-screen .intro-card{padding-block:12px}
+  .howto-screen{gap:10px}
   .ph-done{padding-top:9px;padding-bottom:13px}
   .ph-done .card{padding:10px 12px 8px;gap:8px}
   .ph-done .btn-big{min-height:52px}
@@ -2171,7 +2193,7 @@ const SPROG = {
     'Kaj her! Min mavefornemmelse siger {v}. Min mave tager næsten aldrig fejl.': 'Kaj här! Min magkänsla säger {v}. Min mage har nästan aldrig fel.',
     'Jeg lurede lidt … det var vist {v}? Jeg har ikke mine briller på.': 'Jag tjuvlyssnade lite … det var visst {v}? Jag har inte glasögonen på mig.',
     'Tip fra en pro: {v}. Stol på mig, jeg har været her i to uger.': 'Tips från ett proffs: {v}. Lita på mig, jag har varit här i två veckor.',
-    'Jeg betaler {r} om ugen. Så må du selv regne ud, hvad det bliver i alt!': 'Jag betalar {r} i veckan. Sedan får du själv räkna ut vad det blir totalt!',
+    'Jeg betaler {r} om ugen. Så må du selv regne ud, hvad det bliver i alt!': 'Jag betalar {r} i veckan. Så får du själv räkna ut vad det blir totalt!',
     'Prisen er {r} pr. uge. Matematik er ikke min stærke side — er det din?': 'Priset är {r} per vecka. Matte är inte min starka sida — är det din?',
     'Jeg giver {r} for hver uge. Hvor meget bliver det så? Du er eksperten!': 'Jag ger {r} för varje vecka. Hur mycket blir det då? Du är experten!',
     'Det koster {r} om ugen, ikke? Husk at gange med antal uger!': 'Det kostar {r} i veckan, eller hur? Kom ihåg att gånga med antalet veckor!',
@@ -2315,7 +2337,7 @@ const SPROG = {
     'Trappen': 'Trappan',
     'Trappen har 12 trin op, men 13 trin ned. Jeg har talt efter fem gange. Nu skal jeg sidde lidt.': 'Trappan har 12 steg upp men 13 steg ner. Jag har räknat fem gånger. Nu måste jag sitta en stund.',
     'Kajs nye briller': 'Kajs nya glasögon',
-    'Kaj har fået nye briller. Han hilste på reolen i morges. Den virkede glad for det.': 'Kaj har fått nya glasögon. Han hälsade på bokhyllan i morse. Den verkade glad för det.',
+    'Kaj har fået nye briller. Han hilste på reolen i morges. Den virkede glad for det.': 'Kaj har fått nya glasögon. Han sa god morgon till bokhyllan i morse. Den verkade glad för det.',
     'Verdensrekord': 'Världsrekord',
     'Vi forsøger at slå rekorden i at sidde stille. Vi nåede fire sekunder. Så nøs jeg.': 'Vi försöker slå rekordet i att sitta still. Vi klarade fyra sekunder. Sedan nös jag.',
     'Den røde knap': 'Den röda knappen',
@@ -2335,7 +2357,7 @@ const SPROG = {
     'Gæt en vægt': 'Gissa vikten',
     'Hvor meget vejer alt vores papir? Jeg prøvede at løfte det. Svaret er: av.': 'Hur mycket väger allt vårt papper? Jag försökte lyfta det. Svaret är: aj.',
     'Ny medarbejder': 'Ny kollega',
-    'Vi har ansat en robot. Den er en papkasse med øjne. Men den møder til tiden.': 'Vi har anställt en robot. Den är en kartong med ögon. Men den kommer alltid i tid.',
+    'Vi har ansat en robot. Den er en papkasse med øjne. Men den møder til tiden.': 'Vi har anställt en robot. Det är en kartong med ögon. Men den kommer alltid i tid.',
     'Teamdag': 'Teamdag',
     'Vi skal på teamdag! Hvad skal vi lave?': 'Vi ska ha teamdag! Vad ska vi göra?',
     'Bowling': 'Bowling',
@@ -2376,7 +2398,7 @@ const SPROG = {
     'Kaj i kostume': 'Kaj i maskeraddräkt',
     'Kaj har allerede sagt ja. Han har altid drømt om at være en kanelsnegl.': 'Kaj har redan sagt ja. Han har alltid drömt om att vara en kanelbulle.',
     'Fredagsmusik': 'Fredagsmusik',
-    'Hvilken musik skal vi høre fredag eftermiddag?': 'Vilken musik ska vi lyssna på på fredag eftermiddag?',
+    'Hvilken musik skal vi høre fredag eftermiddag?': 'Vilken musik ska vi spela på fredag eftermiddag?',
     'Disko': 'Disko',
     'DISKO! Jeg tager diskokuglen med hjemmefra. Jeg har tre.': 'DISKO! Jag tar med diskokulan hemifrån. Jag har tre.',
     'Chef Bo på blokfløjte': 'Chefen Bo på blockflöjt',
@@ -2466,7 +2488,7 @@ const SPROG = {
     'Is i kantinen': 'Glass i matsalen',
     'Kantinen skal have en ny slags is. Hvilken?': 'Matsalen ska få en ny sorts glass. Vilken?',
     'Lakrids og jordbær': 'Lakrits och jordgubb',
-    'Lakrids OG jordbær! Halvt sur, halvt sød. Ligesom en mandag.': 'Lakrits OCH jordgubb! Hälften sur, hälften söt. Precis som en måndag.',
+    'Lakrids OG jordbær! Halvt sur, halvt sød. Ligesom en mandag.': 'Lakrits OCH jordgubb! Halvt surt, halvt sött. Precis som en måndag.',
     'Is med rugbrød': 'Glass med knäckebröd',
     'Rugbrødsis! Så er det en rigtig frokost. Smart tænkt.': 'Knäckebrödsglass! Då är det en riktig lunch. Smart tänkt.',
     'Is, der smager af papir': 'Glass som smakar papper',
@@ -2688,7 +2710,7 @@ const SPROG = {
     'Husk vores værdigrundlag: P.A.P.I.R. Passion, Ansvar, Pingviner… nej, vent.': 'Kom ihåg vår värdegrund: P.A.P.P.E.R. Passion, Ansvar, Pingviner… nej, vänta.',
     'Den her kontrakt er meget P.A.P.I.R.-agtig. Især I’et.': 'Det här kontraktet är väldigt P.A.P.P.E.R.-aktigt. Särskilt E:et.',
     'Er den her kontrakt synergi-optimeret? Jeg ved faktisk ikke, hvad det betyder.': 'Är det här kontraktet synergi-optimerat? Jag vet faktiskt inte vad det betyder.',
-    'Jeg holder lige et kort strategimøde med mig selv. …Færdig.': 'Jag har bara ett kort strategimöte med mig själv. …Klart.',
+    'Jeg holder lige et kort strategimøde med mig selv. …Færdig.': 'Jag ska bara ha ett kort strategimöte med mig själv. …Klart.',
     'Lad os lige tage den offline. …Nu er den online igen.': 'Vi tar det offline. …Nu är det online igen.',
     'Er det her en kageplet? …Nej, det er mit eget fingeraftryk.': 'Är det här en tårtfläck? …Nej, det är mitt eget fingeravtryck.',
     'Et øjeblik. Mine briller sidder på hovedet.': 'Ett ögonblick. Mina glasögon sitter på huvudet.',
@@ -2700,10 +2722,10 @@ const SPROG = {
     'Jeg læser altid kontrakter baglæns. Det er mere spændende.': 'Jag läser alltid kontrakt baklänges. Det är mer spännande.',
     'Mit overskæg kilder. Det betyder enten regn eller en god kontrakt.': 'Min mustasch kliar. Det betyder antingen regn eller ett bra kontrakt.',
     'Uha, flot håndskrift! Eller er det mit eget krusedulleri?': 'Oj, vilken fin handstil! Eller är det mitt eget klotter?',
-    'Jeg holder den lige op mod lyset. For en sikkerheds skyld.': 'Jag håller bara upp det mot ljuset. För säkerhets skull.',
+    'Jeg holder den lige op mod lyset. For en sikkerheds skyld.': 'Jag ska bara hålla upp det mot ljuset. För säkerhets skull.',
     'Min kaffe er kold. Men kontrakten er varm!': 'Mitt kaffe är kallt. Men kontraktet är varmt!',
     'Vidste du, at jeg engang stemplede en banan? Den blev godkendt.': 'Visste du att jag stämplade en banan en gång? Den blev godkänd.',
-    'Jeg tæller lige bogstaverne. Et, to, mange.': 'Jag räknar bara bokstäverna. En, två, många.',
+    'Jeg tæller lige bogstaverne. Et, to, mange.': 'Jag ska bara räkna bokstäverna. En, två, många.',
     'Hmm, papiret er lidt krøllet. Ligesom mit hår.': 'Hmm, papperet är lite krulligt. Precis som mitt hår.',
     'Et sekund — jeg skal lige vinke til Gunnar. Hej, Gunnar!': 'En sekund — jag ska bara vinka till Gunnar. Hej, Gunnar!',
     'GODKENDT! Hihihi!': 'GODKÄNT! Hihihi!',
@@ -2715,7 +2737,7 @@ const SPROG = {
     'Øv-bøv! RETUR!': 'Attans också! RETUR!',
     'Hov-hov! RETUR!': 'Oj-oj! RETUR!',
     'Nix pille! RETUR!': 'Nixpix! RETUR!',
-    'Uh-oh! RETUR!': 'Å-å! RETUR!',
+    'Uh-oh! RETUR!': 'O-oh! RETUR!',
     'FANTASTISK! Jeg giver dig en high-five med begge fødder!': 'FANTASTISKT! Jag ger dig en high five med båda fötterna!',
     'Perfekt! Min guldfisk Gunnar nikker også. Tror jeg.': 'Perfekt! Min guldfisk Gunnar nickar också. Tror jag.',
     'STEMPEL-TID! Den bedste kontrakt siden tirsdag!': 'STÄMPELDAGS! Det bästa kontraktet sedan i tisdags!',
@@ -2768,7 +2790,7 @@ const SPROG = {
     'Vi har kagekonkurrence på vejen. Jeg SKAL slå nabo nr. 14.': 'Vi har tårttävling på gatan. Jag MÅSTE slå grannen i nummer 14.',
     'Min kat har fødselsdag. Hun ønsker sig en kage formet som en fisk.': 'Min katt fyller år. Hon önskar sig en tårta som ser ut som en fisk.',
     'Jeg bagte en kage, der smagte af sokker. Jeg har brug for en professionel.': 'Jag bakade en tårta som smakade strumpor. Jag behöver ett proffs.',
-    'Skolen holder kagedag, og jeg har lovet 40 cupcakes. Jeg har nul.': 'Skolan har tårtdag, och jag har lovat 40 muffins. Jag har noll.',
+    'Skolen holder kagedag, og jeg har lovet 40 cupcakes. Jeg har nul.': 'Skolan har kakdag, och jag har lovat 40 muffins. Jag har noll.',
     'Jeg drømte om en regnbuekage med syv lag. Nu skal den laves i virkeligheden.': 'Jag drömde om en regnbågstårta med sju lager. Nu ska den göras på riktigt.',
     'Min cykel siger klonk-klonk-piiiv. Det er vist ikke normalt.': 'Min cykel säger klonk-klonk-piiip. Det är nog inte normalt.',
     'Jeg er 83 år og har lige købt min første BMX. Den skal have turbo.': 'Jag är 83 år och har precis köpt min första BMX. Den ska ha turbo.',
@@ -2895,7 +2917,7 @@ const SPROG = {
     'Den plakat er så motiverende. Jeg hænger i!': 'Den affischen är så peppande. Jag hänger i!',
     'En globus! Kan du finde mit hus på den?': 'En jordglob! Kan du hitta mitt hus på den?',
     'Flot globus. Jeg har været i Sverige.': 'Fin jordglob. Jag har varit i Danmark.',
-    'Siger uret kukkuk? Jeg venter …': 'Säger klockan kuku? Jag väntar …',
+    'Siger uret kukkuk? Jeg venter …': 'Säger klockan ko-ko? Jag väntar …',
     'Et kukur! Min oldemor havde sådan ét.': 'Ett gökur! Min gammelmormor hade ett sådant.',
     'Månedens medarbejder? Så er jeg heldig i dag!': 'Månadens medarbetare? Då har jag tur i dag!',
     'Wow, du er månedens medarbejder! Tillykke!': 'Wow, du är månadens medarbetare! Grattis!',
@@ -2989,7 +3011,7 @@ const SPROG = {
     'Lakeret fladfisk': 'Lackad plattfisk',
     'Til væggen. Begge øjne på samme side — meget moderne.': 'Till väggen. Båda ögonen på samma sida — väldigt modernt.',
     'Kukur': 'Gökur',
-    'Kukkuk! Den siger det hver time. Og nogle gange bare for sjov.': 'Kuku! Det säger det varje timme. Och ibland bara för skojs skull.',
+    'Kukkuk! Den siger det hver time. Og nogle gange bare for sjov.': 'Ko-ko! Det säger det varje timme. Och ibland bara för skojs skull.',
     'Lavalampe': 'Lavalampa',
     'Bobler i slowmotion. Meget retro.': 'Bubblar i slow motion. Väldigt retro.',
     'Tyggegummiautomat': 'Tuggummiautomat',
@@ -3003,7 +3025,7 @@ const SPROG = {
     'Akvarie': 'Akvarium',
     'Med Gunnars kusine Gerda. Hun er lidt fornem.': 'Med Gunnars kusin Gerda. Hon är lite fin i kanten.',
     'Kontorhunden Palo': 'Kontorshunden Palo',
-    'Dansk-svensk gårdhund. Palo spiste engang tolv frikadeller. På én gang.': 'Dansk-svensk gårdshund. Palo åt tolv köttbullar en gång. Samtidigt.',
+    'Dansk-svensk gårdhund. Palo spiste engang tolv frikadeller. På én gang.': 'Dansk-svensk gårdshund. Palo åt en gång tolv köttbullar. Allihop på en gång.',
     'Udstoppet stork': 'Uppstoppad stork',
     'Den hedder Storkeline og holder øje med alt.': 'Den heter Storkelina och håller koll på allt.',
     'Radio': 'Radio',
@@ -3034,7 +3056,7 @@ const SPROG = {
     'Blink-blink!': 'Blink-blink!',
     'DISKO!': 'DISKO!',
     'Flap!': 'Flapp!',
-    'Kukkuk! Kukkuk!': 'Kuku! Kuku!',
+    'Kukkuk! Kukkuk!': 'Ko-ko! Ko-ko!',
     'Bzzzzt!': 'Bzzzzt!',
     'Det er dig!': 'Det är du!',
     '♪ Dum-di-dum ♪': '♪ Dum-di-dum ♪',
@@ -3101,7 +3123,7 @@ const SPROG = {
     'STÅR': 'STÅR',
     'Står på kontoret': 'Står på kontoret',
     'På lageret': 'I förrådet',
-    'Optjenes: perfekt dag': 'Vinns: perfekt dag',
+    'Optjenes: perfekt dag': 'Fås för en perfekt dag',
     'Mangler {0}': '{0} saknas',
     'Køb': 'Köp',
     'Slå lyd til': 'Slå på ljudet',
@@ -3139,7 +3161,7 @@ const SPROG = {
     'Dagens kunder': 'Dagens kunder',
     'Nogle kunder nåede ikke frem til skranken. De fik en kanelsnegl med hjem.': 'Några kunder hann inte fram till disken. De fick med sig en kanelbulle hem.',
     'Tre stjerner til alle! Jeg har klappet så meget, at mine hænder er blevet til pandekager.': 'Tre stjärnor till alla! Jag har klappat så mycket att mina händer har blivit pannkakor.',
-    'De kunne godt lide dig! De ville bare gerne have haft lidt flere stjerner med hjem.': 'De gillade dig! De hade bara gärna fått med sig lite fler stjärnor hem.',
+    'De kunne godt lide dig! De ville bare gerne have haft lidt flere stjerner med hjem.': 'De gillade dig! De hade bara velat ha med sig lite fler stjärnor hem.',
     'Sikke nogle søde kunder! En af dem vinkede til mig. Eller også var det til lampen.': 'Vilka snälla kunder! En av dem vinkade till mig. Eller så var det till lampan.',
     'Det var en god flok! Jeg har givet dem alle et kælenavn. Det siger vi ikke til dem.': 'Det var ett bra gäng! Jag har gett allihop ett smeknamn. Det säger vi inte till dem.',
     'Du er Månedens medarbejder! Se, jeg har hængt et skilt op. Lidt skævt.': 'Du är Månadens medarbetare! Titta, jag har hängt upp en skylt. Lite snett.',
@@ -5043,6 +5065,21 @@ function howtoHTML(v) {
 </main>`;
 }
 
+/* iPhone: dagens start kan ses uden at scrolle. fitDone() gør teksten mindre, hvis der mangler plads */
+function phoneIntroHTML(v) {
+  return `<main class="ph-main ph-done ph-intro" data-key="intro">
+<div class="card pop">
+<div class="lbl">${esc(v.introKicker)}</div>
+<h2 class="disp h-big">${esc(v.introTitle)}</h2>
+<div class="done-talk"><div class="bo-box bo-tilt" style="transform-origin:50% 100%">${boSVG(v.introMood)}</div>
+<div class="bubble boss tail-l">${esc(v.introTip)}</div></div>
+<div class="muted-text">${esc(v.introGoal)}</div>
+<div class="value-box"><div class="disp value-letter">${esc(v.introValue.letter)}</div><div><span class="lbl" style="display:block">${T('Dagens værdi fra P.A.P.I.R.')}</span>${esc(v.introValue.text)}</div></div>
+<button class="btn btn-go btn-big ready" type="button" data-on="${on(v.openDesk)}">${T('Åbn skranken')} ${ICON.arrow}</button>
+</div>
+</main>`;
+}
+
 function introHTML(v) {
   return `<main class="screen center-screen" data-key="intro">
 <div class="card intro-card pop">
@@ -5759,8 +5796,8 @@ function fitMeeting() {
 function fitDone() {
   const main = document.querySelector('.ph-done');
   if (!main) return;
-  main.classList.remove('tight');
-  if (!cardFits(main)) main.classList.add('tight');
+  main.classList.remove('tight', 'tighter', 'tightest');
+  for (const c of main.classList.contains('ph-intro') ? ['tight', 'tighter', 'tightest'] : ['tight']) if (!cardFits(main)) main.classList.add(c);
 }
 function fitStages() {
   fitMeeting();
@@ -5804,11 +5841,11 @@ function scheduleRender() {
 function render() {
   const v = game.renderVals();
   HANDLERS = [];
-  const ph = isPhone(), fixed = ph && (v.showRoom || v.isReview || v.isDone || v.isFinalName || v.isFinale || (v.isEvent && v.ev.kind === 'meeting'));
+  const ph = isPhone(), fixed = ph && (v.showRoom || v.isIntro || v.isReview || v.isDone || v.isFinalName || v.isFinale || (v.isEvent && v.ev.kind === 'meeting'));
   let body;
   if (v.isTitle) body = titleHTML(v);
   else if (v.isHowto) body = howtoHTML(v);
-  else if (v.isIntro) body = introHTML(v);
+  else if (v.isIntro) body = ph ? phoneIntroHTML(v) : introHTML(v);
   else if (v.showRoom) body = !ph ? officeHTML(v) : v.isOffice ? phoneOfficeHTML(v) : phoneDecoHTML(v);
   else if (v.isReview) body = ph ? phoneReviewHTML(v) : reviewHTML(v);
   else if (v.isDone) body = ph ? phoneDoneHTML(v) : doneHTML(v);
