@@ -558,7 +558,7 @@ body{background:#eefaf4 radial-gradient(#cdebdc 1.6px,transparent 1.8px) 0 0/22p
 
 .deco-panel{padding:22px clamp(14px,3vw,24px);border-radius:22px;display:flex;flex-direction:column;gap:14px}
 .inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
-.inv-name{font-size:13px;line-height:16px;font-weight:600;min-width:0;overflow-wrap:break-word}
+.inv-name{font-size:13px;line-height:16px;font-weight:600;min-width:0;width:100%;overflow-wrap:break-word}
 .inv-where{font-size:11px;line-height:14px;font-weight:800;color:#4d5f6e}
 .empty{padding:20px;border:3px dashed #b9d9ca;border-radius:18px;font-size:17px;font-weight:700;color:#4d5f6e}
 
@@ -804,7 +804,7 @@ button.vote-opt{display:block;width:100%;text-align:left;font-family:inherit;cur
   .ph-deco .deco-sticky{display:none}
   .ph-deco .bubble{font-size:15px;line-height:19px;padding:7px 12px;box-shadow:3px 3px 0 #1d2b3a}
   .ph-inv{display:flex;gap:9px;overflow-x:auto;padding:3px 6px 7px 3px;margin:0 -14px;padding-inline:14px}
-  .ph-inv .inv{flex:0 0 92px;padding:6px 4px;box-shadow:3px 3px 0 #1d2b3a}
+  .ph-inv .inv{flex:0 0 96px;padding:6px 1px;box-shadow:3px 3px 0 #1d2b3a}
   .ph-inv .inv svg{width:46px;height:46px}
   .ph-inv.inv-grid button{touch-action:pan-x}
   .ph-inv .inv-where{display:none}
@@ -1959,7 +1959,7 @@ const SPROG = {
     'Sikke nogle søde kunder! En af dem vinkede til mig. Eller også var det til lampen.': 'For noen hyggelige kunder! En av dem vinket til meg. Eller kanskje det var til lampen.',
     'Det var en god flok! Jeg har givet dem alle et kælenavn. Det siger vi ikke til dem.': 'Det var en fin gjeng! Jeg har gitt alle sammen et kallenavn. Det sier vi ikke til dem.',
     'Du er Månedens medarbejder! Se, jeg har hængt et skilt op. Lidt skævt.': 'Du er Månedens medarbeider! Se, jeg har hengt opp et skilt. Litt skjevt.',
-    'Psst! Der er nye varer i butikken. Jeg har prøvesiddet dem alle sammen.': 'Psst! Det er nye varer i butikken. Jeg har prøvesittet alle sammen.',
+    'Psst! Der er nye varer i butikken. Jeg ønsker mig dem alle sammen!': 'Psst! Det er nye varer i butikken. Jeg ønsker meg alle sammen!',
     'Vi prøver igen! Jeg varmer stempelpuden op imens.': 'Vi prøver igjen! Jeg varmer opp stempelputen imens.',
     'Flot kontor! Må jeg flytte ind? Jeg fylder ikke ret meget. Mest håret.': 'Flott kontor! Kan jeg flytte inn? Jeg tar ikke så mye plass. Mest håret.',
     'Jeg passer på skranken i nat. Jeg har taget min sovepose med.': 'Jeg passer på skranken i natt. Jeg har tatt med soveposen min.',
@@ -2749,7 +2749,7 @@ function doneLine(s, passed) {
     return s.day % 2 ? T('Sikke nogle søde kunder! En af dem vinkede til mig. Eller også var det til lampen.') : T('Det var en god flok! Jeg har givet dem alle et kælenavn. Det siger vi ikke til dem.');
   }
   if (s.award) return T('Du er Månedens medarbejder! Se, jeg har hængt et skilt op. Lidt skævt.');
-  if (s.newItems.length) return T('Psst! Der er nye varer i butikken. Jeg har prøvesiddet dem alle sammen.');
+  if (s.newItems.length) return T('Psst! Der er nye varer i butikken. Jeg ønsker mig dem alle sammen!');
   if (!passed) return T('Vi prøver igen! Jeg varmer stempelpuden op imens.');
   return s.day % 2 ? T('Flot kontor! Må jeg flytte ind? Jeg fylder ikke ret meget. Mest håret.') : T('Jeg passer på skranken i nat. Jeg har taget min sovepose med.');
 }
@@ -3129,6 +3129,7 @@ class Component extends DCLogic {
     const s = this.state;
     if (s.screen !== 'decorate') { this.poke(k); return; }
     if (s.decoSel) { this.placeItem(s.decoSel, k); return; }
+    if (s.place[k] === 'disko') { this.sfx(POKE.disko[1]); this.discoOn(); }
     if (s.place[k]) { this.sfx('blip'); this.setState({ decoSel: s.place[k], decoMsg: T('Træk den til en ny plads — eller tryk på pladsen.') }); }
     else this.setState({ decoMsg: isPhone() ? T('Vælg først en ting.') : T('Vælg først en ting til højre.') });
   }
@@ -3153,9 +3154,13 @@ class Component extends DCLogic {
     const pk = POKE[kind] || ['!', 'pop'];
     this.sfx(pk[1]);
     const n = (s.poke ? s.poke.n : 0) + 1;
-    this.setState({ poke: { k, kind, n, text: pk[0] }, disco: kind === 'disko' ? true : s.disco });
+    this.setState({ poke: { k, kind, n, text: pk[0] } });
     clearTimeout(this.pokeT); this.pokeT = setTimeout(() => this.setState({ poke: null }), 1400);
-    if (kind === 'disko') { clearTimeout(this.discoT); this.discoT = setTimeout(() => this.setState({ disco: false }), 3800); }
+    if (kind === 'disko') this.discoOn();
+  }
+  discoOn() {
+    this.setState({ disco: true });
+    clearTimeout(this.discoT); this.discoT = setTimeout(() => this.setState({ disco: false }), 3800);
   }
   shakeGlobe() {
     this.setState({ globe: this.state.globe + 1, snowing: true });
@@ -3176,10 +3181,10 @@ class Component extends DCLogic {
     const c = this.state.customers[idx];
     const placed = Object.keys(this.state.place).map(k => this.state.place[k]).filter(id => NOTICE[id]);
     const notice = placed.length && Math.random() < 0.45 && !(c.t.typo && c.t.change) ? pick(NOTICE[pick(placed)]) : '';
-    this.setState({ screen: 'office', idx, notice, form: this.emptyForm(), tries: 0, talking: true, changed: false, kaj: false, kajGone: false, verdict: null, retryNote: '', revStep: 0, signed: false, signing: false, pf: -1, pt: null });
+    this.setState({ screen: 'office', idx, notice, form: this.emptyForm(), tries: 0, talking: true, changed: false, kaj: false, kajGone: false, kajWaits: false, verdict: null, retryNote: '', revStep: 0, signed: false, signing: false, pf: -1, pt: null });
     this.sfx('walk');
     let done = 1600;
-    if (c.t.kaj) { this.later(2600, () => { this.setState({ kaj: true }); this.sfx('ding'); }); done = Math.max(done, 3000); }
+    if (c.t.kaj) { this.later(2600, () => this.kajIn()); done = Math.max(done, 3000); }
     if (c.t.change) { this.later(4300, () => { this.setState({ changed: true, pt: c.changeLine }); this.sfx('ding'); }); done = Math.max(done, 4700); }
     this.later(done, () => this.setState({ talking: false }));
   }
@@ -3190,7 +3195,14 @@ class Component extends DCLogic {
     if (isPhone()) this.later(260, () => { if (this.state.screen === 'office' && this.state.pf === at) this.phoneNext(); });
   }
   /* iPhone: pf = -1 kunden kommer ind · 0–4 ét felt ad gangen · 5 hele kontrakten. pt = valgt replik */
+  /* På iPhone venter Kaj, til man er gået videre til kontrakten — ellers dækker han kunden, mens man læser */
+  kajIn() {
+    const s = this.state;
+    if (isPhone() && s.pf < 0) { this.setState({ kajWaits: true }); return; }
+    this.setState({ kaj: true, kajWaits: false }); this.sfx('ding');
+  }
   phoneGo(i) {
+    if (this.state.kajWaits) { this.setState({ kajWaits: false }); this.later(900, () => { if (this.state.screen === 'office') this.kajIn(); }); }
     const a = document.activeElement;
     if (a && a.id === 'kunde-navn') a.blur();
     this.setState({ pf: i, pt: null });
@@ -3445,7 +3457,7 @@ class Component extends DCLogic {
       hourAng: Math.round(((8 * 60 + s.clock) % 720) / 720 * 360), minAng: (s.clock % 60) * 6,
       cal: dd, showNamePill: s.day === 1,
       signed: s.signed, signing: s.signing, sigKey: 'sig-' + s.signN,
-      poke: !editing && s.poke ? s.poke : null, disco: s.disco && s.screen === 'office',
+      poke: !editing && s.poke ? s.poke : null, disco: s.disco,
       completed: s.cleared >= MAX_DAY,
       canContinue: (s.saveDay || 1) > 1 && s.cleared < MAX_DAY, continueLabel: T('Fortsæt: Dag {0} · {1}', s.saveDay || 1, dayDate(s.saveDay || 1).weekday),
       continueGame: () => this.continueGame(), newGame: () => this.newGame(),
@@ -3766,6 +3778,8 @@ const ROOM_SLOTS = {
   D1: [308, 584, 96], D2: [410, 584, 96], D3: [512, 584, 96], D4: [308, 686, 92], D5: [410, 686, 92], D6: [512, 686, 92],
   F1: [522, 284, 84]
 };
+/* Lange varenavne må deles med bindestreg det rigtige sted (blød bindestreg) */
+function nameHTML(n) { return esc(n).replace(/(gummi|yggis)(automat)|(ærdi|erdi)(gru)/, '$1$3&shy;$2$4'); }
 function slotHTML(v, k) {
   const sl = v.sl[k];
   if (!sl || !sl.show) return '';
@@ -3882,7 +3896,7 @@ function decoPanelHTML(v) {
 <div><h2 class="disp h-mid">${T('Indret kontoret')}</h2><div class="muted-text">${T('Hængende ting på væg og loft · stående ting på skranke og skrivebord.')}</div></div>
 <div class="${v.decoMsgCls}" data-key="decomsg">${esc(v.decoMsg)}</div>
 <div class="lbl">${T('Dine ting ({0})', v.ownedCount)}</div>
-${v.hasOwned ? `<div class="inv-grid" data-key="invgrid">${v.inventory.map(it => `<button class="${it.cls}" type="button" data-on="${on(it.pick)}" aria-pressed="${it.on}" data-key="inv-${it.kind}">${pyntSVG(it.kind, 60)}<div class="disp inv-name">${esc(it.name)}</div><div class="inv-where">${esc(it.where)}</div></button>`).join('')}</div>`
+${v.hasOwned ? `<div class="inv-grid" data-key="invgrid">${v.inventory.map(it => `<button class="${it.cls}" type="button" data-on="${on(it.pick)}" aria-pressed="${it.on}" data-key="inv-${it.kind}">${pyntSVG(it.kind, 60)}<div class="disp inv-name">${nameHTML(it.name)}</div><div class="inv-where">${esc(it.where)}</div></button>`).join('')}</div>`
       : `<div class="empty" data-key="empty">${T('Du har ikke købt noget endnu. Tjen penge hos kunderne og køb pynt i Kontorbutikken!')}</div>`}
 <div class="btn-row">
 ${v.canStore ? `<button class="btn btn-berry" type="button" data-key="store" data-on="${on(v.storeSel)}">${T('Læg på lager')}</button>` : ''}
@@ -4010,7 +4024,7 @@ function phoneDecoHTML(v) {
   return `<main class="ph-main ph-deco" data-key="room">
 <div class="ph-room" data-key="scene">${roomHTML(v)}</div>
 <div class="${v.decoMsgCls}" data-key="decomsg">${esc(v.decoMsg)}</div>
-${v.stored.length ? `<div class="lbl ph-stored">${T('På lageret')}</div><div class="inv-grid ph-inv" data-key="invgrid">${v.stored.map(it => `<button class="${it.cls}" type="button" data-on="${on(it.pick)}" aria-pressed="${it.on}" aria-label="${esc(it.name + ', ' + it.where)}" data-key="inv-${it.kind}">${pyntSVG(it.kind, 60)}<div class="disp inv-name">${esc(it.name)}</div></button>`).join('')}</div>` : ''}
+${v.stored.length ? `<div class="lbl ph-stored">${T('På lageret')}</div><div class="inv-grid ph-inv" data-key="invgrid">${v.stored.map(it => `<button class="${it.cls}" type="button" data-on="${on(it.pick)}" aria-pressed="${it.on}" aria-label="${esc(it.name + ', ' + it.where)}" data-key="inv-${it.kind}">${pyntSVG(it.kind, 60)}<div class="disp inv-name">${nameHTML(it.name)}</div></button>`).join('')}</div>` : ''}
 <div class="btn-row">
 ${v.canStore ? `<button class="btn btn-berry" type="button" data-key="store" data-on="${on(v.storeSel)}">${T('Læg på lager')}</button>` : ''}
 <button class="btn btn-teal" type="button" data-key="toshop" data-on="${on(v.openShop)}">${T('Til butikken')}</button>
@@ -4408,7 +4422,7 @@ ${v.doneRecord ? '' : `<div class="muted-text">${esc(v.bestText)}</div>`}
 ${more}`;
   else part = `<h2 class="disp h-big">${T('Hvad vil du nu?')}</h2>
 ${v.showAward ? `<div class="award pop d2">${T('Chef Bo har hængt et Månedens medarbejder-skilt op på dit kontor!')}</div>` : ''}
-${v.showNew ? `<div class="new-items pop d2"><div class="disp new-title">${T('Nye varer i butikken!')}</div><div class="new-row">${v.newItems.map(it => `<div class="new-item">${pyntSVG(it.kind, 54)}<span>${esc(it.name)}</span></div>`).join('')}</div></div>` : ''}
+${v.showNew ? `<div class="new-items pop d2"><div class="disp new-title">${T('Nye varer i butikken!')}</div><div class="new-row">${v.newItems.map(it => `<div class="new-item">${pyntSVG(it.kind, 54)}<span>${nameHTML(it.name)}</span></div>`).join('')}</div></div>` : ''}
 <div class="btn-row">
 ${v.donePassed && !v.final ? `<button class="btn btn-go btn-big ready" type="button" data-on="${on(v.nextDay)}">${esc(v.nextDayLabel)} ${ICON.arrow}</button>` : ''}
 ${v.final ? `<button class="btn btn-go btn-big ready" type="button" data-on="${on(v.openDecorate)}">${T('Indret dit færdige kontor')}</button>` : `<button class="${v.retryDayCls}" type="button" data-on="${on(v.retryDay)}">${T('Prøv dagen igen')}</button>`}
@@ -4443,7 +4457,7 @@ function shopHTML(v) {
 <div class="shop-grid">
 ${v.shopItems.map(it => `<div class="${it.cls}" data-key="shop-${it.kind}">
 <div class="shop-preview"><span class="${it.tagCls}">${esc(it.tag)}</span>${pyntSVG(it.kind, 94)}</div>
-<div class="shop-name-row"><div class="disp shop-name">${esc(it.name)}</div><div class="disp shop-price">${esc(it.priceText)}</div></div>
+<div class="shop-name-row"><div class="disp shop-name">${nameHTML(it.name)}</div><div class="disp shop-price">${esc(it.priceText)}</div></div>
 <div class="shop-desc">${esc(it.desc)}</div>
 <button class="${it.btnCls} btn-small" type="button" data-on="${on(it.buy)}" ${it.disabled ? 'disabled' : ''}>${esc(it.btnText)}</button>
 </div>`).join('')}
