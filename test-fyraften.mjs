@@ -5,7 +5,7 @@ const h = readFileSync(process.argv[2] || new URL('./index.html', import.meta.ur
 const code = h.slice(0, h.indexOf('\nconst game = new Component'));
 let fejl = 0;
 const check = (navn, ok) => { console.log((ok ? 'ok   ' : 'FEJL ') + navn); if (!ok) fejl++; };
-for (const lang of ['da', 'no']) {
+for (const lang of ['da', 'no', 'sv']) {
   const store = { 'kontraktkontoret-sprog': lang };
   const window = { localStorage: { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = v; }, removeItem: k => { delete store[k]; } }, matchMedia: () => ({ matches: false }), addEventListener() { } };
   const document = { documentElement: {}, addEventListener() { }, querySelector: () => null };

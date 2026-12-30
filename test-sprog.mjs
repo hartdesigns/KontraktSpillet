@@ -30,6 +30,7 @@ for (const lang of Object.keys(da.g.SPROG)) {
   check('samme HTML-koder', Object.entries(dict).filter(([a, b]) => (a.match(/<[^>]+>/g) || []).join() !== (b.match(/<[^>]+>/g) || []).join()).map(x => x.join(' → ')));
   check('ingen tomme tekster', Object.entries(dict).filter(([, b]) => !b.trim()).map(x => x[0]));
   if (lang === 'no') check('ingen danske ord tilbage', Object.values(dict).filter(b => /(^|[^\p{L}])(af|hvad|uge|uger|ugen|meget|mig|dig|sig|nogle|noget|kunderne|chef|kaj|frikadelle|kanelsnegl\p{L}*|seddel|sedlen|efter at have|godkendt|stemplet er|arbejdsdag\p{L}*|farve|sprog|møde|mødet|“|”)(?=$|[^\p{L}])|[“”]/iu.test(b)));
+  if (lang === 'sv') check('ingen danske eller norske ord tilbage', Object.values(dict).filter(b => /[æø“«»]|(^|[^\p{L}])(af|hvad|hva|uge|uger|uke|uker|ikke|jeg|og|meget|veldig|noget|noe|kunderne|kundene|sjef|kai|kanelsnegl\p{L}*|kanelsnurr\p{L}*|seddel|sedlen|godkendt|godkjent|stempel|stemplet|farve|farge|sprog|møde|hej då|papir)(?=$|[^\p{L}])/iu.test(b)));
   const nogle = [...g.FIRST, ...g.LAST];
   check('navne findes og kan staves forkert', nogle.length < 60 ? ['for få navne'] : nogle.filter(n => g.misspell(n) === n));
   const daarlig = new Set();
