@@ -893,18 +893,49 @@ button.vote-opt{display:block;width:100%;text-align:left;font-family:inherit;cur
   .title-stage{display:none}
   .howto-screen .btn-big{width:calc(100% - 4px)}
 
-  /* Finalen: samme scene, stablet i højden (560 × 1120) */
+  /* Finalen: scenen fylder skærmen. fitStages() sætter --fx og --fy, som er den plads, der er tilovers ud over 560 × 870 */
+  .ph-finale{padding:12px 14px 17px}
+  .ph-finale .btn-big{width:calc(100% - 6px)}
+  .is-short .is-finale .top{display:none}
+  .fin-box{flex:1 1 0 !important;min-height:0;overflow:hidden}
+  .fin-box .fin-stage{width:calc(100% - 6px);border-radius:20px;box-shadow:5px 5px 0 #1d2b3a}
   .fin-side{width:22px !important}
-  .fin-head{left:30px !important;right:30px !important;top:62px !important}
+  .fin-head{left:30px !important;right:30px !important;top:calc(56px + var(--fy)*.1) !important}
   .fin-head .fin-title{font-size:52px !important;line-height:54px !important}
-  .fin-bo{left:34px !important;top:236px !important}
-  .fin-say{left:262px !important;top:232px !important;width:258px !important}
-  .fin-dip{left:46px !important;top:500px !important}
-  .fin-cannon{left:252px !important;top:884px !important}
-  .fin-boom{left:196px !important;top:872px !important}
-  .fin-burst{left:290px !important;top:956px !important}
-  .mission{flex:1 1 100%;padding:14px 16px}
-  .fin-buttons{flex:1 1 100%}
+  .fin-say{display:none}
+  .fin-dip{left:calc(45px + var(--fx)) !important;top:calc(204px + var(--fy)*.35) !important;height:calc(420px + var(--fy)*.3) !important}
+  .fin-bo{left:calc(28px + var(--fx)) !important;top:auto !important;bottom:-34px}
+  .fin-cannon{left:calc(252px + var(--fx)) !important;top:auto !important;bottom:4px}
+  .fin-boom{left:calc(212px + var(--fx)) !important;top:auto !important;bottom:158px}
+  .fin-burst{left:calc(290px + var(--fx)) !important;top:auto !important;bottom:160px}
+  .fin-ask{flex:1 1 130px;min-height:0;display:flex;flex-direction:column;gap:14px}
+  .fin-ask .bubble{font-size:18px;line-height:24px;padding:12px 15px}
+  .fin-ask-bo{flex:1 1 0;min-height:0;position:relative}
+  .fin-ask-bo > div{position:absolute;inset:0}
+  .fin-ask-bo svg{position:absolute;inset:0;width:100% !important;height:100% !important;display:block}
+  .ph-name-main .card{flex:1 1 0;min-height:0}
+  .ph-name-main .card > :not(.fin-ask){flex-shrink:0}
+  .is-typing .ph-name-main .fin-ask-bo,.is-typing .ph-name-main .card > .lbl:first-child{display:none}
+  .is-typing .ph-name-main .card{flex:0 0 auto}
+  .is-typing .ph-name-main .fin-ask{flex:0 0 auto}
+  .is-low .is-typing .ph-name-main .h-big{display:none}
+  .is-low .ph-name-main .fin-ask .bubble{font-size:15px;line-height:19px;padding:8px 12px}
+  .mission-rows{flex:1 0 auto;display:flex;flex-direction:column;gap:9px}
+  .mission-row{flex:1 0 auto;max-height:104px;display:flex;align-items:center;gap:13px;padding:6px 12px;border:3px solid #1d2b3a;border-radius:16px;background:#fff4c2;font-size:17px;line-height:21px;font-weight:800}
+  .mission-row:nth-child(2){background:#ffe0ec}
+  .mission-row:nth-child(3){background:#d3f4f1}
+  .mission-row:nth-child(4){background:#fff}
+  .mission-row svg{width:50px;height:50px;flex-shrink:0}
+  .ph-mission.tight .done-talk{display:none}
+  .ph-mission .btn-row{grid-template-columns:1.4fr 1fr}
+  .ph-mission .btn-row .btn{padding:4px 5px}
+  .ph-mission .done-talk{flex:0 0 auto;grid-template-columns:34% minmax(0,1fr)}
+  .is-short .mission-rows{gap:6px}
+  .is-short .mission-row{padding:3px 10px;font-size:15px;line-height:18px}
+  .is-short .mission-row svg{width:38px;height:38px}
+  .is-short .ph-mission .done-talk{grid-template-columns:24% minmax(0,1fr)}
+  .is-short .ph-mission .h-big,.is-short .ph-name-main .h-big{font-size:26px;line-height:29px}
+  .is-short .fin-ask .bubble{font-size:16px;line-height:20px}
 }
 @media (max-width:500px) and (max-height:790px){ .title-text{gap:12px} .title-h1{font-size:48px} .title-text .lead{line-height:1.42} }
 @media (max-width:500px) and (max-height:700px){
@@ -2073,6 +2104,7 @@ const SPROG = {
     '{0} arbejdsdage · {1} kontrakter · {2} tjent': '{0} arbeidsdager · {1} kontrakter · {2} tjent',
     'Chef Bo, direktør': 'Sjef Bo, direktør',
     'BOOM!': 'BOOM!',
+    'Det er mig!': 'Det er meg!',
     'DIN NÆSTE MISSION': 'DITT NESTE OPPDRAG',
     'Åbn Kontraktkontoret derhjemme!': 'Åpne Kontraktkontoret hjemme!',
     '✓ Papir og en blyant': '✓ Papir og en blyant',
@@ -3353,7 +3385,7 @@ class Component extends DCLogic {
   }
   showFinale() {
     this.clearTimers();
-    this.setState({ screen: 'finale' });
+    this.setState({ screen: 'finale', finStep: 0 });
     this.sfx('fanfare');
     this.later(1350, () => this.sfx('boom'));
     this.later(3950, () => this.sfx('boom'));
@@ -3578,6 +3610,8 @@ class Component extends DCLogic {
       final: !!(s.final && passed),
       doneQuote: doneLine(s, passed),
       doneStep: s.doneStep || 0,
+      finStep: s.finStep || 0,
+      finNext: () => { this.clearTimers(); this.sfx('blip'); this.setState({ finStep: 1 }); },
       doneNext: () => { this.sfx('blip'); this.setState({ doneStep: Math.min(2, (this.state.doneStep || 0) + 1) }); window.scrollTo(0, 0); },
       doneMood: passed ? 'jubel' : 'glad',
       doneBoCls: passed ? 'bo-jump' : 'bo-tilt',
@@ -3945,7 +3979,7 @@ ${pokePop}
 /* ---------- iPhone: kontoret, gennemgangen og indretningen på én skærm ---------- */
 const PHONE_MQ = window.matchMedia('(max-width:500px)');
 function isPhone() { return PHONE_MQ.matches; }
-function isTyping() { const a = document.activeElement; return !!a && a.id === 'kunde-navn'; }
+function isTyping() { const a = document.activeElement; return !!a && (a.id === 'kunde-navn' || a.id === 'spiller-navn'); }
 
 function kajHTML(v) {
   return v.showKaj ? `<div class="kaj-toast kajIn" data-key="kaj">
@@ -4207,16 +4241,17 @@ function finalNameHTML(v) {
 <div class="bubble boss tail-l">${T('Før jeg ruller konfettikanonen ind, skal jeg vide én ting: Hvad hedder du egentlig? Det skal stå på dit diplom!')}</div>
 <label for="spiller-navn" class="lbl">${T('Dit navn')}</label>
 <input id="spiller-navn" class="name-input" type="text" maxlength="20" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" placeholder="${T('Skriv dit navn')}" value="${esc(v.nameDraft)}" data-oninput="${on(v.onNameDraft)}" data-onkey="${on(v.onNameDraftKey)}">
-<div><button class="btn btn-go btn-big ready" type="button" data-on="${on(v.setName)}" ${v.nameDraft.trim() ? '' : 'disabled'}>Det er mig! ${ICON.arrow}</button></div>
+<div><button class="btn btn-go btn-big ready" type="button" data-on="${on(v.setName)}" ${v.nameDraft.trim() ? '' : 'disabled'}>${T('Det er mig!')} ${ICON.arrow}</button></div>
 </div>
 </div>
 </main>`;
 }
 
 function finaleHTML(v) {
-  return `<main class="screen" data-key="finale">
-<div class="finale-wrap">
-<div class="stage fin-stage" data-w="${isPhone() ? 560 : 1280}" data-h="${isPhone() ? 1120 : 660}"><div class="stage-in" style="width:${isPhone() ? 560 : 1280}px;height:${isPhone() ? 1120 : 660}px">
+  const ph = isPhone();
+  return `<main class="${ph ? 'ph-main ph-finale' : 'screen'}" data-key="finale">
+<div class="${ph ? 'fin-box' : 'finale-wrap'}">
+<div class="stage fin-stage" data-w="${ph ? 560 : 1280}" data-h="${ph ? 870 : 660}"><div class="stage-in" style="width:${ph ? 560 : 1280}px;height:${ph ? 870 : 660}px">
 <div class="fin-side" style="position: absolute; left: 0; top: 0; bottom: 0; width: 96px; background: #c2185b repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 18px, rgba(29,43,58,0.18) 18px 24px); border-right: 4px solid #1d2b3a"></div>
 <div class="fin-side" style="position: absolute; right: 0; top: 0; bottom: 0; width: 96px; background: #c2185b repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 18px, rgba(29,43,58,0.18) 18px 24px); border-left: 4px solid #1d2b3a"></div>
 <svg width="1280" height="70" viewBox="0 0 1280 70" style="position: absolute; left: 0; top: 0" aria-hidden="true"><path d="M0 18Q640 44 1280 18" fill="none" stroke="#1d2b3a" stroke-width="3"></path><path d="M20 18l22 40l22 -38z" fill="#ef5b93" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M82 18l22 40l22 -38z" fill="#ffd84d" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M144 18l22 40l22 -38z" fill="#34b8b5" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M206 18l22 40l22 -38z" fill="#ffffff" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M268 18l22 40l22 -38z" fill="#ef5b93" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M330 18l22 40l22 -38z" fill="#ffd84d" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M392 18l22 40l22 -38z" fill="#34b8b5" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M454 18l22 40l22 -38z" fill="#ffffff" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M516 18l22 40l22 -38z" fill="#ef5b93" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M578 18l22 40l22 -38z" fill="#ffd84d" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M640 18l22 40l22 -38z" fill="#34b8b5" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M702 18l22 40l22 -38z" fill="#ffffff" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M764 18l22 40l22 -38z" fill="#ef5b93" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M826 18l22 40l22 -38z" fill="#ffd84d" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M888 18l22 40l22 -38z" fill="#34b8b5" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M950 18l22 40l22 -38z" fill="#ffffff" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M1012 18l22 40l22 -38z" fill="#ef5b93" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M1074 18l22 40l22 -38z" fill="#ffd84d" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M1136 18l22 40l22 -38z" fill="#34b8b5" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path><path d="M1198 18l22 40l22 -38z" fill="#ffffff" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"></path></svg>
@@ -4334,7 +4369,9 @@ function finaleHTML(v) {
 </svg>
 </div>
 </div></div>
-<div class="fin-bottom">
+${ph ? `</div>
+<button class="btn btn-go btn-big ready" type="button" data-key="fin-more" data-on="${on(v.finNext)}">${T('Videre')} ${ICON.arrow}</button>
+</main>` : `<div class="fin-bottom">
 <div class="mission">
 <div class="mission-kicker">${T('DIN NÆSTE MISSION')}</div>
 <div class="disp mission-title">${T('Åbn Kontraktkontoret derhjemme!')}</div>
@@ -4347,6 +4384,42 @@ function finaleHTML(v) {
 <button class="btn btn-go" type="button" data-on="${on(v.startGame)}">${T('Spil igen fra dag 1')}</button>
 <button class="btn" type="button" data-on="${on(v.goHome)}">${T('Til forsiden')}</button>
 </div>
+</div>
+</div>
+</main>`}`;
+}
+
+/* iPhone: hver skærm i finalen kan ses uden at scrolle. Først navnet, så diplomet og kanonen, så missionen */
+function phoneFinalNameHTML(v) {
+  return `<main class="ph-main ph-done ph-name-main" data-key="finalname">
+<div class="card pop">
+<div class="lbl">${T('Dag {0} er klaret!', MAX_DAY)}</div>
+<h2 class="disp h-big">${T('Vent lige et øjeblik …')}</h2>
+<div class="fin-ask"><div class="bubble boss">${T('Før jeg ruller konfettikanonen ind, skal jeg vide én ting: Hvad hedder du egentlig? Det skal stå på dit diplom!')}</div>
+<div class="fin-ask-bo"><div class="bo-tilt" style="transform-origin:50% 100%">${boSVG('hmm')}</div></div></div>
+<label for="spiller-navn" class="lbl">${T('Dit navn')}</label>
+<input id="spiller-navn" class="name-input" type="text" maxlength="20" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" placeholder="${T('Skriv dit navn')}" value="${esc(v.nameDraft)}" data-oninput="${on(v.onNameDraft)}" data-onkey="${on(v.onNameDraftKey)}">
+<button class="btn btn-go btn-big ready" type="button" data-on="${on(v.setName)}" ${v.nameDraft.trim() ? '' : 'disabled'}>${T('Det er mig!')} ${ICON.arrow}</button>
+</div>
+</main>`;
+}
+const MISSION_ART = [
+  '<path d="M10 6h26l10 10v42H10z" fill="#fff" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/><path d="M18 24h18M18 33h18M18 42h10" stroke="#34b8b5" stroke-width="3" stroke-linecap="round"/><path d="M54 20l7 5-20 29-9 5 1-10z" fill="#ffd84d" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/>',
+  '<path d="M25 30c0-6-5-8-5-14a12 12 0 0 1 24 0c0 6-5 8-5 14l3 8H22z" fill="#ef5b93" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/><rect x="10" y="38" width="44" height="13" rx="4" fill="#c2185b" stroke="#1d2b3a" stroke-width="3"/><path d="M14 59h36" stroke="#0b7477" stroke-width="4" stroke-linecap="round"/>',
+  '<circle cx="21" cy="22" r="10" fill="#ffd84d" stroke="#1d2b3a" stroke-width="3"/><path d="M5 56c0-14 7-20 16-20s16 6 16 20z" fill="#34b8b5" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/><circle cx="45" cy="28" r="8" fill="#ffe0ec" stroke="#1d2b3a" stroke-width="3"/><path d="M32 56c0-11 5-16 13-16s14 5 14 16z" fill="#ef5b93" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/>',
+  '<path d="M7 50L4 20l15 11L32 10l13 21 15-11-3 30z" fill="#ffd84d" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/><path d="M9 50h46v8H9z" fill="#f2c230" stroke="#1d2b3a" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="40" r="4" fill="#c2185b"/>'];
+function phoneMissionHTML(v) {
+  const list = [T('✓ Papir og en blyant'), T('✓ Et stempel (eller et viskelæder, der lader som om)'), T('✓ Kunder: familie, venner eller naboer — de ved det bare ikke endnu!'), T('✓ En chef — og det er dig!')];
+  return `<main class="ph-main ph-done ph-mission" data-key="mission">
+<div class="card pop">
+<div class="mission-kicker">${T('DIN NÆSTE MISSION')}</div>
+<h2 class="disp h-big">${T('Åbn Kontraktkontoret derhjemme!')}</h2>
+<div class="mission-rows">${list.map((t, i) => `<div class="mission-row"><svg viewBox="0 0 64 64" aria-hidden="true">${MISSION_ART[i]}</svg><span>${esc(t.replace('✓ ', ''))}</span></div>`).join('')}</div>
+<div class="done-talk"><div class="bo-box bo-tilt" style="transform-origin:50% 100%">${boSVG('jubel')}</div>
+<div class="bubble boss tail-l pop">${T('Prøvetiden er SLUT! Du er ansat. For altid!')}</div></div>
+<div class="btn-row">
+<button class="btn btn-go" type="button" data-on="${on(v.startGame)}">${T('Spil igen fra dag 1')}</button>
+<button class="btn" type="button" data-on="${on(v.goHome)}">${T('Til forsiden')}</button>
 </div>
 </div>
 </main>`;
@@ -4540,6 +4613,13 @@ function fitStages() {
       st.style.width = box.clientWidth + 'px';
       st.style.marginTop = -Math.round(Math.max(0, Math.min(205 * s, bund * s - box.clientHeight))) + 'px';
     }
+    else if (box.classList.contains('fin-box')) {
+      /* Finalen: hele scenen skal være der. Er skærmen høj, får diplomet mere luft; er den lav, bliver scenen bredere */
+      const bw = box.clientWidth - 12, bh = box.clientHeight - 12, s = Math.min(bw / 560, bh / 870), W = Math.round(bw / s), H = Math.round(bh / s), inner = st.firstElementChild;
+      st.dataset.w = W; st.dataset.h = H;
+      inner.style.width = W + 'px'; inner.style.height = H + 'px';
+      inner.style.setProperty('--fx', Math.round((W - 560) / 2) + 'px'); inner.style.setProperty('--fy', (H - 870) + 'px');
+    }
     else if (st.style.width) st.style.width = '';
   });
   document.querySelectorAll('.stage').forEach(st => {
@@ -4562,7 +4642,7 @@ function scheduleRender() {
 function render() {
   const v = game.renderVals();
   HANDLERS = [];
-  const ph = isPhone(), fixed = ph && (v.showRoom || v.isReview || v.isDone || (v.isEvent && v.ev.kind === 'meeting'));
+  const ph = isPhone(), fixed = ph && (v.showRoom || v.isReview || v.isDone || v.isFinalName || v.isFinale || (v.isEvent && v.ev.kind === 'meeting'));
   let body;
   if (v.isTitle) body = titleHTML(v);
   else if (v.isHowto) body = howtoHTML(v);
@@ -4570,14 +4650,14 @@ function render() {
   else if (v.showRoom) body = !ph ? officeHTML(v) : v.isOffice ? phoneOfficeHTML(v) : phoneDecoHTML(v);
   else if (v.isReview) body = ph ? phoneReviewHTML(v) : reviewHTML(v);
   else if (v.isDone) body = ph ? phoneDoneHTML(v) : doneHTML(v);
-  else if (v.isFinalName) body = finalNameHTML(v);
-  else if (v.isFinale) body = finaleHTML(v);
+  else if (v.isFinalName) body = ph ? phoneFinalNameHTML(v) : finalNameHTML(v);
+  else if (v.isFinale) body = ph && v.finStep ? phoneMissionHTML(v) : finaleHTML(v);
   else if (v.isEvent) body = eventHTML(v);
   else if (v.isShop) body = shopHTML(v);
   else body = titleHTML(v);
   const tpl = document.createElement('template');
-  const typing = fixed && v.isOffice && v.pf === 0 && isTyping();
-  tpl.innerHTML = `<div id="app" class="app${v.inGame ? ' in-game' : ''}${fixed ? ' ph' : ''}${typing ? ' is-typing' : ''}">${headerHTML(v)}${body}</div>`;
+  const typing = fixed && ((v.isOffice && v.pf === 0) || v.isFinalName) && isTyping();
+  tpl.innerHTML = `<div id="app" class="app${v.inGame ? ' in-game' : ''}${fixed ? ' ph' : ''}${typing ? ' is-typing' : ''}${ph && v.isFinale && !v.finStep ? ' is-finale' : ''}">${headerHTML(v)}${body}</div>`;
   const app = document.getElementById('app');
   const prevScreen = app.getAttribute('data-screen');
   morphEl(app, tpl.content.firstElementChild);
@@ -4704,7 +4784,7 @@ function fitViewport() {
 }
 if (window.visualViewport) { visualViewport.addEventListener('resize', fitViewport); visualViewport.addEventListener('scroll', fitViewport); }
 window.addEventListener('resize', fitViewport);
-['focusin', 'focusout'].forEach(n => document.addEventListener(n, e => { if (e.target.id === 'kunde-navn' && isPhone()) scheduleRender(); }));
+['focusin', 'focusout'].forEach(n => document.addEventListener(n, e => { if ((e.target.id === 'kunde-navn' || e.target.id === 'spiller-navn') && isPhone()) scheduleRender(); }));
 /* Et tryk på en knap må ikke lukke tastaturet, før trykket er talt med — ellers flytter knappen sig */
 document.addEventListener('mousedown', e => { if (isTyping() && isPhone() && e.target.closest('.ph button')) e.preventDefault(); });
 if (PHONE_MQ.addEventListener) PHONE_MQ.addEventListener('change', scheduleRender);
